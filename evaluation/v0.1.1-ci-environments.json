@@ -1,0 +1,51 @@
+{
+  "git_tag": "v0.1.1",
+  "engine_version": "0.3.1a12",
+  "actions_run": "https://github.com/lrbarrall/interactive-gene-set-enrichment-maps/actions/runs/48448505731",
+  "install_mode": "Current CRAN at test time; resolved versions below",
+  "macos-26-arm64": {
+    "platform": "macOS-26.7.2-arm64-arm-64bit",
+    "python_version": "3.12.10",
+    "python_packages": {
+      "certifi": "2026.11.20",
+      "numpy": "2.2.6",
+      "scipy": "1.13.1"
+    },
+    "R_version": "R version 4.6.2 (2026-10-29)",
+    "R_packages": {
+      "data.table": "1.18.6.1",
+      "igraph": "2.3.4",
+      "jsonlite": "2.0.0",
+      "cli": "3.6.6",
+      "lifecycle": "1.0.5",
+      "magrittr": "2.0.5",
+      "pkgconfig": "2.0.3",
+      "rlang": "1.3.0",
+      "vctrs": "0.7.3",
+      "cpp11": "0.5.5",
+      "glue": "1.8.1"
+    }
+  },
+  "ubuntu-24.04-x86_64": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python_version": "3.12.16",
+    "python_packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.13.1"
+    },
+    "R_version": "R version 4.6.2 (2026-10-29)",
+    "R_packages": {
+      "data.table": "1.18.6.1",
+      "igraph": "2.3.4",
+      "jsonlite": "2.0.0",
+      "cli": "3.6.6",
+      "lifecycle": "1.0.5",
+      "magrittr": "2.0.5",
+      "pkgconfig": "2.0.3",
+      "rlang": "1.3.0",
+      "vctrs": "0.7.3",
+      "cpp11": "0.5.5",
+      "glue": "1.8.1"
+    }
+  }
+}

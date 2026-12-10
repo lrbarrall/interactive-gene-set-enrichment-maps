@@ -1,0 +1,17 @@
+{
+  "engine_version": "0.3.1a12",
+  "inputs_sha256": {
+    "background.txt": "43239340229cd9c61db0e262b049bd1f919ecbd114164672c464bc0db4cc7746",
+    "config.json": "7aa8bfe6112062803ea8183e0e6c5ec43314a98598a7f8d6d5074ee8c02cf6e2",
+    "query.txt": "2c2b74ad9f12058b62869ff4c0d1bda627392dfc6f520d08c2425815d12d3b5e",
+    "sets.tsv": "3b4dc351fd9350f1215ac394ee58ddc13c5f09893e6ec9df0444b47d6ecad9de"
+  },
+  "background_genes": 15383,
+  "query_genes": 2348,
+  "tested_pathways": 3228,
+  "corrected_pathways": 13,
+  "corrected_edges": 10,
+  "corrected_groups": 2,
+  "max_absolute_p_difference": 1.6653345369377348e-15,
+  "max_absolute_bh_difference": 5.329070518200751e-15
+}

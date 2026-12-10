@@ -31,3 +31,6 @@ python "$builder" --results "$out/reheat.tsv" --out "$out/reheat" \
 python scripts/threshold_sweep.py --caudate "$caudate" --reheat "$out/reheat.tsv" --out "$out/jaccard_sweep.tsv"
 cmp evaluation/jaccard_sweep.tsv "$out/jaccard_sweep.tsv"
 python tests/check_view_data.py "$out" "$caudate"
+python scripts/audit_display_sensitivity.py --caudate "$caudate" --reheat "$out/reheat.tsv" \
+  --demo-root "$out" --out "$out/display_sensitivity.tsv"
+cmp evaluation/display_sensitivity.tsv "$out/display_sensitivity.tsv"

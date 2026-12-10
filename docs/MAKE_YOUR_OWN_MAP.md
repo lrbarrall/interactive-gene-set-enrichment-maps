@@ -6,7 +6,7 @@ Choose the workflow for the data you have. [Build an ORA map](#1-obtain-the-buil
 
 The open-source analysis engine is **build_interactive_enrichment_map 0.3.1a12**, a Python package that calls R. The [installable wheel](../software/build_interactive_enrichment_map-0.3.1a12-py3-none-any.whl), [editable source](../software/engine/) and license are included in this public repository. No login, private access or author-provided file is required. It is not an R package installed with `install.packages()`.
 
-Install Python 3.9 or later and R, with `Rscript` on your PATH. The study used R 4.6.1. Download/extract this public repository, open a terminal in its root folder, and run:
+Use Python 3.12, the version exercised on both hosted runners, and install R, with `Rscript` on your PATH. The hosted installs used R 4.6.2. Download/extract this public repository, open a terminal in its root folder, and run:
 
 ```sh
 python -m venv .venv
@@ -17,7 +17,7 @@ python -m pip install software/build_interactive_enrichment_map-0.3.1a12-py3-non
 Rscript --vanilla scripts/install_reviewer_r.R .Rlib-reviewer
 ```
 
-The reviewer installer uses current CRAN binaries on macOS and records the resolved versions. It passed on macOS arm64 with R 4.6.1. The artificial example also retains the separate archived study dependency specification and installer. The historical pins may require source compilation. [Reviewer checks](../evaluation/README.md) · [Recorded macOS versions](../evaluation/reviewer-r-macos-arm64.tsv)
+The reviewer installer uses current CRAN binaries on macOS and records the resolved versions. Hosted installs passed on macOS 26 arm64 and Ubuntu 24.04 x86-64. The artificial example also retains the separate archived study dependency specification and installer. The historical pins may require source compilation. [Reviewer checks](../evaluation/README.md) · [Recorded release environments](../evaluation/v0.1.1-ci-environments.json)
 
 ## 2. Prepare four input files
 
@@ -73,7 +73,7 @@ The steps above produce a complete interactive map using the public engine. Vers
 
 ### 1. Set up Python and download the results
 
-Download or clone this repository and open a terminal at its root. Install Python 3.9+ and the public wheel. The converter for this RDS example needs R with `Rscript` on your PATH. Base R is sufficient for conversion. The signed map builder uses Python and the supplied atlas viewer files.
+Download or clone this repository and open a terminal at its root. Use Python 3.12 and install the public wheel. The converter for this RDS example needs R with `Rscript` on your PATH. Base R is sufficient for conversion. The signed map builder uses Python and the supplied atlas viewer files.
 
 ```sh
 python -m venv .venv
@@ -150,7 +150,7 @@ python examples/published_gsea/build_map.py \
   --out my_caudate_map
 ```
 
-Expect 34 corrected pathways, 93 links and four connected groups. The separate table lists the remaining 15 corrected pathways. The exploratory tab selects from the nominal candidates across the full family and shows 74 pathways, 241 links and seven groups. The HTML includes stage counts under **Pathway selection and counts**. Use `--min-jaccard` to explore the effect of changing the overlap cutoff. [Build manifest](caudate/provenance.json) · [Fixture provenance](../examples/caudate/source.json) · [Threshold analysis](../evaluation/README.md)
+Expect 34 corrected pathways, 93 links and four connected groups. The separate table lists the remaining 15 corrected pathways. The exploratory tab selects from the nominal candidates across the full family and shows 74 pathways, 241 links and seven groups. The HTML includes stage counts under **Pathway selection and counts**. Use `--min-jaccard` to explore the effect of changing the overlap cutoff. The current repository adds `--nes-palette blue-orange`, with orange for negative NES and blue for positive NES. Numeric signed NES remains available in the viewer. [Build manifest](caudate/provenance.json) · [Fixture provenance](../examples/caudate/source.json) · [Threshold analysis](../evaluation/README.md)
 
 ## Share your map
 

@@ -11,7 +11,7 @@ Build and share a pathway-overlap network as a single interactive HTML file. The
 
 ## Quick start
 
-Use Python 3.9+ and R. From the repository root, run the following with a new output directory. This route uses the current CRAN binary packages on macOS. Linux may need its standard R build libraries.
+Use Python 3.12 and R. From the repository root, run the following with a new output directory. This route uses the current CRAN binary packages on macOS. Linux may need its standard R build libraries.
 
 ```sh
 python -m venv .venv

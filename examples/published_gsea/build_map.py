@@ -35,32 +35,39 @@ CONTEXT = ("Exploratory P < 0.05, ≥3 leading-edge genes. Links require ≥2 sh
 CONFIG = dict(nominal_p_cutoff=.05, min_hits=3, min_shared_genes=2, min_jaccard=.15,
               min_module_terms=3, stability_runs=0, apply_source_caps=False)
 DISPLAY_CAP = 100
+NES_PALETTES = {
+    "red-green": ("#b40426", "#fff8b0", "#006400", "Red", "Green"),
+    "blue-orange": ("#b14d00", "#f7f7f7", "#005b9f", "Orange", "Blue"),
+}
 
 
-def nes_color(score, limit):
-    neutral = (255, 248, 176)
-    endpoint = (0, 100, 0) if score >= 0 else (180, 4, 38)
+def nes_color(score, limit, palette):
+    negative, midpoint, positive, _, _ = palette
+    neutral = bytes.fromhex(midpoint[1:])
+    endpoint = bytes.fromhex((positive if score >= 0 else negative)[1:])
     proportion = abs(score) / limit if limit else 0
     return "#" + "".join(f"{round(a + (b - a) * proportion):02x}" for a, b in zip(neutral, endpoint))
 
 
-def patch_template(template):
+def patch_template(template, palette):
     legend = """<script>
 (() => {
   const p = JSON.parse(document.getElementById('figure-data').textContent);
   const legend = document.querySelector('.legend');
   const note = document.createElement('p');
   note.className = 'gsea-legend-note';
-  note.textContent = 'Green: ' + p.meta.positive + '. Red: ' + p.meta.negative +
+  note.textContent = '__POSITIVE_NAME__: ' + p.meta.positive + '. __NEGATIVE_NAME__: ' + p.meta.negative +
     '. Marker size shows leading-edge gene count. Links show leading-edge overlap.';
   legend.prepend(note);
   const bar = document.querySelector('.nes-bar');
-  bar.style.background = 'linear-gradient(to right,#b40426,#fff8b0,#006400)';
+  bar.style.background = 'linear-gradient(to right,__NEGATIVE__,__MIDPOINT__,__POSITIVE__)';
   bar.parentElement.querySelector('.legend-title').textContent = 'Signed GSEA NES';
   bar.parentElement.querySelector('.nes-ticks').innerHTML =
     '<span>−' + p.meta.nes_limit.toFixed(2) + '</span><span>0</span><span>' +
     p.meta.nes_limit.toFixed(2) + '</span>';
 })();</script>"""
+    for token, value in zip(("__NEGATIVE__", "__MIDPOINT__", "__POSITIVE__", "__NEGATIVE_NAME__", "__POSITIVE_NAME__"), palette):
+        legend = legend.replace(token, value)
     replacements = {
         "marker.style.fill='#ffffff';marker.style.strokeDasharray='4 2'": "marker.style.fill=node.fill",
         "Fill: −log10 adjusted P for corrected terms. Unfilled markers lack corrected support; details distinguish nominal context from unavailable adjustment. Star: corrected support. Size: query hits. Shared-gene links encode membership overlap, without direction or independent genetic effects.": FILL,
@@ -205,10 +212,13 @@ def main():
     parser.add_argument("--min-jaccard", type=float, default=CONFIG["min_jaccard"],
                         help="Minimum leading-edge Jaccard similarity (default 0.15)")
     parser.add_argument("--input-note", default="", help="Describe a supplied subset or coverage limitation")
+    parser.add_argument("--nes-palette", choices=NES_PALETTES, default="red-green",
+                        help="Signed NES palette. Use blue-orange for red–green colour-vision accessibility.")
     args = parser.parse_args()
     if not 0 < args.min_jaccard <= 1:
         parser.error("--min-jaccard must be greater than 0 and at most 1")
     config = {**CONFIG, "min_jaccard": args.min_jaccard}
+    palette = NES_PALETTES[args.nes_palette]
     if args.out.exists():
         parser.error("--out must be a new directory")
     rows = load_native(args.results)
@@ -245,7 +255,7 @@ def main():
             assert node["core_genes"] == row["hit_genes"]
             assert key == "fdr" or degree[node["id"]] >= 2
             node.update(NES=row["NES"], ES=row["ES"], set_size=row["set_size"])
-            node["fill"] = nes_color(node["NES"], limit)
+            node["fill"] = nes_color(node["NES"], limit, palette)
         for edge in payload["edges"]:
             edge["edge_type"] = "shared leading-edge genes"
         payload["meta"].update(
@@ -264,7 +274,7 @@ def main():
     default = "fdr" if fdr or not context else "context"
     bundle.update(default_view=default, other_significant=other,
                   pruning=dict(context=context_audit, corrected=corrected_audit))
-    bundle["template"] = patch_template(bundle["template"])
+    bundle["template"] = patch_template(bundle["template"], palette)
     encoded = json.dumps(bundle, separators=(",", ":"), ensure_ascii=True).replace("<", "\\u003c")
     page = page[:match.start(2)] + encoded + page[match.end(2):]
     page = install_other_tab(brand_page(page))
@@ -308,6 +318,8 @@ def main():
                      groups=len(payload["modules"])),
         outputs={name: digest(args.out / name) for name in ("index.html", "map_data.json", "map.svg", "context.svg")},
     )
+    if args.nes_palette != "red-green":
+        manifest["nes_palette"] = args.nes_palette
     (args.out / "provenance.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"Open {args.out / 'index.html'} ({len(payload['nodes'])} exploratory terms, {len(payload['edges'])} links).")
 

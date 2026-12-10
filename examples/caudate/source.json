@@ -16,5 +16,29 @@
     "exploratory_edges": 241,
     "exploratory_groups": 7
   },
-  "fixture_sha256": "268f9fca50ee6f37a4493203cb40ea7d14c0dc7b2c91012d89687abfc8087c1c"
+  "fixture_sha256": "268f9fca50ee6f37a4493203cb40ea7d14c0dc7b2c91012d89687abfc8087c1c",
+  "pre_ranked_analysis": {
+    "source_table": "Benjamin et al. Supplementary Data 8 caudate differential-expression results",
+    "rank_statistic": "Native signed t statistic, decreasing; no significance or fold-change filter",
+    "ranked_genes": 15383,
+    "eligible_set_size": [
+      10,
+      500
+    ],
+    "tool": "fgseaMultilevel 1.38.0",
+    "frozen_enrichr_library_labels": [
+      "GO Biological Process 2025",
+      "GO Cellular Component 2025",
+      "GO Molecular Function 2025",
+      "Reactome 2024",
+      "KEGG 2021 Human"
+    ],
+    "seed": 152,
+    "scoreType": "std",
+    "gseaParam": 1,
+    "sampleSize": 101,
+    "nPermSimple": 1000,
+    "eps": 1e-10,
+    "correction": "One pooled BH adjustment across 6,015 pathways"
+  }
 }
