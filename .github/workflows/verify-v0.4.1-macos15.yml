@@ -29,8 +29,9 @@ jobs:
           python -m pip freeze > .Rlib/python-versions.txt
       - name: Check examples and the threshold analysis
         run: bash scripts/check_examples.sh example-output .Rlib
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - name: Upload verification artifacts
+        uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() }}
         with:
           name: verification-v0.4.1-macos-15
           include-hidden-files: true
