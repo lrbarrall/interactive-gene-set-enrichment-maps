@@ -1,0 +1,8 @@
+uid	source	term_id	term	source_url	genes
+five_of_six	Synthetic	five_of_six	five of six		G01;G02;G03;G04;G05;G10;G45
+four_of_seven	Synthetic	four_of_seven	four of seven		G01;G02;G03;G04;G10;G11;G12
+three_of_eight	Synthetic	three_of_eight	three of eight		G02;G03;G08;G10;G11;G12;G13;G14
+two_of_ten	Synthetic	two_of_ten	two of ten		G03;G08;G10;G11;G12;G13;G14;G15;G16;G17
+one_of_eleven	Synthetic	one_of_eleven	one of eleven		G08;G10;G11;G12;G13;G14;G15;G16;G17;G18;G19
+zero_of_five	Synthetic	zero_of_five	zero of five		G20;G21;G22;G23;G24
+excluded_by_size	Synthetic	excluded_by_size	excluded by size		G01;G02;G45

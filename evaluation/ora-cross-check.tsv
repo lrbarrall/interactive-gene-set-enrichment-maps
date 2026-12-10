@@ -1,0 +1,7 @@
+five_of_six	6	5	0.0004741583689	0.002844950213
+four_of_seven	7	4	0.02016138549	0.06048415646
+three_of_eight	8	3	0.1831638866	0.3663277731
+two_of_ten	10	2	0.6591764858	0.9887647287
+one_of_eleven	11	1	0.9441887708	1
+zero_of_five	5	0	1	1
+Six distinct P values and pooled BH verified against exact combinatorics and SciPy.

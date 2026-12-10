@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "build_interactive_enrichment_map"
+version = "0.3.1a11"
+description = "Reproducible gene-list enrichment maps with offline interactive HTML and PDF export"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "GWAS Pathway Map contributors"}]
+dependencies = []
+classifiers = ["Development Status :: 3 - Alpha", "Intended Audience :: Science/Research", "Programming Language :: Python :: 3"]
+
+[project.optional-dependencies]
+schizophrenia = ["openpyxl==3.1.5", "et-xmlfile==2.0.0"]
+
+[project.scripts]
+build-interactive-enrichment-map = "build_interactive_enrichment_map.cli:main"
+
+[tool.setuptools]
+packages = ["build_interactive_enrichment_map"]
+
+[tool.setuptools.package-data]
+build_interactive_enrichment_map = ["*.R", "assets/*.js", "assets/*.css", "assets/vendor/*"]

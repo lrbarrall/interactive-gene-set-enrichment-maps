@@ -1,0 +1,15 @@
+{
+  "min_set_size": 10,
+  "max_set_size": 500,
+  "nominal_p_cutoff": 0.01,
+  "min_hits": 3,
+  "min_shared_genes": 2,
+  "min_jaccard": 0.15,
+  "min_module_terms": 3,
+  "redundancy_jaccard": 0.5,
+  "seed": 149,
+  "fdr_cutoff": 0.05,
+  "apply_source_caps": false,
+  "stability_runs": 500,
+  "consensus_cutoff": 0.8
+}

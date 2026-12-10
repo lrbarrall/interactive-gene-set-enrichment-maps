@@ -1,0 +1,42 @@
+{
+  "mode": "published GSEA with atlas display selection and layout",
+  "input_sha256": "66f23b9abed37933c80fe4e0266e55bc749e2afa3015047c87c39a54ea5e3fcd",
+  "supplied_tests": 49,
+  "corrected_terms": 49,
+  "corrected_in_modules": 34,
+  "other_significant": 15,
+  "display_config": {
+    "nominal_p_cutoff": 0.05,
+    "min_hits": 3,
+    "min_shared_genes": 2,
+    "min_jaccard": 0.15,
+    "min_module_terms": 3,
+    "stability_runs": 0,
+    "apply_source_caps": false
+  },
+  "corrected_audit": {
+    "supported": 49,
+    "other_significant": 15,
+    "removed_by_cap": 0,
+    "removed_by_group_minimum_after_cap": 0,
+    "displayed": 34
+  },
+  "input_note": "This fixture contains the 49 corrected terms from the 6,015-pathway analysis. Its context tab is limited to those supplied rows.",
+  "context": {
+    "candidates": 49,
+    "removed_by_degree_before_cap": 16,
+    "eligible_before_cap": 33,
+    "removed_by_cap": 0,
+    "removed_by_degree_after_cap": 0,
+    "displayed": 33,
+    "terms": 33,
+    "edges": 92,
+    "groups": 4
+  },
+  "outputs": {
+    "index.html": "58a968ef006dbef06385a452b1a54d70a2302d9fc60d00b9ac0477317d357ca7",
+    "map_data.json": "2a4db0b572756eb5335b1ef326c058ad0fb57c49565bf2b7af41c92b282ab6d4",
+    "map.svg": "c02cd7f3bf50794ba545c4a2bc667305f8638d1f9d0d3320338083b15aeaf694",
+    "context.svg": "f995bca6b6144c3d0335b235d0bb290f13e25de877d00b525ff052662f9a1075"
+  }
+}

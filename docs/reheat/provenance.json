@@ -1,0 +1,42 @@
+{
+  "mode": "published GSEA with atlas display selection and layout",
+  "input_sha256": "bf9f83f4605bc009584ade306d6dd4b964ee6baf853adba10c927d676c8f4d28",
+  "supplied_tests": 5998,
+  "corrected_terms": 0,
+  "corrected_in_modules": 0,
+  "other_significant": 0,
+  "display_config": {
+    "nominal_p_cutoff": 0.05,
+    "min_hits": 3,
+    "min_shared_genes": 2,
+    "min_jaccard": 0.15,
+    "min_module_terms": 3,
+    "stability_runs": 0,
+    "apply_source_caps": false
+  },
+  "corrected_audit": {
+    "supported": 0,
+    "other_significant": 0,
+    "removed_by_cap": 0,
+    "removed_by_group_minimum_after_cap": 0,
+    "displayed": 0
+  },
+  "input_note": "",
+  "context": {
+    "candidates": 533,
+    "removed_by_degree_before_cap": 168,
+    "eligible_before_cap": 365,
+    "removed_by_cap": 265,
+    "removed_by_degree_after_cap": 26,
+    "displayed": 74,
+    "terms": 74,
+    "edges": 185,
+    "groups": 9
+  },
+  "outputs": {
+    "index.html": "d386f87454929cffe3d7b3b02409ea9f2ab763daa7e6082128fe58871a05f82a",
+    "map_data.json": "b0dbf789de6779c396e149c15d84268eadd1c74d0ab8cb90caaff67bd853ba65",
+    "map.svg": "3aad24243a025157f51be1a4a30131f6f9b7c05ff895bbee33e4ddd9eea3977e",
+    "context.svg": "776c58c6653978fcb5e553595bebbdf8dc8316a3c64d47706af8cd77ddcb8d54"
+  }
+}

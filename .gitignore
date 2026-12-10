@@ -1,0 +1,6 @@
+.venv/
+.Rlib*/
+__pycache__/
+*.py[cod]
+reviewer-output/
+.DS_Store

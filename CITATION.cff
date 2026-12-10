@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata. For study and component attribution, see NOTICE.md."
+type: software
+title: "Interactive Gene Set Enrichment Maps"
+version: "0.1.0"
+authors:
+  - family-names: "Barrall"
+    given-names: "Lorna"
+  - family-names: "Walss-Bass"
+    given-names: "Consuelo"
+url: "https://github.com/lrbarrall/interactive-gene-set-enrichment-maps"
+repository-code: "https://github.com/lrbarrall/interactive-gene-set-enrichment-maps"
+license: MIT
+keywords:
+  - enrichment analysis
+  - interactive visualization
+  - pathway analysis
+  - schizophrenia

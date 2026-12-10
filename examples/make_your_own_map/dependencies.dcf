@@ -1,0 +1,65 @@
+Package: data.table
+Version: 1.18.4
+Depends: R (>= 3.4.0)
+Imports: methods
+LinkingTo:
+
+Package: igraph
+Version: 2.3.3
+Depends: methods, R (>= 3.5.0)
+Imports: cli, graphics, grDevices, lifecycle, magrittr, Matrix, pkgconfig (>= 2.0.0), rlang (>= 1.1.0), stats, utils, vctrs
+LinkingTo: cpp11 (>= 0.5.0)
+
+Package: jsonlite
+Version: 2.0.0
+Depends: methods
+Imports:
+LinkingTo:
+
+Package: cli
+Version: 3.6.6
+Depends: R (>= 3.4)
+Imports: utils
+LinkingTo:
+
+Package: lifecycle
+Version: 1.0.5
+Depends: R (>= 3.6)
+Imports: cli (>= 3.4.0), rlang (>= 1.1.0)
+LinkingTo:
+
+Package: magrittr
+Version: 2.0.5
+Depends: R (>= 3.4.0)
+Imports:
+LinkingTo:
+
+Package: pkgconfig
+Version: 2.0.3
+Depends:
+Imports: utils
+LinkingTo:
+
+Package: rlang
+Version: 1.3.0
+Depends: R (>= 4.0.0)
+Imports: utils
+LinkingTo:
+
+Package: vctrs
+Version: 0.7.3
+Depends: R (>= 4.0.0)
+Imports: cli (>= 3.4.0), glue, lifecycle (>= 1.0.3), rlang (>= 1.1.7)
+LinkingTo:
+
+Package: cpp11
+Version: 0.5.5
+Depends: R (>= 4.0.0)
+Imports:
+LinkingTo:
+
+Package: glue
+Version: 1.8.1
+Depends: R (>= 4.1)
+Imports: methods
+LinkingTo:

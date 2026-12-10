@@ -1,0 +1,14 @@
+/* Module membership is a presentation cue, separate from marker evidence. */
+.label-group text,.module-label text{font-family:IGEM,Helvetica,Arial,sans-serif;font-weight:700;}
+.module-label text{font-size:calc(26px * var(--map-text-scale,1));}
+.module-selection .module-label text{font-size:calc(42px * var(--map-text-scale,1));}
+.module-label rect{fill-opacity:.28;stroke-width:1.5;}
+.module-selection .module-label.is-selected rect{fill-opacity:.28;}
+/* Keep the original hit target stationary, but paint its text only once. */
+.has-hover .label-group[data-id].is-hovered>rect,
+.has-hover .label-group[data-id].is-hovered>text{opacity:0;}
+/* An enlarged label must cover the neighboring labels and links beneath it. */
+.label-group.hover-copy>rect{fill:#ecfeff!important;fill-opacity:1!important;}
+
+/* Keep shared-gene links from showing through the selected pathway title. */
+.has-selection .label-group[data-id].is-selected>rect{fill:#ecfeff!important;fill-opacity:1!important;}

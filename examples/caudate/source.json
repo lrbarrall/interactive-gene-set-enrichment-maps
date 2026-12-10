@@ -1,0 +1,15 @@
+{
+  "study": "Benjamin et al. (2022)",
+  "doi": "10.1038/s41593-022-01182-7",
+  "origin": "https://lrbarrall.github.io/Schizophrenia-Interactive-Enrichment-Map/maps/gsea_brainseq_caudate/",
+  "analysis_family": 6015,
+  "fixture_terms": 49,
+  "contents": "Derived statistics and leading-edge genes for all 49 previously displayed BH-supported terms",
+  "native_table_sha256": "73fc95b08d5f76c6b46de6f3d5740aaea3adda5524de40732503028ceb1ad742",
+  "expected": {
+    "corrected_in_modules": 34,
+    "corrected_edges": 93,
+    "corrected_modules": 4,
+    "other_significant": 15
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "date": "2026-11-30",
+  "engine_version": "0.3.1a11",
+  "wheel_sha256": "53590c7196c2449ce0d4ac7cfd6678e6b00cbc9584f62db5ab45d2a459e63006",
+  "environment": "New Python virtual environment; existing R 4.6.1 library matched all eleven pinned package versions. Fresh CRAN installation was not exercised.",
+  "inputs_sha256": {
+    "background.txt": "938a5e252742daf5898cf40966c3a1ae00af3c1ba5a1eac66919cc381bcb3c20",
+    "config.json": "17bce3bdee45b64147662bab5735416007aecf7d94226d6e3c4f68bea2074460",
+    "dependencies.dcf": "d4b41dbd2bf12a53f3f10419e5a5f5ca71a2fb6cc0ba0664f673c8d298d74494",
+    "install_dependencies.R": "fa7864aff63148e0234e3646e985b61a8265936a982616a1b4cde3e68fa40667",
+    "query.txt": "879a61fe203a7b3729801316c54a304f3a8852caf3a9c18edec35714333fa2b9",
+    "sets.tsv": "32c9491ad577a9d541b9cb17a47dc571d518a46e0e033cc1b8e035d2ce7fa44d"
+  },
+  "tested_terms": 12,
+  "corrected_terms": 9,
+  "expected_pvalue_independent_combinatorial_calculation": 0.00154023605815908,
+  "expected_pooled_BH": 0.0020536480775454396,
+  "views": {
+    "fdr": {
+      "nodes": 9,
+      "edges": 9,
+      "modules": 3
+    },
+    "context": {
+      "nodes": 9,
+      "edges": 9,
+      "modules": 3
+    }
+  },
+  "scope": "ORA engine example only; does not validate study-specific interface rendering or execute optional GSEA instructions.",
+  "browser_smoke_check": {
+    "browser": "Google Chrome via Playwright",
+    "offline_file_opened": true,
+    "synthetic_pathway_text_visible": true,
+    "svg_present": true,
+    "javascript_errors": []
+  }
+}

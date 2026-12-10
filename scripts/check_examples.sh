@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+out=${1:?Usage: bash scripts/check_examples.sh NEW_OUTPUT_DIRECTORY R_LIBRARY}
+rlib=${2:?Provide the reviewer R library directory}
+mkdir "$out"
+toy=examples/make_your_own_map
+unequal=tests/fixtures/unequal_ora
+python -m build_interactive_enrichment_map build --query "$toy/query.txt" --background "$toy/background.txt" \
+  --sets "$toy/sets.tsv" --config "$toy/config.json" --r-library "$rlib" --study "Synthetic ORA" --out "$out/ora"
+python -m build_interactive_enrichment_map build --query "$unequal/query.txt" --background "$unequal/background.txt" \
+  --sets "$unequal/sets.tsv" --config "$unequal/config.json" --r-library "$rlib" --study "Unequal-P ORA" --out "$out/unequal"
+python tests/check_ora.py "$unequal" "$out/unequal" | tee "$out/ora-cross-check.tsv"
+
+builder=examples/published_gsea/build_map.py
+caudate=examples/caudate/corrected_results.tsv
+python "$builder" --results "$caudate" --out "$out/caudate" \
+  --study "BrainSeq caudate | corrected GSEA" --reference https://doi.org/10.1038/s41593-022-01182-7 \
+  --positive "higher in schizophrenia" --negative "lower in schizophrenia" \
+  --input-note "This fixture contains the 49 corrected terms from the 6,015-pathway analysis. Its context tab is limited to those supplied rows."
+
+curl -fLsS https://raw.githubusercontent.com/saezlab/reheat/3af79e23d1ce4245f5fa6c2baf13b1a57d37e0d8/data/GSEA_results.rds -o "$out/GSEA_results.rds"
+python - "$out/GSEA_results.rds" <<'PY'
+import hashlib, sys
+from pathlib import Path
+assert hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest() == "f686de70fa1165c72722a30a1905e7e0be8ee86f8b86919fb7094ddaae52322f"
+PY
+Rscript --vanilla examples/published_gsea/prepare_reheat.R "$out/GSEA_results.rds" "$out/reheat.tsv"
+python "$builder" --results "$out/reheat.tsv" --out "$out/reheat" \
+  --study "Human end-stage heart failure | ReHeaT GSEA" --reference https://doi.org/10.1161/JAHA.120.019667 \
+  --positive "higher in failing hearts" --negative "lower in failing hearts"
+python scripts/threshold_sweep.py --caudate "$caudate" --reheat "$out/reheat.tsv" --out "$out/jaccard_sweep.tsv"
+cmp evaluation/jaccard_sweep.tsv "$out/jaccard_sweep.tsv"
+python tests/check_view_data.py "$out" "$caudate"
