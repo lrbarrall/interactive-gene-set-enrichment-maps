@@ -2,6 +2,8 @@
 
 Build and share a pathway-overlap network as a single interactive HTML file. The ORA workflow starts from a selected gene list and an eligible background. The signed GSEA workflow starts from an existing results table and preserves the source probabilities, signed scores and leading-edge genes. The generated map opens in a browser offline and supports pathway and module focus, exact shared-gene labels, and current-view PDF export.
 
+The GSEA overview keeps pathway labels beside their markers and positions module headings above their groups. [Viewer guide](docs/VIEWER_GUIDE.md)
+
 | Start here | What it demonstrates |
 | --- | --- |
 | [Build your own map](docs/MAKE_YOUR_OWN_MAP.md) | Install the reviewer environment, prepare your data and generate a map. |

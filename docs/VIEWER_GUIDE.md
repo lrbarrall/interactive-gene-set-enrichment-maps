@@ -12,11 +12,13 @@ Use the third view's search box to find a pathway or gene. Expand a Genes cell t
 
 ## Explore pathways and modules
 
+In the GSEA overview, each pathway label sits immediately to the right of its marker. Each module heading is above its group. When you resize the panel, change **Label size**, or return from pathway or module focus, markers and pathway labels are laid out together within their modules.
+
 Click on a pathway to explore its connections. Click a module heading to isolate its members and internal connections. Hover highlights a pathway, its direct neighbours and their connecting edges; hit targets and the camera stay fixed. Blank background, Escape or Return to modules restores the overview. Module colours identify membership; module-heading leader lines are omitted.
 
 ## Text, fit and zoom
 
-The **Label size** slider grows labels relative to fixed gaps; icons and headings grow more moderately. Its readout gives the fitted pathway-label font size in pixels. Auto-fit stays selected during slider changes and keeps the complete current view inside the viewing box. Dense maps impose a maximum readable size; the control no longer promises an eightfold on-screen enlargement.
+The **Label size** slider increases text and repacks the overview to accommodate it. Its readout gives the fitted pathway-label font size in pixels. Auto-fit keeps the complete current view inside the viewing box, which limits the displayed font size on dense maps.
 
 The **+** button enlarges the drawing and text together, switching to manual zoom without recalculating the fit away. Use Fit or select Auto-fit to return to the complete view. The layout adapts elliptical pathway rows to the panel proportions.
 
