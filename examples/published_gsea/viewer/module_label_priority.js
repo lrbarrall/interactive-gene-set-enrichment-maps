@@ -1,4 +1,8 @@
-// Reserve connection text first; pathway names live outside their module hull.
+function attachedPathwayOverview(){
+  return svg.dataset.overviewPaired==='true'&&!selectedModuleId&&!expandedPathwayId;
+}
+
+// In focus views, reserve connection text before placing pathway names.
 function arrangeModuleLabels(attempt=0){
   const protectedLabels=new Set(),bounds=new WeakMap();
   const intersects=(a,b)=>{
@@ -15,7 +19,10 @@ function arrangeModuleLabels(attempt=0){
     const r=node.radius*(p.nodeScale||1)*Math.sqrt(textScale())+gap;
     markerPolygons.push(focusRectPolygon(p.x,p.y,0,{x:-r,y:-r,width:r*2,height:r*2},0));
   }
-  const titlePolygons=[...moduleLabelLayer.querySelectorAll('.module-label')].filter(visible).map(g=>{
+  const adjacent=attachedPathwayOverview();
+  const fixedLabels=[...moduleLabelLayer.querySelectorAll('.module-label')];
+  if(adjacent)fixedLabels.push(...labelElements.values());
+  const titlePolygons=fixedLabels.filter(visible).map(g=>{
     const b=g.querySelector('rect').getBBox(),m=svg.getCTM().inverse().multiply(g.getCTM());
     return [[b.x,b.y],[b.x+b.width,b.y],[b.x+b.width,b.y+b.height],[b.x,b.y+b.height]].map(([x,y])=>({x:m.a*x+m.c*y+m.e,y:m.b*x+m.d*y+m.f}));
   });
@@ -51,6 +58,10 @@ function arrangeModuleLabels(attempt=0){
     svg.querySelector(`.module-hull[data-module="${selectedModuleId}"]`)?.setAttribute('points',moduleHullPoints(points,30).map(p=>`${p.x},${p.y}`).join(' '));
     for(const edge of payload.edges)updateEdgePosition(edge);
     return arrangeModuleLabels(attempt+1);
+  }
+  if(adjacent){
+    for(const label of fixedLabels)protectedLabels.add(label);
+    return protectedLabels;
   }
   const pathwayPolygons=[],placements=[];
   for(const [id,members] of modules){

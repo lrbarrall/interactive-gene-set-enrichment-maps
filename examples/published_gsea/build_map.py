@@ -86,8 +86,10 @@ def patch_template(template, palette):
             raise ValueError(f"Public viewer template changed: {original}")
         template = template.replace(original, revised)
     template = template.replace("</body>", legend + "</body>")
+    template = template.replace('<svg id="network"', '<svg id="network" data-pathway-labels="adjacent"', 1)
     template = template.replace("</head>", """<style>
 .module-link{display:none!important;}
+#network[data-overview-paired]:not(.has-selection) .label-link{display:none;}
 .gsea-legend-note{max-width:300px;margin:0;font-size:13px;}
 </style></head>""", 1)
     template = add_background_reset(template)

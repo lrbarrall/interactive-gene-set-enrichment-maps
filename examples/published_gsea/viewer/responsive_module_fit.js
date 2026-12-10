@@ -14,19 +14,28 @@ function packModuleTiles(tiles,aspect,gap=100){
 }
 (()=>{
   const root=document.getElementById('network'),panel=document.getElementById('network-viewport');if(!root||!panel)return;
+  const adjacent=root.dataset.pathwayLabels==='adjacent';
   const originals=new Map(payload.nodes.map(n=>[n.id,{...n}]));
   let signature='',busy=false;
   function reflow(){
     if(busy||expandedPathwayId||selectedModuleId)return;busy=true;
     try{
       const aspect=Math.max(.4,panel.clientWidth/Math.max(1,panel.clientHeight)),scale=textScale();
-      const key=Math.round(aspect*100)+'|'+scale;if(key===signature)return;signature=key;
+      const key=Math.round(aspect*100)+'|'+scale;
+      if(!adjacent&&key===signature)return;
+      const labelBounds=new Map([...labelElements].map(([id,label])=>[id,label.querySelector('rect').getBBox()]));
+      const captionBounds=new Map([...moduleLabelLayer.querySelectorAll('.module-label')].map(label=>[
+        label.dataset.module,label.querySelector('rect').getBBox()
+      ]));
+      const measuredKey=adjacent?[key,...[...labelBounds.values(),...captionBounds.values()]
+        .map(({x,y,width,height})=>`${x},${y},${width},${height}`)].join('|'):key;
+      if(measuredKey===signature)return;signature=measuredKey;
       const groups=new Map();for(const n of originals.values()){const id=String(n.module);if(!groups.has(id))groups.set(id,[]);groups.get(id).push(n);}
-      const spacing=24;
+      const spacing=adjacent?12:24;
       const tiles=[...groups].map(([id,nodes])=>{
         nodes.sort((a,b)=>a.py-b.py||a.px-b.px||a.id.localeCompare(b.id));
-        const items=nodes.map(n=>{const rect=labelElements.get(n.id).querySelector('rect').getBBox();return{id:n.id,rect,labelWidth:rect.width,labelHeight:rect.height,radius:n.radius*Math.sqrt(scale)+6};});
-        const plan=moduleFocusCards(items,groups.size===1?aspect:1.5,spacing,scale),module=moduleById.get(id),caption=module?moduleLabelLayer.querySelector(`[data-module="${id}"]`).querySelector('rect').getBBox():null;
+        const items=nodes.map(n=>{const rect=labelBounds.get(n.id);return{id:n.id,rect,labelWidth:rect.width,labelHeight:rect.height,radius:n.radius*(adjacent?scale:Math.sqrt(scale))+6};});
+        const plan=moduleFocusCards(items,groups.size===1?aspect:1.5,spacing,scale),module=moduleById.get(id),caption=captionBounds.get(id);
         const header=caption?caption.height+spacing*2:spacing;
         return{id,nodes,plan,module,caption,header,width:Math.max(plan.width,(caption?.width||0)+spacing*2)+spacing*2,height:header+plan.height+spacing*2};
       }).sort((a,b)=>b.height-a.height||b.width-a.width||a.id.localeCompare(b.id));
@@ -46,7 +55,23 @@ function packModuleTiles(tiles,aspect,gap=100){
           if(current)current.points=outline;root.querySelector(`.module-hull[data-module="${tile.id}"]`)?.setAttribute('points',outline);
         }
       }
+      if(adjacent)root.dataset.overviewPaired='true';
     }finally{busy=false;}
+  }
+  if(adjacent){
+    const restoreLabels=restoreOverviewLabels;
+    // The cards already reserve space for the title, marker and measured label.
+    restoreOverviewLabels=function(){
+      if(!attachedPathwayOverview()){restoreLabels();return;}
+      for(const label of moduleLabelLayer.querySelectorAll('.module-label')){
+        const module=moduleById.get(label.dataset.module);
+        label.dataset.x=module.px;label.dataset.y=module.py;
+        setLabelTransform(label,false);
+      }
+      for(const hull of payload.modulePolygons){
+        root.querySelector(`.module-hull[data-module="${hull.module}"]`)?.setAttribute('points',hull.points);
+      }
+    };
   }
   const restore=restoreOriginalPositions;
   restoreOriginalPositions=function(){reflow();restore();};
