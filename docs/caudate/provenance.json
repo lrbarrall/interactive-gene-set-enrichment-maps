@@ -1,6 +1,6 @@
 {
   "mode": "published GSEA with atlas display selection and layout",
-  "engine_version": "0.4.0",
+  "engine_version": "0.4.1",
   "input_sha256": "4030db0ba342381836a5329128c7076a01540787e6186b9a8fb0fd27f7a47a59",
   "supplied_tests": 5707,
   "corrected_terms": 45,

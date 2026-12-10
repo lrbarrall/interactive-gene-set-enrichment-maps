@@ -1,6 +1,6 @@
 # Installation and analysis verification
 
-The current release pins the R packages that passed clean installs on Ubuntu x86-64 and macOS arm64. The package versions are in the release lock. The earlier release's exact resolved environments are retained as a historical record. Windows builds are unsupported. [Pinned R packages](../scripts/reviewer-r-lock.tsv) · [Earlier CI environments](v0.1.1-ci-environments.json)
+The current release pins the R packages that passed clean installs on Ubuntu x86-64 and macOS arm64. The package versions are in the release lock. The earlier release's exact resolved environments are retained as a historical record. Windows builds are unsupported. [Pinned R packages](../scripts/r-dependencies.lock.tsv) · [Earlier CI environments](v0.1.1-ci-environments.json)
 
 The original artificial ORA example returns 12 tests, nine corrected terms, nine links and three modules. The unequal-P example uses six size-eligible sets, including one zero-hit set. Exact combinatorics, SciPy survival probabilities and independent pooled BH agree with the complete result table. The command and summary report one corrected term overall, one in the corrected viewer and zero in the analysis-stage module graph. [Cross-check](ora-cross-check.tsv)
 
@@ -18,4 +18,6 @@ A Python audit independently recovers baseline pathway IDs, links, shared genes 
 
 The GO Biological Process example uses the frozen BrainSeq caudate preparation from Benjamin et al. Supplementary Data 8. The pooled query contains 2,348 genes at source FDR < 0.05, with a 15,383-gene background. The ORA family contains 3,228 sets of size 10–500. The corrected view has all 13 BH-supported terms, 10 links and two connected groups. Five corrected terms appear outside groups of three or more. Separate higher- and lower-expression queries yielded 12 and zero corrected pathways. A Python check independently computes the hypergeometric probabilities, full-family BH and corrected-view edge sets. The established-tool comparison used clusterProfiler 4.20.0 with the same complete background and restored 187 omitted zero-hit terms before recalculating pooled BH. [Aggregate check](real_ora_check.json) · [BrainSeq source article](https://www.nature.com/articles/s41593-022-01182-7)
 
-Run the synthetic ORA, both signed maps and the graph audits with `bash scripts/check_examples.sh reviewer-output .Rlib-reviewer`. Run `python scripts/check_real_ora.py BUILD_DIRECTORY` for the local GO ORA example. [Related tool comparison](related_tools.md)
+Run the synthetic ORA, both signed maps and the graph audits with `bash scripts/check_examples.sh example-output .Rlib`. Run `python scripts/check_real_ora.py BUILD_DIRECTORY` for the local GO ORA example. [Related tool comparison](related_tools.md)
+
+The [unified v0.4.1 archive](https://doi.org/10.5281/zenodo.25065676) includes the frozen inputs, saved outputs, ORA reconstruction and matched Cytoscape edge comparison used in the manuscript. Within the archive, see `reproduction/README.txt` for the analysis files.

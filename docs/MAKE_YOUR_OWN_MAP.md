@@ -4,7 +4,7 @@ Choose the workflow for the data you have. [Build an ORA map](#1-obtain-the-buil
 
 ## 1. Obtain the build software
 
-The open-source analysis engine is **build_interactive_enrichment_map 0.4.0**, a Python package that calls R. The [installable wheel](../software/build_interactive_enrichment_map-0.4.0-py3-none-any.whl), [editable source](../software/engine/) and license are included in this public repository. No login, private access or author-provided file is required. It is not an R package installed with `install.packages()`.
+The open-source analysis engine is **build_interactive_enrichment_map 0.4.1**, a Python package that calls R. The [installable wheel](../software/build_interactive_enrichment_map-0.4.1-py3-none-any.whl), [editable source](../software/engine/) and license are included in this public repository. No login, private access or author-provided file is required. It is not an R package installed with `install.packages()`.
 
 Use Python 3.12, the version exercised on both hosted runners, and install R, with `Rscript` on your PATH. The hosted installs used R 4.6.2. Download/extract this public repository, open a terminal in its root folder, and run:
 
@@ -12,11 +12,11 @@ Use Python 3.12, the version exercised on both hosted runners, and install R, wi
 python -m venv .venv
 # macOS/Linux:
 source .venv/bin/activate
-python -m pip install software/build_interactive_enrichment_map-0.4.0-py3-none-any.whl
-Rscript --vanilla scripts/install_reviewer_r.R .Rlib-reviewer
+python -m pip install software/build_interactive_enrichment_map-0.4.1-py3-none-any.whl
+Rscript --vanilla scripts/install_r_dependencies.R .Rlib
 ```
 
-The installer restores the exact CRAN versions in the [release lock file](../scripts/reviewer-r-lock.tsv), preferring matching binaries on macOS. Hosted installs passed on macOS 26 arm64 and Ubuntu 24.04 x86-64. The artificial example also retains the separate archived study dependency specification and installer. The historical pins may require source compilation. [Reviewer checks](../evaluation/README.md) · [Historical CI environments](../evaluation/v0.1.1-ci-environments.json)
+The installer restores the exact CRAN versions in the [release lock file](../scripts/r-dependencies.lock.tsv), preferring matching binaries on macOS. Hosted installs passed on macOS 26 arm64 and Ubuntu 24.04 x86-64. The artificial example also retains the separate archived study dependency specification and installer. The historical pins may require source compilation. [Validation checks](../evaluation/README.md) · [Historical CI environments](../evaluation/v0.1.1-ci-environments.json)
 
 ## 2. Prepare four input files
 
@@ -47,7 +47,7 @@ python -m build_interactive_enrichment_map build \
   --background examples/make_your_own_map/background.txt \
   --sets examples/make_your_own_map/sets.tsv \
   --config examples/make_your_own_map/config.json \
-  --r-library .Rlib-reviewer \
+  --r-library .Rlib \
   --study "My enrichment map" \
   --out my_map
 ```
@@ -64,7 +64,7 @@ Keep `inputs/`, `tables/`, `provenance.json`, `analysis.log`, `community.log` an
 
 ## The engine and the current atlas
 
-The steps above produce a complete interactive map using the public engine. Version 0.4.0 is the public ORA and viewer engine; the dated atlas snapshot adds subsequent study-specific rendering refinements. These include module-only displays capped at 100 terms, a separate corrected-outsider table, elliptical focus and newer label/hover handling. Installing the engine alone does not add every atlas refinement. See the [viewer guide](VIEWER_GUIDE.md) and [reviewer checks](../evaluation/README.md) for the distinction.
+The steps above produce a complete interactive map using the public engine. Version 0.4.1 bundles the public ORA engine and the signed GSEA viewer source in one release; the dated atlas snapshot adds subsequent study-specific rendering refinements. These include module-only displays capped at 100 terms, a separate corrected-outsider table, elliptical focus and newer label/hover handling. Installing the engine alone does not add every atlas refinement. See the [viewer guide](VIEWER_GUIDE.md) and [validation checks](../evaluation/README.md) for the distinction.
 
 ## Worked example: published heart failure GSEA
 
@@ -78,7 +78,7 @@ Download or clone this repository and open a terminal at its root. Use Python 3.
 python -m venv .venv
 # macOS/Linux
 source .venv/bin/activate
-python -m pip install software/build_interactive_enrichment_map-0.4.0-py3-none-any.whl
+python -m pip install software/build_interactive_enrichment_map-0.4.1-py3-none-any.whl
 mkdir reheat-input
 curl -fL https://raw.githubusercontent.com/saezlab/reheat/3af79e23d1ce4245f5fa6c2baf13b1a57d37e0d8/data/GSEA_results.rds -o reheat-input/GSEA_results.rds
 ```
@@ -109,10 +109,10 @@ For a clusterProfiler GSEA export, `p.adjust` maps to `adjusted_pvalue`, `enrich
 
 ### 3. Build and open the interactive map
 
-From the repository root, run the public [signed map builder](../examples/published_gsea/build_map.py). In PowerShell put the command on one line.
+From the repository root, run the public [signed map builder](../scripts/gsea/build_map.py). In PowerShell put the command on one line.
 
 ```sh
-python examples/published_gsea/build_map.py \
+python scripts/gsea/build_map.py \
   --results reheat-input/reheat_results.tsv \
   --study "Human end-stage heart failure | ReHeaT GSEA" \
   --reference https://doi.org/10.1161/JAHA.120.019667 \
@@ -139,7 +139,7 @@ The ReHeaT GO example gives **96 exploratory pathways, 201 links and 16 groups**
 [Open the BrainSeq caudate map](https://lrbarrall.github.io/interactive-gene-set-enrichment-maps/caudate/). The [caudate fixture](../examples/caudate/gsea_results.tsv) contains 5,707 GO and Reactome rows, with original statistics from the 6,015-test family. Leading-edge genes are included for supplied pathways with nominal or adjusted P < 0.05. Run the signed builder from the repository root:
 
 ```sh
-python examples/published_gsea/build_map.py \
+python scripts/gsea/build_map.py \
   --results examples/caudate/gsea_results.tsv \
   --study "BrainSeq caudate | GO and Reactome GSEA" \
   --reference https://doi.org/10.1038/s41593-022-01182-7 \
@@ -156,4 +156,4 @@ Share the generated HTML, or host `index.html` with GitHub Pages for a public in
 
 ## Cite the tool
 
-If you use this software, cite Barrall and Walss-Bass (2026), **build_interactive_enrichment_map**, version **0.4.0**, and this public repository. See [citation metadata](../CITATION.cff). Record the version, configuration and repository commit used; also cite your study data, annotation providers and analysis packages.
+If you use this software, cite Barrall and Walss-Bass (2026), **build_interactive_enrichment_map**, version **0.4.1**, [Zenodo archive](https://doi.org/10.5281/zenodo.25065676). See [citation metadata](../CITATION.cff). Record the version, configuration and repository commit used; also cite your study data, annotation providers and analysis packages.

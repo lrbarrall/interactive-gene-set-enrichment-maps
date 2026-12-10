@@ -1,9 +1,9 @@
 {
-  "engine_version": "0.4.0",
-  "archive": "build_interactive_enrichment_map-0.4.0-py3-none-any.whl",
-  "archive_sha256": "4efc792b5b9b6de088f6bf99a4ded4f7a239fe6eb885a8d8e87648451d1c5954",
+  "engine_version": "0.4.1",
+  "archive": "build_interactive_enrichment_map-0.4.1-py3-none-any.whl",
+  "archive_sha256": "78e92231d231a40f7486ef17cbfda3204d7a76ae006c2b127932822cfa131eb4",
   "package_files_sha256": {
-    "build_interactive_enrichment_map/__init__.py": "21e34411769ad9b1e605288a1773c5e2fb56af629c694e302f69df9c4289f12a",
+    "build_interactive_enrichment_map/__init__.py": "b579a2c2e1b58eedebd428f25377851168820b589e0c25fccaee4ffb3637e8d5",
     "build_interactive_enrichment_map/__main__.py": "3129adff95e0f38b87ab34cddfc27082c7892bcaec267ff5d40f160fdf55b44a",
     "build_interactive_enrichment_map/analysis.R": "68b6b2f9b33f2c158561fa4666f5774dfd590712752231b715cc2fd1f48700b2",
     "build_interactive_enrichment_map/api.py": "42884d54a563700fc3c06513c5844e7e98e89dc93162bbd0f35cdb2f39be1495",
@@ -24,7 +24,7 @@
     "build_interactive_enrichment_map/assets/vendor/svg2pdf.umd.min.js": "84d81b1e15641abd5249c311eccaed4c51ab4f4083915889be5d279f52bab3bf",
     "build_interactive_enrichment_map/assets/vendor/vendor_manifest.json": "ab472df6ef8551c21a08f0bd78c18e8f14b351b29719b5a8c61b39d71eea5824",
     "build_interactive_enrichment_map/assets/viewport_fit.js": "70ea14a4f000626dd1754610a84554e70edc187c9e12a72ae63343b40b8a45aa",
-    "build_interactive_enrichment_map/cli.py": "7a656b81cce5990caae4a2481b443471e4f28663da65dc21387d6079f274ad50",
+    "build_interactive_enrichment_map/cli.py": "e45b3b553834f141cb2a19ce1b3fa6838712736db9b0fbd39032e7892333959f",
     "build_interactive_enrichment_map/community.R": "58067a93f6aebccdf6ec5b7ae6c142b0020a50b25443c3978eca028cf80803ab",
     "build_interactive_enrichment_map/enhance.py": "b44f3bbce1885aa5d53de2078c71e926a5bbc89315c7d2b085635694680d86f1",
     "build_interactive_enrichment_map/evidence.py": "c2b86c770b274414509c131b601fbfe21f7d7e5fe2ae6ca9430417ab4d7e8ad0",

@@ -1,6 +1,6 @@
 {
   "mode": "published GSEA with atlas display selection and layout",
-  "engine_version": "0.4.0",
+  "engine_version": "0.4.1",
   "input_sha256": "41278dc2df4a68ad5041b10aa4fd58577e9e304417bb1572cb9f297df456d231",
   "supplied_tests": 4589,
   "corrected_terms": 0,
@@ -46,10 +46,10 @@
     "groups": 16
   },
   "outputs": {
-    "index.html": "6506fc4abec9994af84307908b2c875b71953903372c9bc3bcc758bc330708bf",
-    "map_data.json": "b82f37b5bc7499d4ae33b668020e68eae319c77c0e6f4a7635150319636447b8",
+    "index.html": "e57a520c9237b27fef943d8d15487363c88a91063e528afd488658410614f2b0",
+    "map_data.json": "3d7dcd61a9d4f4d57573c6a67d727c593df380b26db0447282a4c82ec8d0541b",
     "map.svg": "6a5fcf5e865dfbcd3707c463234d43318797c5f636d64cf2912794627637e6f2",
-    "context.svg": "eb9b9055643aa0f2c3a096a843d0f98724d84fc3797c66bf57d3929786d43117"
+    "context.svg": "30632c3a71d79bb4748349939c1a46230a866737028cfc8d8f6521665b09ee43"
   },
   "nes_palette": "blue-orange"
 }

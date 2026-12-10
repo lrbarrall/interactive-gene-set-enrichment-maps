@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples/published_gsea"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/gsea"))
 from build_map import CONFIG, context_selection, corrected_selection, edges_for, graph_groups, load_native
 
 

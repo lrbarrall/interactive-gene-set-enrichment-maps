@@ -125,7 +125,7 @@ def load_config(path):
 def run(args):
     rscript = shutil.which(args.rscript)
     if not rscript:
-        raise ValueError("Rscript was not found; install R and run scripts/install_reviewer_r.R")
+        raise ValueError("Rscript was not found; install R and run scripts/install_r_dependencies.R")
     cfg = load_config(args.config)
     if cfg["similarity_metric"] != "jaccard":
         raise ValueError("ORA uses Jaccard. The overlap coefficient is available for imported results.")

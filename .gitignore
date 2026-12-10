@@ -2,5 +2,5 @@
 .Rlib*/
 __pycache__/
 *.py[cod]
-reviewer-output/
+example-output/
 .DS_Store
