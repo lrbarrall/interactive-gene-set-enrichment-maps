@@ -1,6 +1,9 @@
 # Convert published ReHeaT GSEA results to the public wheel's canonical TSV.
 args <- commandArgs(trailingOnly = TRUE)
-stopifnot(length(args) == 2L)
+if (!length(args) %in% c(2L, 3L) ||
+    (length(args) == 3L && args[3] != "--all-collections")) {
+  stop("Usage: Rscript prepare_reheat.R INPUT_RDS OUTPUT_TSV [--all-collections]")
+}
 results <- as.data.frame(readRDS(args[1]))
 scope <- sprintf("Pooled BH across all %s tested pathways in five ReHeaT MSigDB collections", nrow(results))
 stopifnot(identical(results$padj, p.adjust(results$pval, method = "BH")),
@@ -19,4 +22,7 @@ out <- data.frame(uid = uid, source = unname(labels[results$database]),
                   tool_version = "1.14.0 (ReHeaT lockfile)",
                   NES = sprintf("%.17g", results$NES), ES = sprintf("%.17g", results$ES),
                   set_size = results$size, nMoreExtreme = results$nMoreExtreme)
+# The distributed example uses GO annotations. The full source result is
+# retrieved separately for local reproduction under the source terms.
+if (length(args) == 2L) out <- out[out$source %in% c("GO BP", "GO CC", "GO MF"), ]
 write.table(out, args[2], sep = "\t", row.names = FALSE, quote = FALSE)

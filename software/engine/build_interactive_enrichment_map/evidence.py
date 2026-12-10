@@ -33,16 +33,24 @@ def corrected(row, cutoff):
 
 
 def edges_for(rows, cfg):
+    metric = cfg.get('similarity_metric', 'jaccard')
+    cutoff = cfg[f'min_{metric}']
+    gene_sets = [set(filter(None, r['hits'].split(';'))) for r in rows]
     result=[]
     for i,a in enumerate(rows):
-        A=set(filter(None,a['hits'].split(';')))
-        for b in rows[i+1:]:
-            B=set(filter(None,b['hits'].split(';')));shared=A&B
-            j=len(shared)/len(A|B) if A|B else 0
-            if len(shared)>=cfg['min_shared_genes'] and j>=cfg['min_jaccard']:
-                result.append(dict(from_=a['uid'],to=b['uid'],shared_n=len(shared),jaccard=j,
-                    shared_genes=';'.join(sorted(shared)),edge_type='shared query genes'))
-    return [{('from' if k=='from_' else k):v for k,v in r.items()} for r in result]
+        genes_a = gene_sets[i]
+        for k,b in enumerate(rows[i+1:], i+1):
+            genes_b = gene_sets[k]
+            shared = genes_a & genes_b
+            if len(shared) < cfg['min_shared_genes']:
+                continue
+            jaccard = len(shared) / len(genes_a | genes_b)
+            score = len(shared) / min(len(genes_a), len(genes_b)) if metric == 'overlap' else jaccard
+            if score >= cutoff:
+                result.append({'from': a['uid'], 'to': b['uid'], 'shared_n': len(shared),
+                               'jaccard': jaccard, 'similarity': score,
+                               'shared_genes': ';'.join(sorted(shared)), 'edge_type': 'shared query genes'})
+    return result
 
 
 def graph_groups(rows, edges):
@@ -129,7 +137,7 @@ def build_evidence_viewer(tables, out, metadata, cfg):
             t=folder/key;t.mkdir();o=t/'rendered';o.mkdir()
             fields=list(dict.fromkeys([k for r in rows for k in r]+['uid','x','y','pvalue','q_global','module','hit_count','set_size','strict_FDR_supported','label','short_id','term','source','source_group','source_url','term_id','hits']))
             write(t/'map_nodes.tsv',rows,fields)
-            write(t/'map_edges.tsv',edges,['from','to','shared_n','jaccard','shared_genes','edge_type'])
+            write(t/'map_edges.tsv',edges,['from','to','shared_n','jaccard','similarity','shared_genes','edge_type'])
             write(t/'map_modules.tsv',modules,['module','theme','color'])
             payload=_build_single_viewer(t,o,metadata,cfg)
             for n in payload['nodes']:

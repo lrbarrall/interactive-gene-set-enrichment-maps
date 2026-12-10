@@ -154,7 +154,7 @@
     }
     doc.text('Fill: adjusted-P evidence. Star: corrected support within the stated scope. Links: shared selected genes.',margin,height-27);
     doc.text('Overlap does not encode fold change, effect direction, physical interaction or independent association.',margin,height-14);
-    doc.setProperties({title:snapshot.state.title,subject:JSON.stringify({...snapshot.state,area:scope,viewBox:box}),creator:'build_interactive_enrichment_map 0.3.1a12',keywords:'enrichment map, current view, shared genes, membership evidence'});
+    doc.setProperties({title:snapshot.state.title,subject:JSON.stringify({...snapshot.state,area:scope,viewBox:box}),creator:'build_interactive_enrichment_map 0.4.0',keywords:'enrichment map, current view, shared genes, membership evidence'});
     const safe=snapshot.state.title.replace(/[^a-z0-9_-]+/gi,'-').slice(0,70)||'enrichment-map';
     const kind=snapshot.state.hover?'hover':snapshot.state.selected_pathway?'pathway':snapshot.state.module?'module':'overview';
     const filename=safe+'-'+kind+'-'+scope+'.pdf';

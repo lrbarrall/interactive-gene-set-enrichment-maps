@@ -14,9 +14,9 @@ python tests/check_ora.py "$unequal" "$out/unequal" | tee "$out/ora-cross-check.
 builder=examples/published_gsea/build_map.py
 caudate=examples/caudate/gsea_results.tsv
 python "$builder" --results "$caudate" --out "$out/caudate" \
-  --study "BrainSeq caudate | GSEA" --reference https://doi.org/10.1038/s41593-022-01182-7 \
+  --study "BrainSeq caudate | GO and Reactome GSEA" --reference https://doi.org/10.1038/s41593-022-01182-7 \
   --positive "higher in schizophrenia" --negative "lower in schizophrenia" \
-  --input-note "Statistics cover all 6,015 original tests. Leading-edge genes are included for pathways with nominal or adjusted P < 0.05."
+  --input-note "GO and Reactome rows are shown. Adjusted P values use the original 6,015-test family."
 
 curl -fLsS https://raw.githubusercontent.com/saezlab/reheat/3af79e23d1ce4245f5fa6c2baf13b1a57d37e0d8/data/GSEA_results.rds -o "$out/GSEA_results.rds"
 python - "$out/GSEA_results.rds" <<'PY'
@@ -26,8 +26,11 @@ assert hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest() == "f686de70fa
 PY
 Rscript --vanilla examples/published_gsea/prepare_reheat.R "$out/GSEA_results.rds" "$out/reheat.tsv"
 python "$builder" --results "$out/reheat.tsv" --out "$out/reheat" \
-  --study "Human end-stage heart failure | ReHeaT GSEA" --reference https://doi.org/10.1161/JAHA.120.019667 \
-  --positive "higher in failing hearts" --negative "lower in failing hearts"
+  --study "Human end-stage heart failure | ReHeaT GO GSEA" --reference https://doi.org/10.1161/JAHA.120.019667 \
+  --positive "higher in failing hearts" --negative "lower in failing hearts" \
+  --input-note "GO rows are shown. Adjusted P values use the original 5,998-test family."
+python "$builder" --results "$out/reheat.tsv" --out "$out/reheat-overlap" \
+  --study "ReHeaT overlap verification" --similarity overlap
 python scripts/threshold_sweep.py --caudate "$caudate" --reheat "$out/reheat.tsv" --out "$out/jaccard_sweep.tsv"
 cmp evaluation/jaccard_sweep.tsv "$out/jaccard_sweep.tsv"
 python tests/check_view_data.py "$out" "$caudate"

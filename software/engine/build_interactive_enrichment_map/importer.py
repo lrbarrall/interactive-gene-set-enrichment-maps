@@ -100,7 +100,7 @@ def import_results(results, *, out, adapter='canonical', source=None, correction
     edges=[e for e in edges if e['from'] in retained and e['to'] in retained]
     fields=list(all_rows[0]);write_tsv(tables/'all_terms.tsv',all_rows,fields)
     write_tsv(tables/'map_nodes.tsv',nodes,fields+['x','y'])
-    write_tsv(tables/'map_edges.tsv',edges,['from','to','shared_n','jaccard','shared_genes','edge_type'])
+    write_tsv(tables/'map_edges.tsv',edges,['from','to','shared_n','jaccard','similarity','shared_genes','edge_type'])
     write_tsv(tables/'map_modules.tsv',[],['module','theme','color'])
     write_tsv(tables/'module_audit.tsv',[],['uid','decision'])
     summary=dict(mode='import',imported_terms=len(rows),displayed_terms=len(nodes),edges=len(edges),

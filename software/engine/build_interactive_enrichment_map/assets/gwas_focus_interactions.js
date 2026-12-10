@@ -276,12 +276,12 @@ function renderDetails(id) {
   stats.textContent=`Nominal P = ${fmt(node.pvalue,6)} · pooled BH FDR = ${fmt(node.qvalue,6)} · ${node.core_count} prioritized genes: ${node.core_genes.replaceAll(';',', ')}. `;
   const record=document.createElement('a');record.href=node.source_url;record.target='_blank';record.rel='noopener';record.textContent='Pathway record';if(node.source_url)stats.append(record);
   const heading=document.createElement('div');heading.className='connection-heading';
-  const edges=[...(relatedEdges.get(id)||[])].sort((a,b)=>b.jaccard-a.jaccard);
+  const edges=[...(relatedEdges.get(id)||[])].sort((a,b)=>(b.similarity??b.jaccard)-(a.similarity??a.jaccard));
   heading.textContent=`${edges.length} connected pathways · exact shared genes`;
   const scroll=document.createElement('div');scroll.className='connection-scroll';
   const table=document.createElement('table');table.setAttribute('aria-label','Shared genes for the selected pathway');
   const header=document.createElement('thead');const tr=document.createElement('tr');
-  for(const label of ['Connected pathway','Shared prioritized genes','Jaccard']){const th=document.createElement('th');th.scope='col';th.textContent=label;tr.append(th);}
+  for(const label of ['Connected pathway','Shared prioritized genes',payload.meta.similarity_label||'Jaccard']){const th=document.createElement('th');th.scope='col';th.textContent=label;tr.append(th);}
   header.append(tr);table.append(header);const body=document.createElement('tbody');
   for(const edge of edges){
     const other=nodeById.get(edge.source===id?edge.target:edge.source);
@@ -289,7 +289,7 @@ function renderDetails(id) {
     button.type='button';button.className='connection-pick';button.textContent=other.description;
     button.addEventListener('click',()=>expandNeighborhood(other.id));name.append(button);
     const genes=document.createElement('td');genes.textContent=edge.shared_gene_symbols.replaceAll(';',', ');
-    const jaccard=document.createElement('td');jaccard.textContent=fmt(edge.jaccard,3);
+    const jaccard=document.createElement('td');jaccard.textContent=fmt(edge.similarity??edge.jaccard,3);
     row.append(name,genes,jaccard);body.append(row);
     row.addEventListener('pointerenter',()=>{
       edgeElements.get(edge).classList.add('is-inspected');

@@ -34,7 +34,7 @@ jobs:
       - name: Install reviewer dependencies
         run: |
           test "$(uname -m)" = '${{ matrix.architecture }}'
-          python -m pip install software/build_interactive_enrichment_map-0.3.1a12-py3-none-any.whl scipy==1.13.1
+          python -m pip install software/build_interactive_enrichment_map-0.4.0-py3-none-any.whl scipy==1.13.1
           Rscript --vanilla scripts/install_reviewer_r.R .Rlib-reviewer
           python -m pip freeze > .Rlib-reviewer/reviewer-python-versions.txt
       - name: Check examples and the threshold analysis

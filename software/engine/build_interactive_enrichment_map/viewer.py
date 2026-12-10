@@ -81,15 +81,19 @@ def _build_single_viewer(tables, out, metadata, config):
         for r in csv.DictReader(f, delimiter='\t'):
             a,b=lookup[r['from']],lookup[r['to']]
             genes=r['shared_genes'].split(';')
+            score = float(r.get('similarity') or r['jaccard'])
             edges.append(dict(source=a['id'],target=b['id'],shared=int(r['shared_n']),
-                jaccard=float(r['jaccard']),shared_gene_symbols=r['shared_genes'],
+                jaccard=float(r['jaccard']),similarity=score,shared_gene_symbols=r['shared_genes'],
                 gene_label=', '.join(genes),
                 gene_count=len(genes),edge_type=r['edge_type'],x1=a['px'],y1=a['py'],x2=b['px'],y2=b['py'],
-                stroke='#c0c5cb',width=0.6+float(r['jaccard'])*1.7,opacity=0.36))
+                stroke='#c0c5cb',width=0.6+score*1.7,opacity=0.36))
+    metric = config.get('similarity_metric', 'jaccard')
+    metric_label = 'Overlap coefficient' if metric == 'overlap' else 'Jaccard'
     payload=dict(nodes=nodes,edges=edges,modules=module_data,modulePolygons=polygons,
         meta=dict(nodeCount=len(nodes),edgeCount=len(edges),study=metadata['study'],
             method='Exploratory over-representation analysis, not MAGMA',
-            filters=f"Nominal P < {config['nominal_p_cutoff']}; ≥{config['min_hits']} query hits; edges ≥{config['min_shared_genes']} shared hits and Jaccard ≥{config['min_jaccard']}; modules ≥{config['min_module_terms']} terms",
+            filters=f"Nominal P < {config['nominal_p_cutoff']}; ≥{config['min_hits']} query hits; edges ≥{config['min_shared_genes']} shared hits and {metric_label} ≥{config[f'min_{metric}']}; modules ≥{config['min_module_terms']} terms",
+            similarity_metric=metric, similarity_label=metric_label,
             reference=metadata['reference'], config=config, evidence_min=evidence_min, evidence_max=evidence_max,
             edgeMeaning='Shared prioritized genes; neither log2 fold change nor GWAS effect direction'))
     html=v.build_html(payload)
@@ -143,7 +147,7 @@ def _build_single_viewer(tables, out, metadata, config):
         const title=document.createElement('strong'); title.textContent=n.label; panel.append(title,document.createElement('br'));
         const text=document.createElement('span'); text.textContent=`Nominal P = ${fmt(n.pvalue,6)}; pooled BH FDR = ${fmt(n.qvalue,6)}; ${n.core_count} prioritized genes: ${n.core_genes.replaceAll(';',', ')}. `; panel.append(text);
         const link=document.createElement('a'); link.href=n.source_url; link.target='_blank'; link.rel='noopener'; link.textContent='Pathway record'; if(n.source_url)panel.append(link);
-        const overlaps=document.createElement('div'); overlaps.textContent='Shared-gene links: '+(relatedEdges.get(id)||[]).map(e=>{const other=nodeById.get(e.source===id?e.target:e.source);return `${other.description} [${e.shared_gene_symbols.replaceAll(';',', ')}; J=${fmt(e.jaccard,3)}]`;}).join(' · '); panel.append(overlaps);
+        const overlaps=document.createElement('div'); overlaps.textContent='Shared-gene links: '+(relatedEdges.get(id)||[]).map(e=>{const other=nodeById.get(e.source===id?e.target:e.source);return `${other.description} [${e.shared_gene_symbols.replaceAll(';',', ')}; ${payload.meta.similarity_label||"Jaccard"}=${fmt(e.similarity??e.jaccard,3)}]`;}).join(' · '); panel.append(overlaps);
       }
       function resetAll(){resetExpandedNeighborhood(); clearFocus();zoomIndex=0;applyZoom(false);document.getElementById('search-status').textContent='';document.getElementById('details').textContent='Select a pathway to inspect its evidence and exact shared genes.';}
       document.getElementById('reset').addEventListener('click',resetAll);

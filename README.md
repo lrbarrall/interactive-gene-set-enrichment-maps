@@ -5,18 +5,18 @@ Build and share a pathway-overlap network as a single interactive HTML file. The
 | Start here | What it demonstrates |
 | --- | --- |
 | [Build your own map](docs/MAKE_YOUR_OWN_MAP.md) | Install the reviewer environment, prepare your data and generate a map. |
-| [BrainSeq caudate corrected GSEA](https://lrbarrall.github.io/interactive-gene-set-enrichment-maps/caudate/) | All 6,015 tests. The corrected network has 34 pathways and 93 links, with 15 more pathways in the separate table. The exploratory network has 74 pathways and 241 links. |
-| [ReHeaT exploratory GSEA](https://lrbarrall.github.io/interactive-gene-set-enrichment-maps/reheat/) | 74 exploratory pathways and 185 links when the corrected view is empty. |
+| [BrainSeq caudate corrected GSEA](https://lrbarrall.github.io/interactive-gene-set-enrichment-maps/caudate/) | GO and Reactome subset of the original 6,015-test family. The corrected network has 31 pathways and 80 links, with 14 separate rows. The exploratory network has 78 pathways and 200 links. |
+| [ReHeaT exploratory GSEA](https://lrbarrall.github.io/interactive-gene-set-enrichment-maps/reheat/) | GO subset of the original 5,998-test family. The exploratory network shows 96 pathways and 201 links. |
 | [Reviewer checks and threshold analysis](evaluation/README.md) · [Related tools](evaluation/related_tools.md) | Clean-install versions, unequal-P ORA cross-check and Jaccard sensitivity on frozen inputs. |
 
 ## Quick start
 
-Use Python 3.12 and R. From the repository root, run the following with a new output directory. This route uses the current CRAN binary packages on macOS. Linux may need its standard R build libraries.
+Use Python 3.12 and R. From the repository root, run the following with a new output directory. The installer restores the exact R package versions in the release lock file. macOS arm64 and Ubuntu x86-64 are supported build platforms. Windows builds are unsupported in this release.
 
 ```sh
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install software/build_interactive_enrichment_map-0.3.1a12-py3-none-any.whl scipy==1.13.1
+python -m pip install software/build_interactive_enrichment_map-0.4.0-py3-none-any.whl scipy==1.13.1
 Rscript --vanilla scripts/install_reviewer_r.R .Rlib-reviewer
 bash scripts/check_examples.sh reviewer-output .Rlib-reviewer
 ```
@@ -25,4 +25,4 @@ SciPy is used only for the independent regression cross-check. The ORA builder u
 
 ## Software and attribution
 
-Lorna Barrall and Consuelo Walss-Bass maintain this standalone software repository. The included engine wheel and matching source are version **0.3.1a12**. The signed viewer code, examples and reviewer checks are versioned by this repository. The original schizophrenia atlas remains available as a separate research-results gallery. [Source atlas](https://lrbarrall.github.io/Schizophrenia-Interactive-Enrichment-Map/gallery.html) · [MIT license](LICENSE) · [Citation metadata](CITATION.cff) · [Data and dependency notices](NOTICE.md)
+Lorna Barrall and Consuelo Walss-Bass maintain this standalone software repository. The included engine wheel and matching source are version **0.4.0**. The signed viewer code, examples and reviewer checks are versioned by this repository. The original schizophrenia atlas remains available as a separate research-results gallery. [Source atlas](https://lrbarrall.github.io/Schizophrenia-Interactive-Enrichment-Map/gallery.html) · [MIT license](LICENSE) · [Citation metadata](CITATION.cff) · [Data and dependency notices](NOTICE.md)

@@ -1,61 +1,61 @@
 dataset	view	metric	cutoff	cap	candidates	removed_initial	removed_by_cap	removed_final	displayed	edges	groups	largest_group	retained_id_jaccard_vs_default
-caudate	fdr	Jaccard	0.1	100	49	6	0	0	43	118	5	20	0.790698
-caudate	fdr	Jaccard	0.1	none	49	6	0	0	43	118	5	20	0.790698
-caudate	fdr	Jaccard	0.15	100	49	15	0	0	34	93	4	18	1.000000
-caudate	fdr	Jaccard	0.15	none	49	15	0	0	34	93	4	18	1.000000
-caudate	fdr	Jaccard	0.2	100	49	17	0	0	32	74	4	16	0.941176
-caudate	fdr	Jaccard	0.2	none	49	17	0	0	32	74	4	16	0.941176
-caudate	fdr	Jaccard	0.25	100	49	19	0	0	30	66	5	11	0.882353
-caudate	fdr	Jaccard	0.25	none	49	19	0	0	30	66	5	11	0.882353
-caudate	fdr	Jaccard	0.375	100	49	27	0	0	22	48	4	8	0.647059
-caudate	fdr	Jaccard	0.375	none	49	27	0	0	22	48	4	8	0.647059
-caudate	fdr	Jaccard	0.6	100	49	33	0	0	16	16	5	4	0.470588
-caudate	fdr	Jaccard	0.6	none	49	33	0	0	16	16	5	4	0.470588
-caudate	fdr	Overlap	0.375	100	49	11	0	0	38	96	4	17	0.846154
-caudate	fdr	Overlap	0.375	none	49	11	0	0	38	96	4	17	0.846154
-caudate	fdr	Overlap	0.6	100	49	17	0	0	32	81	4	14	0.833333
-caudate	fdr	Overlap	0.6	none	49	17	0	0	32	81	4	14	0.833333
-caudate	fdr	Equal-weight combined	0.375	100	49	19	0	0	30	80	4	14	0.882353
-caudate	fdr	Equal-weight combined	0.375	none	49	19	0	0	30	80	4	14	0.882353
-caudate	fdr	Equal-weight combined	0.6	100	49	25	0	0	24	48	3	11	0.705882
-caudate	fdr	Equal-weight combined	0.6	none	49	25	0	0	24	48	3	11	0.705882
-caudate	context	Jaccard	0.1	100	645	116	429	19	81	300	8	32	0.823529
-caudate	context	Jaccard	0.1	none	645	116	0	0	529	3421	16	244	0.139887
-caudate	context	Jaccard	0.15	100	645	195	350	26	74	241	7	32	1.000000
-caudate	context	Jaccard	0.15	none	645	195	0	0	450	2262	27	143	0.164444
-caudate	context	Jaccard	0.2	100	645	259	286	28	72	200	8	28	0.802469
-caudate	context	Jaccard	0.2	none	645	259	0	0	386	1568	33	108	0.182519
-caudate	context	Jaccard	0.25	100	645	322	223	35	65	183	9	16	0.635294
-caudate	context	Jaccard	0.25	none	645	322	0	0	323	1137	35	75	0.192192
-caudate	context	Jaccard	0.375	100	645	436	109	23	77	206	12	16	0.398148
-caudate	context	Jaccard	0.375	none	645	436	0	0	209	588	31	40	0.199153
-caudate	context	Jaccard	0.6	100	645	558	0	0	87	185	19	17	0.158273
-caudate	context	Jaccard	0.6	none	645	558	0	0	87	185	19	17	0.158273
-caudate	context	Overlap	0.375	100	645	136	409	19	81	293	4	42	0.823529
-caudate	context	Overlap	0.375	none	645	136	0	0	509	3226	12	247	0.145383
-caudate	context	Overlap	0.6	100	645	244	301	30	70	221	5	28	0.734940
-caudate	context	Overlap	0.6	none	645	244	0	0	401	1744	26	138	0.172840
-caudate	context	Equal-weight combined	0.375	100	645	233	312	31	69	236	5	30	0.787500
-caudate	context	Equal-weight combined	0.375	none	645	233	0	0	412	1871	28	138	0.171084
-caudate	context	Equal-weight combined	0.6	100	645	440	105	26	74	195	9	21	0.409524
-caudate	context	Equal-weight combined	0.6	none	645	440	0	0	205	598	26	58	0.202586
-reheat	context	Jaccard	0.1	100	533	101	332	27	73	211	5	37	0.814815
-reheat	context	Jaccard	0.1	none	533	101	0	0	432	2895	4	327	0.171296
-reheat	context	Jaccard	0.15	100	533	168	265	26	74	185	9	18	1.000000
-reheat	context	Jaccard	0.15	none	533	168	0	0	365	1934	11	256	0.202740
-reheat	context	Jaccard	0.2	100	533	224	209	30	70	162	9	21	0.734940
-reheat	context	Jaccard	0.2	none	533	224	0	0	309	1396	17	154	0.215873
-reheat	context	Jaccard	0.25	100	533	261	172	30	70	146	7	30	0.582418
-reheat	context	Jaccard	0.25	none	533	261	0	0	272	1071	20	94	0.222615
-reheat	context	Jaccard	0.375	100	533	344	89	20	80	147	15	9	0.400000
-reheat	context	Jaccard	0.375	none	533	344	0	0	189	592	26	30	0.234742
-reheat	context	Jaccard	0.6	100	533	446	0	0	87	168	17	13	0.125874
-reheat	context	Jaccard	0.6	none	533	446	0	0	87	168	17	13	0.125874
-reheat	context	Overlap	0.375	100	533	101	332	31	69	179	6	19	0.787500
-reheat	context	Overlap	0.375	none	533	101	0	0	432	2497	7	316	0.171296
-reheat	context	Overlap	0.6	100	533	205	228	35	65	136	9	18	0.828947
-reheat	context	Overlap	0.6	none	533	205	0	0	328	1314	15	233	0.214502
-reheat	context	Equal-weight combined	0.375	100	533	200	233	35	65	142	9	18	0.853333
-reheat	context	Equal-weight combined	0.375	none	533	200	0	0	333	1417	14	233	0.214925
-reheat	context	Equal-weight combined	0.6	100	533	343	90	25	75	133	13	16	0.342342
-reheat	context	Equal-weight combined	0.6	none	533	343	0	0	190	532	20	52	0.216590
+caudate	fdr	Jaccard	0.1	100	45	5	0	0	40	102	5	19	0.775000
+caudate	fdr	Jaccard	0.1	none	45	5	0	0	40	102	5	19	0.775000
+caudate	fdr	Jaccard	0.15	100	45	14	0	0	31	80	4	17	1.000000
+caudate	fdr	Jaccard	0.15	none	45	14	0	0	31	80	4	17	1.000000
+caudate	fdr	Jaccard	0.2	100	45	16	0	0	29	64	4	15	0.935484
+caudate	fdr	Jaccard	0.2	none	45	16	0	0	29	64	4	15	0.935484
+caudate	fdr	Jaccard	0.25	100	45	20	0	0	25	55	4	11	0.806452
+caudate	fdr	Jaccard	0.25	none	45	20	0	0	25	55	4	11	0.806452
+caudate	fdr	Jaccard	0.375	100	45	27	0	0	18	38	3	8	0.580645
+caudate	fdr	Jaccard	0.375	none	45	27	0	0	18	38	3	8	0.580645
+caudate	fdr	Jaccard	0.6	100	45	32	0	0	13	14	4	4	0.419355
+caudate	fdr	Jaccard	0.6	none	45	32	0	0	13	14	4	4	0.419355
+caudate	fdr	Overlap	0.375	100	45	10	0	0	35	85	4	16	0.833333
+caudate	fdr	Overlap	0.375	none	45	10	0	0	35	85	4	16	0.833333
+caudate	fdr	Overlap	0.6	100	45	15	0	0	30	71	4	14	0.848485
+caudate	fdr	Overlap	0.6	none	45	15	0	0	30	71	4	14	0.848485
+caudate	fdr	Equal-weight combined	0.375	100	45	17	0	0	28	70	4	14	0.903226
+caudate	fdr	Equal-weight combined	0.375	none	45	17	0	0	28	70	4	14	0.903226
+caudate	fdr	Equal-weight combined	0.6	100	45	23	0	0	22	42	3	11	0.709677
+caudate	fdr	Equal-weight combined	0.6	none	45	23	0	0	22	42	3	11	0.709677
+caudate	context	Jaccard	0.1	100	603	115	388	21	79	274	8	32	0.353448
+caudate	context	Jaccard	0.1	none	603	115	0	0	488	2924	18	221	0.159836
+caudate	context	Jaccard	0.15	100	603	185	318	23	77	243	7	33	0.409091
+caudate	context	Jaccard	0.15	none	603	185	0	0	418	1970	27	138	0.186603
+caudate	context	Jaccard	0.2	100	603	248	255	30	70	191	8	27	0.423077
+caudate	context	Jaccard	0.2	none	603	248	0	0	355	1385	32	94	0.219718
+caudate	context	Jaccard	0.25	100	603	309	194	32	68	177	10	16	0.505155
+caudate	context	Jaccard	0.25	none	603	309	0	0	294	1003	30	72	0.265306
+caudate	context	Jaccard	0.375	100	603	411	92	22	78	200	13	14	1.000000
+caudate	context	Jaccard	0.375	none	603	411	0	0	192	534	29	33	0.406250
+caudate	context	Jaccard	0.6	100	603	525	0	0	78	174	18	17	0.344828
+caudate	context	Jaccard	0.6	none	603	525	0	0	78	174	18	17	0.344828
+caudate	context	Overlap	0.375	100	603	132	371	21	79	285	4	42	0.353448
+caudate	context	Overlap	0.375	none	603	132	0	0	471	2784	13	218	0.165605
+caudate	context	Overlap	0.6	100	603	245	258	28	72	228	5	29	0.415094
+caudate	context	Overlap	0.6	none	603	245	0	0	358	1516	24	130	0.217877
+caudate	context	Equal-weight combined	0.375	100	603	230	273	25	75	251	5	34	0.403670
+caudate	context	Equal-weight combined	0.375	none	603	230	0	0	373	1636	26	133	0.209115
+caudate	context	Equal-weight combined	0.6	100	603	415	88	24	76	200	10	21	0.878049
+caudate	context	Equal-weight combined	0.6	none	603	415	0	0	188	532	24	54	0.407407
+reheat	context	Jaccard	0.1	100	370	101	169	27	73	195	9	30	0.320312
+reheat	context	Jaccard	0.1	none	370	101	0	0	269	1246	9	166	0.356877
+reheat	context	Jaccard	0.15	100	370	155	115	26	74	172	11	27	0.370968
+reheat	context	Jaccard	0.15	none	370	155	0	0	215	779	15	66	0.446512
+reheat	context	Jaccard	0.2	100	370	201	69	16	84	221	11	34	0.551724
+reheat	context	Jaccard	0.2	none	370	201	0	0	169	551	17	52	0.568047
+reheat	context	Jaccard	0.25	100	370	220	50	11	89	200	13	28	0.594828
+reheat	context	Jaccard	0.25	none	370	220	0	0	150	426	17	47	0.640000
+reheat	context	Jaccard	0.375	100	370	274	0	0	96	201	16	24	1.000000
+reheat	context	Jaccard	0.375	none	370	274	0	0	96	201	16	24	1.000000
+reheat	context	Jaccard	0.6	100	370	339	0	0	31	39	8	6	0.322917
+reheat	context	Jaccard	0.6	none	370	339	0	0	31	39	8	6	0.322917
+reheat	context	Overlap	0.375	100	370	99	171	28	72	173	10	28	0.333333
+reheat	context	Overlap	0.375	none	370	99	0	0	271	1124	7	143	0.354244
+reheat	context	Overlap	0.6	100	370	172	98	30	70	149	10	25	0.383333
+reheat	context	Overlap	0.6	none	370	172	0	0	198	572	18	74	0.484848
+reheat	context	Equal-weight combined	0.375	100	370	168	102	33	67	148	10	22	0.393162
+reheat	context	Equal-weight combined	0.375	none	370	168	0	0	202	623	19	56	0.475248
+reheat	context	Equal-weight combined	0.6	100	370	266	4	7	93	194	14	31	0.852941
+reheat	context	Equal-weight combined	0.6	none	370	266	0	0	104	212	15	31	0.834862

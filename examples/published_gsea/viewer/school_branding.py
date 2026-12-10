@@ -23,6 +23,8 @@ def brand_page(page):
     """Place the mark in the outer Evidence view box; it never enters the SVG."""
     page=re.sub(r'<style id="school-brand-style-v3">.*?</style>','',page,flags=re.S)
     page=re.sub(r'<div class="school-brand">.*?</div>','',page,flags=re.S)
+    if not (ROOT / "assets/school_logo.png").is_file():
+        return page
     css="""<style id="school-brand-style-v3">
     .evidence-bar{display:grid;grid-template-columns:max-content max-content max-content 1fr minmax(180px,320px);align-items:center}
     .evidence-bar>b{grid-column:1;grid-row:1}.evidence-bar #view-fdr{grid-column:2;grid-row:1}.evidence-bar #view-context{grid-column:3;grid-row:1}

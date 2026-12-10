@@ -30,7 +30,7 @@ from text_size_800 import add_large_text
 SLOT = re.compile(r'(<script id="enrichment-views" type="application/json">)(.*?)(</script>)', re.S)
 FILL = "Fill shows signed GSEA NES. Size shows the leading-edge gene count. Links show leading-edge overlap."
 CONTEXT = ("Exploratory P < 0.05, ≥3 leading-edge genes. Links require ≥2 shared genes and "
-           "Jaccard ≥0.15. Minimum degree 2 and maximum 100 pathways.")
+           "{metric} ≥{cutoff:g}. Minimum degree 2 and maximum 100 pathways.")
 
 CONFIG = dict(nominal_p_cutoff=.05, min_hits=3, min_shared_genes=2, min_jaccard=.15,
               min_module_terms=3, stability_runs=0, apply_source_caps=False)
@@ -209,29 +209,40 @@ def main():
     parser.add_argument("--reference", default="", help="Optional https:// source URL")
     parser.add_argument("--positive", default="positive NES", help="Meaning of positive NES")
     parser.add_argument("--negative", default="negative NES", help="Meaning of negative NES")
-    parser.add_argument("--min-jaccard", type=float, default=CONFIG["min_jaccard"],
-                        help="Minimum leading-edge Jaccard similarity (default 0.15)")
+    parser.add_argument("--similarity", choices=("jaccard", "overlap"), default="jaccard",
+                        help="Coefficient used to construct pathway links")
+    threshold = parser.add_mutually_exclusive_group()
+    threshold.add_argument("--min-similarity", type=float, help="Set the similarity cutoff for both views")
+    threshold.add_argument("--min-jaccard", type=float, help="Legacy spelling for a Jaccard override in both views")
     parser.add_argument("--input-note", default="", help="Describe a supplied subset or coverage limitation")
-    parser.add_argument("--nes-palette", choices=NES_PALETTES, default="red-green",
+    parser.add_argument("--nes-palette", choices=NES_PALETTES, default="blue-orange",
                         help="Signed NES palette. Use blue-orange for red–green colour-vision accessibility.")
     args = parser.parse_args()
-    if not 0 < args.min_jaccard <= 1:
-        parser.error("--min-jaccard must be greater than 0 and at most 1")
-    config = {**CONFIG, "min_jaccard": args.min_jaccard}
+    metric = args.similarity
+    cutoff = args.min_similarity if args.min_jaccard is None else args.min_jaccard
+    if args.min_jaccard is not None and metric != "jaccard":
+        parser.error("--min-jaccard requires --similarity jaccard")
+    if cutoff is not None and not 0 < cutoff <= 1:
+        parser.error("The similarity cutoff must be greater than 0 and at most 1")
+    default_context = .375 if metric == "jaccard" else .60
+    default_corrected = .15 if metric == "jaccard" else .60
+    key = f"min_{metric}"
+    config = {**CONFIG, "similarity_metric": metric, key: default_context if cutoff is None else cutoff}
+    fdr_config = {**config, key: default_corrected if cutoff is None else cutoff}
     palette = NES_PALETTES[args.nes_palette]
     if args.out.exists():
         parser.error("--out must be a new directory")
     rows = load_native(args.results)
     native = {r["uid"]: r for r in rows}
     context, context_audit = context_selection(rows, config)
-    fdr, other, corrected_audit = corrected_selection(rows, config)
+    fdr, other, corrected_audit = corrected_selection(rows, fdr_config)
     total_fdr = corrected_audit["supported"]
 
     with TemporaryDirectory(prefix="published-gsea-") as temp:
         temp = Path(temp)
         page, match, bundle = render_import(temp / "context", context or rows[:1], args, config)
         if fdr:
-            _, _, corrected_bundle = render_import(temp / "corrected", fdr, args, config)
+            _, _, corrected_bundle = render_import(temp / "corrected", fdr, args, fdr_config)
             bundle["views"]["fdr"] = corrected_bundle["views"]["fdr"]
 
     limit = max(abs(row["NES"]) for row in rows)
@@ -261,7 +272,8 @@ def main():
         payload["meta"].update(
             nodeCount=len(payload["nodes"]), edgeCount=len(payload["edges"]),
             method="Published pre-ranked GSEA",
-            filters=supported if key == "fdr" else CONTEXT.replace("≥0.15", f"≥{args.min_jaccard:g}"),
+            filters=supported if key == "fdr" else CONTEXT.format(
+                metric=payload["meta"]["similarity_label"], cutoff=config[f"min_{metric}"]),
             moduleMeaning="Connected groups by leading-edge overlap",
             edgeMeaning="Shared leading-edge genes",
             evidence_encoding="Signed normalized enrichment score",
@@ -283,6 +295,12 @@ def main():
         + escape(supported)
         + (f' <a href="{escape(args.reference, quote=True)}">Study source</a>' if args.reference else "")
         + "</p>"
+    )
+    label = "Jaccard" if metric == "jaccard" else "Overlap coefficient"
+    footer += (
+        '<p style="margin:0;padding:0 20px 12px">Exploratory groups reflect ranked entry, the '
+        f'{DISPLAY_CAP}-pathway cap, degree pruning and {label} ≥ {config[f"min_{metric}"]:g}. '
+        f'The corrected network uses {label} ≥ {fdr_config[f"min_{metric}"]:g}.</p>'
     )
     if args.input_note:
         footer += '<p style="margin:0;padding:0 20px 12px">' + escape(args.input_note) + '</p>'
@@ -313,13 +331,13 @@ def main():
         engine_version=__version__,
         input_sha256=digest(args.results), supplied_tests=len(rows), corrected_terms=total_fdr,
         corrected_in_modules=len(fdr), other_significant=len(other), display_config=config,
+        corrected_display_config=fdr_config,
         corrected_audit=corrected_audit, input_note=args.input_note,
         context=dict(**context_audit, terms=len(payload["nodes"]), edges=len(payload["edges"]),
                      groups=len(payload["modules"])),
         outputs={name: digest(args.out / name) for name in ("index.html", "map_data.json", "map.svg", "context.svg")},
     )
-    if args.nes_palette != "red-green":
-        manifest["nes_palette"] = args.nes_palette
+    manifest["nes_palette"] = args.nes_palette
     (args.out / "provenance.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"Open {args.out / 'index.html'} ({len(payload['nodes'])} exploratory terms, {len(payload['edges'])} links).")
 

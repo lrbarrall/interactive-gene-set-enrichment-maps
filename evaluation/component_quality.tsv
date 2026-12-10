@@ -1,0 +1,13 @@
+dataset	jaccard_cutoff	candidates	retained	groups	largest_group	silhouette	dunn
+caudate_gsea_corrected	0.15	45	31	4	17	0.291315	0.975369
+caudate_gsea_corrected	0.25	45	25	4	11	0.376356	0.986088
+caudate_gsea_corrected	0.375	45	18	3	8	0.478013	0.886850
+caudate_gsea_corrected	0.6	45	13	4	4	0.567166	0.876923
+reheat_gsea_exploratory	0.15	370	215	15	66	0.147331	0.833333
+reheat_gsea_exploratory	0.25	370	150	17	47	0.249846	0.777778
+reheat_gsea_exploratory	0.375	370	96	16	24	0.424679	0.666667
+reheat_gsea_exploratory	0.6	370	31	8	6	0.700617	0.872727
+caudate_ora_corrected	0.15	13	8	2	4	0.204058	0.948556
+caudate_ora_corrected	0.25	13	4	1	4	NA	NA
+caudate_ora_corrected	0.375	13	0	0	0	NA	NA
+caudate_ora_corrected	0.6	13	0	0	0	NA	NA

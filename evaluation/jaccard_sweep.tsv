@@ -1,9 +1,9 @@
 dataset	min_jaccard	candidates	removed_before_cap	removed_by_cap	removed_after_cap	displayed_terms	edges	groups	largest_group
-caudate_corrected	0.1	49	6	0	0	43	118	5	20
-reheat_exploratory	0.1	533	101	332	27	73	211	5	37
-caudate_corrected	0.15	49	15	0	0	34	93	4	18
-reheat_exploratory	0.15	533	168	265	26	74	185	9	18
-caudate_corrected	0.2	49	17	0	0	32	74	4	16
-reheat_exploratory	0.2	533	224	209	30	70	162	9	21
-caudate_corrected	0.25	49	19	0	0	30	66	5	11
-reheat_exploratory	0.25	533	261	172	30	70	146	7	30
+caudate_corrected	0.1	45	5	0	0	40	102	5	19
+reheat_exploratory	0.1	370	101	169	27	73	195	9	30
+caudate_corrected	0.15	45	14	0	0	31	80	4	17
+reheat_exploratory	0.15	370	155	115	26	74	172	11	27
+caudate_corrected	0.2	45	16	0	0	29	64	4	15
+reheat_exploratory	0.2	370	201	69	16	84	221	11	34
+caudate_corrected	0.25	45	20	0	0	25	55	4	11
+reheat_exploratory	0.25	370	220	50	11	89	200	13	28

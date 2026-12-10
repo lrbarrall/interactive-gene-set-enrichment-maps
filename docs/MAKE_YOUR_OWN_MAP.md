@@ -4,7 +4,7 @@ Choose the workflow for the data you have. [Build an ORA map](#1-obtain-the-buil
 
 ## 1. Obtain the build software
 
-The open-source analysis engine is **build_interactive_enrichment_map 0.3.1a12**, a Python package that calls R. The [installable wheel](../software/build_interactive_enrichment_map-0.3.1a12-py3-none-any.whl), [editable source](../software/engine/) and license are included in this public repository. No login, private access or author-provided file is required. It is not an R package installed with `install.packages()`.
+The open-source analysis engine is **build_interactive_enrichment_map 0.4.0**, a Python package that calls R. The [installable wheel](../software/build_interactive_enrichment_map-0.4.0-py3-none-any.whl), [editable source](../software/engine/) and license are included in this public repository. No login, private access or author-provided file is required. It is not an R package installed with `install.packages()`.
 
 Use Python 3.12, the version exercised on both hosted runners, and install R, with `Rscript` on your PATH. The hosted installs used R 4.6.2. Download/extract this public repository, open a terminal in its root folder, and run:
 
@@ -12,12 +12,11 @@ Use Python 3.12, the version exercised on both hosted runners, and install R, wi
 python -m venv .venv
 # macOS/Linux:
 source .venv/bin/activate
-# Windows PowerShell instead: .venv\Scripts\Activate.ps1
-python -m pip install software/build_interactive_enrichment_map-0.3.1a12-py3-none-any.whl
+python -m pip install software/build_interactive_enrichment_map-0.4.0-py3-none-any.whl
 Rscript --vanilla scripts/install_reviewer_r.R .Rlib-reviewer
 ```
 
-The reviewer installer uses current CRAN binaries on macOS and records the resolved versions. Hosted installs passed on macOS 26 arm64 and Ubuntu 24.04 x86-64. The artificial example also retains the separate archived study dependency specification and installer. The historical pins may require source compilation. [Reviewer checks](../evaluation/README.md) · [Recorded release environments](../evaluation/v0.1.1-ci-environments.json)
+The installer restores the exact CRAN versions in the [release lock file](../scripts/reviewer-r-lock.tsv), preferring matching binaries on macOS. Hosted installs passed on macOS 26 arm64 and Ubuntu 24.04 x86-64. The artificial example also retains the separate archived study dependency specification and installer. The historical pins may require source compilation. [Reviewer checks](../evaluation/README.md) · [Historical CI environments](../evaluation/v0.1.1-ci-environments.json)
 
 ## 2. Prepare four input files
 
@@ -53,7 +52,7 @@ python -m build_interactive_enrichment_map build \
   --out my_map
 ```
 
-The backslashes continue a command in macOS/Linux shells; in PowerShell put the command on one line. `my_map` must not already exist. Double-click `my_map/index.html` to view the map offline.
+The backslashes continue a command in macOS and Linux shells. Windows builds are unsupported in this release. `my_map` must not already exist. Double-click `my_map/index.html` to view the map offline.
 
 The supplied settings test pathways with 10–500 background genes, use pathway BH FDR < 0.05, and select exploratory terms at nominal P < 0.01 with at least three query hits. Edges require at least two shared query genes and hit-set Jaccard ≥ 0.15. Minimum module size is three; within-source redundancy Jaccard is 0.5; source caps are disabled. Repeated clustering uses 500 runs, seed 149 and consensus cutoff 0.8. These are study choices, not universal biological thresholds. ORA uses a one-sided hypergeometric test and pooled BH over all size-eligible pathways, including zero-hit terms.
 
@@ -65,7 +64,7 @@ Keep `inputs/`, `tables/`, `provenance.json`, `analysis.log`, `community.log` an
 
 ## The engine and the current atlas
 
-The steps above produce a complete interactive map using the public engine. Version 0.3.1a12 is the public ORA and viewer engine; the dated atlas snapshot adds subsequent study-specific rendering refinements. These include module-only displays capped at 100 terms, a separate corrected-outsider table, elliptical focus and newer label/hover handling. Installing the engine alone does not add every atlas refinement. See the [viewer guide](VIEWER_GUIDE.md) and [reviewer checks](../evaluation/README.md) for the distinction.
+The steps above produce a complete interactive map using the public engine. Version 0.4.0 is the public ORA and viewer engine; the dated atlas snapshot adds subsequent study-specific rendering refinements. These include module-only displays capped at 100 terms, a separate corrected-outsider table, elliptical focus and newer label/hover handling. Installing the engine alone does not add every atlas refinement. See the [viewer guide](VIEWER_GUIDE.md) and [reviewer checks](../evaluation/README.md) for the distinction.
 
 ## Worked example: published heart failure GSEA
 
@@ -79,13 +78,12 @@ Download or clone this repository and open a terminal at its root. Use Python 3.
 python -m venv .venv
 # macOS/Linux
 source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install software/build_interactive_enrichment_map-0.3.1a12-py3-none-any.whl
+python -m pip install software/build_interactive_enrichment_map-0.4.0-py3-none-any.whl
 mkdir reheat-input
 curl -fL https://raw.githubusercontent.com/saezlab/reheat/3af79e23d1ce4245f5fa6c2baf13b1a57d37e0d8/data/GSEA_results.rds -o reheat-input/GSEA_results.rds
 ```
 
-You can also [download the original RDS in your browser](https://raw.githubusercontent.com/saezlab/reheat/3af79e23d1ce4245f5fa6c2baf13b1a57d37e0d8/data/GSEA_results.rds) and save it in the new `reheat-input` folder. On Windows use `curl.exe` or the browser download. The source file's SHA-256 is `f686de70fa1165c72722a30a1905e7e0be8ee86f8b86919fb7094ddaae52322f`.
+You can also [download the original RDS in your browser](https://raw.githubusercontent.com/saezlab/reheat/3af79e23d1ce4245f5fa6c2baf13b1a57d37e0d8/data/GSEA_results.rds) and save it in the new `reheat-input` folder. The browser download also works without curl. The source file's SHA-256 is `f686de70fa1165c72722a30a1905e7e0be8ee86f8b86919fb7094ddaae52322f`.
 
 ### 2. Format the data as a tab-separated table
 
@@ -93,7 +91,7 @@ You can also [download the original RDS in your browser](https://raw.githubuserc
 Rscript --vanilla examples/published_gsea/prepare_reheat.R reheat-input/GSEA_results.rds reheat-input/reheat_results.tsv
 ```
 
-The [converter](../examples/published_gsea/prepare_reheat.R) flattens the leading-edge gene list into one cell per pathway, joins collection and pathway ID into a unique key, and records the correction method and scope. It checks the published BH q values against the original family of 5,998 tests. It writes the original P, q, ES and NES at full precision. Published pathway IDs are retained alongside readable labels.
+The [converter](../examples/published_gsea/prepare_reheat.R) flattens the leading-edge gene list into one cell per pathway, joins collection and pathway ID into a unique key, and records the correction method and scope. It checks the published BH q values against the original family of 5,998 tests. It writes the original P, q, ES and NES at full precision for GO rows. The optional third argument `--all-collections` is for local work with the upstream file under its source terms. Published pathway IDs are retained alongside readable labels.
 
 To bring your own already-computed GSEA, add your export to a local input folder and save a UTF-8 TSV with the following headers. Keep all reported tests with usable signed scores. For a pathway with unavailable statistics, retain its row in your original full report and document its omission from the map input. Preserve the upstream adjustment method and family.
 
@@ -125,9 +123,9 @@ python examples/published_gsea/build_map.py \
 
 For another dataset, replace the results path, title, source link and positive/negative labels to match its contrast. Choose a new output folder each time. Double-click `my_reheat_map/index.html` to open the self-contained viewer. Keep `provenance.json`, `map_data.json`, the SVGs and your original results alongside the HTML for reproducibility. The build runs locally.
 
-The atlas display uses adjusted P < 0.05 with a declared correction method and scope. Exploratory terms need nominal P < 0.05 and at least three leading-edge genes. Links require two shared genes and leading-edge Jaccard ≥ 0.15. Groups need at least three terms. Exploratory terms need two neighbors before and after the 100-pathway cap. Ranking uses adjusted P, nominal P, descending leading-edge count and pathway identifier.
+The atlas display uses adjusted P < 0.05 with a declared correction method and scope. Exploratory terms need nominal P < 0.05 and at least three leading-edge genes. Links require two shared genes. The default leading-edge Jaccard cutoff is 0.375 for exploratory GSEA and 0.15 for corrected GSEA. Use `--similarity overlap` for the overlap coefficient or `--min-similarity` to apply a specified cutoff to both views. Groups need at least three terms. Exploratory terms need two neighbors before and after the 100-pathway cap. Ranking uses adjusted P, nominal P, descending leading-edge count and pathway identifier.
 
-The ReHeaT example gives **74 exploratory pathways, 185 links and nine groups**. The two corrected views are empty because no pathway reached pooled BH q < 0.05. The HTML opens in **Exploratory context**. Search for `NABA_CORE_MATRISOME` to inspect its NES of about +1.839 and exact leading-edge genes. Use **Gene labels** to see the genes shared with connected pathways. [Expected counts and source checksums](reheat/provenance.json)
+The ReHeaT GO example gives **96 exploratory pathways, 201 links and 16 groups**. The two corrected views are empty because no pathway reached pooled BH q < 0.05. The HTML opens in **Exploratory context**. Select any pathway to inspect signed NES and its exact leading-edge genes. Use **Gene labels** to see the genes shared with connected pathways. [Expected counts and source checksums](reheat/provenance.json)
 
 ### 4. Upload the HTML and share a link
 
@@ -138,19 +136,19 @@ The ReHeaT example gives **74 exploratory pathways, 185 links and nine groups**.
 
 ## Worked example with corrected pathways
 
-[Open the BrainSeq caudate map](https://lrbarrall.github.io/interactive-gene-set-enrichment-maps/caudate/). The [caudate fixture](../examples/caudate/gsea_results.tsv) contains the original statistics for all 6,015 tests and leading-edge genes for the 645 pathways with nominal or adjusted P < 0.05. Run the signed builder from the repository root:
+[Open the BrainSeq caudate map](https://lrbarrall.github.io/interactive-gene-set-enrichment-maps/caudate/). The [caudate fixture](../examples/caudate/gsea_results.tsv) contains 5,707 GO and Reactome rows, with original statistics from the 6,015-test family. Leading-edge genes are included for supplied pathways with nominal or adjusted P < 0.05. Run the signed builder from the repository root:
 
 ```sh
 python examples/published_gsea/build_map.py \
   --results examples/caudate/gsea_results.tsv \
-  --study "BrainSeq caudate | GSEA" \
+  --study "BrainSeq caudate | GO and Reactome GSEA" \
   --reference https://doi.org/10.1038/s41593-022-01182-7 \
   --positive "higher in schizophrenia" --negative "lower in schizophrenia" \
-  --input-note "Statistics cover all 6,015 original tests. Leading-edge genes are included for pathways with nominal or adjusted P < 0.05." \
+  --input-note "GO and Reactome rows are shown. Adjusted P values use the original 6,015-test family." \
   --out my_caudate_map
 ```
 
-Expect 34 corrected pathways, 93 links and four connected groups. The separate table lists the remaining 15 corrected pathways. The exploratory tab selects from the nominal candidates across the full family and shows 74 pathways, 241 links and seven groups. The HTML includes stage counts under **Pathway selection and counts**. Use `--min-jaccard` to explore the effect of changing the overlap cutoff. The current repository adds `--nes-palette blue-orange`, with orange for negative NES and blue for positive NES. Numeric signed NES remains available in the viewer. [Build manifest](caudate/provenance.json) · [Fixture provenance](../examples/caudate/source.json) · [Threshold analysis](../evaluation/README.md)
+Expect 31 corrected pathways, 80 links and four connected groups. The separate table lists 14 additional corrected pathways. The exploratory tab shows 78 pathways, 200 links and 13 groups. The viewer reports ranked entry, the cap and both degree filters. Blue and orange encode positive and negative signed NES. [Build manifest](caudate/provenance.json) · [Fixture provenance](../examples/caudate/source.json) · [Threshold analysis](../evaluation/README.md)
 
 ## Share your map
 
@@ -158,4 +156,4 @@ Share the generated HTML, or host `index.html` with GitHub Pages for a public in
 
 ## Cite the tool
 
-If you use this software, cite Barrall and Walss-Bass (2026), **build_interactive_enrichment_map**, version **0.3.1a12**, and this public repository. See [citation metadata](../CITATION.cff). Record the version, configuration and repository commit used; also cite your study data, annotation providers and analysis packages.
+If you use this software, cite Barrall and Walss-Bass (2026), **build_interactive_enrichment_map**, version **0.4.0**, and this public repository. See [citation metadata](../CITATION.cff). Record the version, configuration and repository commit used; also cite your study data, annotation providers and analysis packages.

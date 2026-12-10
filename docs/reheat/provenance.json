@@ -1,8 +1,8 @@
 {
   "mode": "published GSEA with atlas display selection and layout",
-  "engine_version": "0.3.1a12",
-  "input_sha256": "bf9f83f4605bc009584ade306d6dd4b964ee6baf853adba10c927d676c8f4d28",
-  "supplied_tests": 5998,
+  "engine_version": "0.4.0",
+  "input_sha256": "41278dc2df4a68ad5041b10aa4fd58577e9e304417bb1572cb9f297df456d231",
+  "supplied_tests": 4589,
   "corrected_terms": 0,
   "corrected_in_modules": 0,
   "other_significant": 0,
@@ -10,10 +10,21 @@
     "nominal_p_cutoff": 0.05,
     "min_hits": 3,
     "min_shared_genes": 2,
+    "min_jaccard": 0.375,
+    "min_module_terms": 3,
+    "stability_runs": 0,
+    "apply_source_caps": false,
+    "similarity_metric": "jaccard"
+  },
+  "corrected_display_config": {
+    "nominal_p_cutoff": 0.05,
+    "min_hits": 3,
+    "min_shared_genes": 2,
     "min_jaccard": 0.15,
     "min_module_terms": 3,
     "stability_runs": 0,
-    "apply_source_caps": false
+    "apply_source_caps": false,
+    "similarity_metric": "jaccard"
   },
   "corrected_audit": {
     "supported": 0,
@@ -22,22 +33,23 @@
     "removed_by_group_minimum_after_cap": 0,
     "displayed": 0
   },
-  "input_note": "",
+  "input_note": "GO rows are shown. Adjusted P values use the original 5,998-test family.",
   "context": {
-    "candidates": 533,
-    "removed_by_degree_before_cap": 168,
-    "eligible_before_cap": 365,
-    "removed_by_cap": 265,
-    "removed_by_degree_after_cap": 26,
-    "displayed": 74,
-    "terms": 74,
-    "edges": 185,
-    "groups": 9
+    "candidates": 370,
+    "removed_by_degree_before_cap": 274,
+    "eligible_before_cap": 96,
+    "removed_by_cap": 0,
+    "removed_by_degree_after_cap": 0,
+    "displayed": 96,
+    "terms": 96,
+    "edges": 201,
+    "groups": 16
   },
   "outputs": {
-    "index.html": "746c25b68cb89c7cd614ce19f6f036cb54867d0ade20883ffb16f2428685ae7b",
-    "map_data.json": "b0dbf789de6779c396e149c15d84268eadd1c74d0ab8cb90caaff67bd853ba65",
-    "map.svg": "3aad24243a025157f51be1a4a30131f6f9b7c05ff895bbee33e4ddd9eea3977e",
-    "context.svg": "776c58c6653978fcb5e553595bebbdf8dc8316a3c64d47706af8cd77ddcb8d54"
-  }
+    "index.html": "f86bf2192321e1f343f23fb5dfa3c45a6cfe672562b236ee68ed2620cd5ff634",
+    "map_data.json": "b82f37b5bc7499d4ae33b668020e68eae319c77c0e6f4a7635150319636447b8",
+    "map.svg": "6a5fcf5e865dfbcd3707c463234d43318797c5f636d64cf2912794627637e6f2",
+    "context.svg": "eb9b9055643aa0f2c3a096a843d0f98724d84fc3797c66bf57d3929786d43117"
+  },
+  "nes_palette": "blue-orange"
 }

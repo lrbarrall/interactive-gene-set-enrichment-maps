@@ -38,7 +38,7 @@ def layout_modules(payload):
         if x>120 and x+width>target+120:x=120;y+=rowheight+180;rowheight=0
         cx=x+width/2;cy=y+height/2+40
         ids=sorted(n['id'] for n in nodes);idset=set(ids)
-        edges=[(e['source'],e['target'],float(e.get('jaccard',e.get('weight',1)))) for e in payload['edges'] if e['source'] in idset and e['target'] in idset]
+        edges=[(e['source'],e['target'],float(e.get('similarity',e.get('jaccard',e.get('weight',1))))) for e in payload['edges'] if e['source'] in idset and e['target'] in idset]
         positions=spring_positions(ids,edges,radius)
         for n in nodes:
             dx,dy=positions[n['id']];n['px']=round(cx+float(dx),3);n['py']=round(cy+float(dy),3)

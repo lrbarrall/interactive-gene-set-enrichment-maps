@@ -1,43 +1,55 @@
 {
   "mode": "published GSEA with atlas display selection and layout",
-  "engine_version": "0.3.1a12",
-  "input_sha256": "268f9fca50ee6f37a4493203cb40ea7d14c0dc7b2c91012d89687abfc8087c1c",
-  "supplied_tests": 6015,
-  "corrected_terms": 49,
-  "corrected_in_modules": 34,
-  "other_significant": 15,
+  "engine_version": "0.4.0",
+  "input_sha256": "4030db0ba342381836a5329128c7076a01540787e6186b9a8fb0fd27f7a47a59",
+  "supplied_tests": 5707,
+  "corrected_terms": 45,
+  "corrected_in_modules": 31,
+  "other_significant": 14,
   "display_config": {
+    "nominal_p_cutoff": 0.05,
+    "min_hits": 3,
+    "min_shared_genes": 2,
+    "min_jaccard": 0.375,
+    "min_module_terms": 3,
+    "stability_runs": 0,
+    "apply_source_caps": false,
+    "similarity_metric": "jaccard"
+  },
+  "corrected_display_config": {
     "nominal_p_cutoff": 0.05,
     "min_hits": 3,
     "min_shared_genes": 2,
     "min_jaccard": 0.15,
     "min_module_terms": 3,
     "stability_runs": 0,
-    "apply_source_caps": false
+    "apply_source_caps": false,
+    "similarity_metric": "jaccard"
   },
   "corrected_audit": {
-    "supported": 49,
-    "other_significant": 15,
+    "supported": 45,
+    "other_significant": 14,
     "removed_by_cap": 0,
     "removed_by_group_minimum_after_cap": 0,
-    "displayed": 34
+    "displayed": 31
   },
-  "input_note": "Statistics cover all 6,015 original tests. Leading-edge genes are included for pathways with nominal or adjusted P < 0.05.",
+  "input_note": "GO and Reactome rows are shown. Adjusted P values use the original 6,015-test family.",
   "context": {
-    "candidates": 645,
-    "removed_by_degree_before_cap": 195,
-    "eligible_before_cap": 450,
-    "removed_by_cap": 350,
-    "removed_by_degree_after_cap": 26,
-    "displayed": 74,
-    "terms": 74,
-    "edges": 241,
-    "groups": 7
+    "candidates": 603,
+    "removed_by_degree_before_cap": 411,
+    "eligible_before_cap": 192,
+    "removed_by_cap": 92,
+    "removed_by_degree_after_cap": 22,
+    "displayed": 78,
+    "terms": 78,
+    "edges": 200,
+    "groups": 13
   },
   "outputs": {
-    "index.html": "59ec024b4edf49a298607c9169da6489988f1b52476bdce3095245bdb953469c",
-    "map_data.json": "209d484bac2d8e2266793d225ec9d250a7e8566d1c0360cff991d609da905a71",
-    "map.svg": "e27c4d82bcea8433a8e5a0a40cbbb164a1b80a3ed9926950cffbc5519f04a8c6",
-    "context.svg": "b1f418e06b419a7ddebf5a145b6f01f25e8d2915de299b51695933bd08b27e42"
-  }
+    "index.html": "40d0e0cac6136808819b03a3ab3bb2a7ec8117ea7c729786b7b4a6709630dd9a",
+    "map_data.json": "26cc15aa1ca33aa69a702c8286c9990506ce6311f7f3dfa42e153eb5379b922a",
+    "map.svg": "f30f0f8febea97b18ff38f3f9f4b3394e603e3c6453bb0e7d93b4eb7e120be06",
+    "context.svg": "0f2fc8dfec40c612e9ab7f81b933ad2956bcd481441d861abdfa2f70fb0c00da"
+  },
+  "nes_palette": "blue-orange"
 }

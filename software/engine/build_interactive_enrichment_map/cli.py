@@ -19,6 +19,7 @@ from . import __version__
 DEFAULTS = {
     "min_set_size": 10, "max_set_size": 500, "nominal_p_cutoff": 0.01,
     "min_hits": 3, "min_shared_genes": 2, "min_jaccard": 0.15,
+    "similarity_metric": "jaccard", "min_overlap": 0.60,
     "min_module_terms": 3, "redundancy_jaccard": 0.5, "seed": 149,
     "fdr_cutoff": 0.05, "default_source_cap": 24, "apply_source_caps": False,
     "stability_runs": 100, "consensus_cutoff": 0.80,
@@ -108,7 +109,9 @@ def load_config(path):
             raise ValueError("Invalid positive integer configuration: " + key)
     if cfg["min_module_terms"] < 3 or cfg["max_set_size"] < cfg["min_set_size"]:
         raise ValueError("Modules require at least three terms; set-size limits must be ordered")
-    for key in ["nominal_p_cutoff", "min_jaccard", "redundancy_jaccard", "fdr_cutoff", "consensus_cutoff"]:
+    if cfg["similarity_metric"] not in ("jaccard", "overlap"):
+        raise ValueError("similarity_metric must be jaccard or overlap")
+    for key in ["nominal_p_cutoff", "min_jaccard", "min_overlap", "redundancy_jaccard", "fdr_cutoff", "consensus_cutoff"]:
         if isinstance(cfg[key], bool) or not isinstance(cfg[key], (int, float)) or not math.isfinite(cfg[key]) or not 0 < cfg[key] <= 1:
             raise ValueError("Probability or similarity must be in (0,1]: " + key)
     if not isinstance(cfg["caps"], dict) or any(type(v) is not int or v < 1 for v in cfg["caps"].values()):
@@ -122,8 +125,10 @@ def load_config(path):
 def run(args):
     rscript = shutil.which(args.rscript)
     if not rscript:
-        raise ValueError("Rscript was not found; install R and the dependencies in renv.lock")
+        raise ValueError("Rscript was not found; install R and run scripts/install_reviewer_r.R")
     cfg = load_config(args.config)
+    if cfg["similarity_metric"] != "jaccard":
+        raise ValueError("ORA uses Jaccard. The overlap coefficient is available for imported results.")
     if getattr(args, "legacy_source_caps", False):
         cfg["apply_source_caps"] = True
     if getattr(args, "no_source_caps", False):

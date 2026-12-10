@@ -131,6 +131,7 @@ def main():
     parser.add_argument("--caudate", type=Path, required=True)
     parser.add_argument("--reheat", type=Path, required=True)
     parser.add_argument("--demo-root", type=Path, required=True)
+    parser.add_argument("--context-cutoff", type=float, default=.375)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
@@ -145,7 +146,8 @@ def main():
                          "edges", "groups", "largest_group", "retained_id_jaccard_vs_default"))
         for dataset, view, source in datasets:
             candidates, pairs = candidate_pairs(read_rows(source), view)
-            baseline, edges, groups, adjacency, _ = display(candidates, pairs, view, 1, .15, 100)
+            baseline_cutoff = .15 if view == "fdr" else args.context_cutoff
+            baseline, edges, groups, adjacency, _ = display(candidates, pairs, view, 1, baseline_cutoff, 100)
             data = json.loads((args.demo_root / dataset / "map_data.json").read_text())
             verify(data["views"][view], baseline, edges, groups)
             if dataset == "caudate" and view == "fdr":
