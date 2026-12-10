@@ -1,4 +1,4 @@
-# build_interactive_enrichment_map 0.3.1a11
+# build_interactive_enrichment_map 0.3.1a12
 
 MIT-licensed Python/R engine for constructing interactive enrichment maps from your own gene lists, eligible backgrounds and pathway membership files. The Python, R, JavaScript, CSS and bundled viewer assets here are byte-for-byte copies of the package files inside the accompanying archived wheel. The packaging configuration and this README were added for public source installation; rebuilt wheel metadata and archive hashes can differ from the archived wheel.
 
@@ -7,7 +7,7 @@ Follow [Make your own map](../../docs/MAKE_YOUR_OWN_MAP.md) for complete input f
 From the public repository root, install the archived wheel:
 
 ```sh
-python -m pip install software/build_interactive_enrichment_map-0.3.1a11-py3-none-any.whl
+python -m pip install software/build_interactive_enrichment_map-0.3.1a12-py3-none-any.whl
 ```
 
 Or install this editable source instead:

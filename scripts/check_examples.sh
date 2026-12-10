@@ -6,17 +6,17 @@ mkdir "$out"
 toy=examples/make_your_own_map
 unequal=tests/fixtures/unequal_ora
 python -m build_interactive_enrichment_map build --query "$toy/query.txt" --background "$toy/background.txt" \
-  --sets "$toy/sets.tsv" --config "$toy/config.json" --r-library "$rlib" --study "Synthetic ORA" --out "$out/ora"
+  --sets "$toy/sets.tsv" --config "$toy/config.json" --r-library "$rlib" --study "Synthetic ORA" --out "$out/ora" | tee "$out/ora-cli.log"
 python -m build_interactive_enrichment_map build --query "$unequal/query.txt" --background "$unequal/background.txt" \
-  --sets "$unequal/sets.tsv" --config "$unequal/config.json" --r-library "$rlib" --study "Unequal-P ORA" --out "$out/unequal"
+  --sets "$unequal/sets.tsv" --config "$unequal/config.json" --r-library "$rlib" --study "Unequal-P ORA" --out "$out/unequal" | tee "$out/unequal-cli.log"
 python tests/check_ora.py "$unequal" "$out/unequal" | tee "$out/ora-cross-check.tsv"
 
 builder=examples/published_gsea/build_map.py
-caudate=examples/caudate/corrected_results.tsv
+caudate=examples/caudate/gsea_results.tsv
 python "$builder" --results "$caudate" --out "$out/caudate" \
-  --study "BrainSeq caudate | corrected GSEA" --reference https://doi.org/10.1038/s41593-022-01182-7 \
+  --study "BrainSeq caudate | GSEA" --reference https://doi.org/10.1038/s41593-022-01182-7 \
   --positive "higher in schizophrenia" --negative "lower in schizophrenia" \
-  --input-note "This fixture contains the 49 corrected terms from the 6,015-pathway analysis. Its context tab is limited to those supplied rows."
+  --input-note "Statistics cover all 6,015 original tests. Leading-edge genes are included for pathways with nominal or adjusted P < 0.05."
 
 curl -fLsS https://raw.githubusercontent.com/saezlab/reheat/3af79e23d1ce4245f5fa6c2baf13b1a57d37e0d8/data/GSEA_results.rds -o "$out/GSEA_results.rds"
 python - "$out/GSEA_results.rds" <<'PY'

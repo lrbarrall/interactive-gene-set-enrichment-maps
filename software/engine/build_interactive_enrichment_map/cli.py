@@ -192,14 +192,18 @@ def run(args):
     timings["clustering_seconds"] = time.perf_counter()-started
     started = time.perf_counter()
     from .viewer import build_viewer
-    build_viewer(tables, out, {"study":args.study, "reference":args.reference}, cfg)
+    viewer = build_viewer(tables, out, {"study":args.study, "reference":args.reference}, cfg)
+    summary_path = tables / "summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    summary["displayed_corrected_terms"] = len(viewer["views"]["fdr"]["nodes"])
+    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     timings["viewer_seconds"] = time.perf_counter()-started
     (out/"timings.json").write_text(json.dumps(timings,indent=2))
     provenance["status"] = "complete"
     provenance["outputs"] = {str(p.relative_to(out)):digest(p) for p in sorted(out.rglob("*"))
                               if p.is_file() and p.name != "provenance.json"}
     (out/"provenance.json").write_text(json.dumps(provenance, indent=2)+"\n")
-    print(json.dumps(json.loads((tables/"summary.json").read_text(encoding='utf-8')), indent=2))
+    print(json.dumps(summary, indent=2))
     print("Open: " + str(out/"index.html"))
 
 def main():

@@ -11,6 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 from collections import Counter
 
+from build_interactive_enrichment_map import __version__
 from build_interactive_enrichment_map.evidence import corrected, edges_for, graph_groups
 from build_interactive_enrichment_map.importer import FIELDS, import_results, read_results
 from build_interactive_enrichment_map.static import write_static_svg
@@ -299,6 +300,7 @@ def main():
     payload = bundle["views"]["context"]
     manifest = dict(
         mode="published GSEA with atlas display selection and layout",
+        engine_version=__version__,
         input_sha256=digest(args.results), supplied_tests=len(rows), corrected_terms=total_fdr,
         corrected_in_modules=len(fdr), other_significant=len(other), display_config=config,
         corrected_audit=corrected_audit, input_note=args.input_note,

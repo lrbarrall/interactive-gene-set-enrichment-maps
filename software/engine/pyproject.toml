@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "build_interactive_enrichment_map"
-version = "0.3.1a11"
+version = "0.3.1a12"
 description = "Reproducible gene-list enrichment maps with offline interactive HTML and PDF export"
 readme = "README.md"
 requires-python = ">=3.9"

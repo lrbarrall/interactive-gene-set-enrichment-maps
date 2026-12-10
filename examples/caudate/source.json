@@ -3,13 +3,18 @@
   "doi": "10.1038/s41593-022-01182-7",
   "origin": "https://lrbarrall.github.io/Schizophrenia-Interactive-Enrichment-Map/maps/gsea_brainseq_caudate/",
   "analysis_family": 6015,
-  "fixture_terms": 49,
-  "contents": "Derived statistics and leading-edge genes for all 49 previously displayed BH-supported terms",
+  "fixture_terms": 6015,
+  "contents": "Derived nominal P, pooled BH, ES, NES and set size for every original test. Leading-edge subsets are included for the 645 pathways with nominal or adjusted P < 0.05.",
   "native_table_sha256": "73fc95b08d5f76c6b46de6f3d5740aaea3adda5524de40732503028ceb1ad742",
   "expected": {
     "corrected_in_modules": 34,
     "corrected_edges": 93,
     "corrected_modules": 4,
-    "other_significant": 15
-  }
+    "other_significant": 15,
+    "exploratory_candidates": 645,
+    "exploratory_displayed": 74,
+    "exploratory_edges": 241,
+    "exploratory_groups": 7
+  },
+  "fixture_sha256": "268f9fca50ee6f37a4493203cb40ea7d14c0dc7b2c91012d89687abfc8087c1c"
 }

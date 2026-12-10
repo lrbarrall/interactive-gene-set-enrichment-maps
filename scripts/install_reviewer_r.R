@@ -8,7 +8,7 @@ lib <- normalizePath(lib)
 options(repos = c(CRAN = "https://cloud.r-project.org"), timeout = 300)
 packages <- read.dcf("examples/make_your_own_map/dependencies.dcf")[, "Package"]
 # Using release binaries on macOS avoids compilation of archived source.
-# Linux GitHub runners receive prebuilt dependencies from setup-r-dependencies.
+# Linux uses CRAN source packages and the runner's system build libraries.
 needed <- setdiff(packages, rownames(installed.packages(lib.loc = lib)))
 if (length(needed)) install.packages(needed, lib = lib, dependencies = FALSE,
                                     type = if (.Platform$pkgType == "source") "source" else "binary")

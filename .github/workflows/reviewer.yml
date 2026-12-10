@@ -1,5 +1,9 @@
 name: Reviewer workflows
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -7,8 +11,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15]
+        include:
+          - os: ubuntu-24.04
+            architecture: x86_64
+          - os: macos-26
+            architecture: arm64
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,16 +33,21 @@ jobs:
           sudo apt-get install -y libglpk-dev libxml2-dev gfortran
       - name: Install reviewer dependencies
         run: |
-          python -m pip install software/build_interactive_enrichment_map-0.3.1a11-py3-none-any.whl scipy
+          test "$(uname -m)" = '${{ matrix.architecture }}'
+          python -m pip install software/build_interactive_enrichment_map-0.3.1a12-py3-none-any.whl scipy==1.13.1
           Rscript --vanilla scripts/install_reviewer_r.R .Rlib-reviewer
+          python -m pip freeze > .Rlib-reviewer/reviewer-python-versions.txt
       - name: Check examples and the threshold analysis
         run: bash scripts/check_examples.sh reviewer-output .Rlib-reviewer
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: verification-${{ matrix.os }}
+          include-hidden-files: true
           path: |
             .Rlib-reviewer/reviewer-versions.tsv
+            .Rlib-reviewer/reviewer-python-versions.txt
             reviewer-output/*/provenance.json
+            reviewer-output/*-cli.log
             reviewer-output/ora-cross-check.tsv
             reviewer-output/jaccard_sweep.tsv

@@ -1,5 +1,8 @@
 # The imported fixtures and vendor files retain their original byte hashes.
 examples/caudate/corrected_results.tsv -text whitespace=cr-at-eol
+examples/caudate/gsea_results.tsv -text
 examples/make_your_own_map/sets.tsv -text whitespace=cr-at-eol
+docs/caudate/** -text
+docs/reheat/** -text
 software/engine/build_interactive_enrichment_map/assets/vendor/** -text -whitespace
 software/engine/build_interactive_enrichment_map/sharing.py -text -whitespace

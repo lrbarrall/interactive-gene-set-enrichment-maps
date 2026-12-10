@@ -1,7 +1,8 @@
 {
   "mode": "published GSEA with atlas display selection and layout",
-  "input_sha256": "66f23b9abed37933c80fe4e0266e55bc749e2afa3015047c87c39a54ea5e3fcd",
-  "supplied_tests": 49,
+  "engine_version": "0.3.1a12",
+  "input_sha256": "268f9fca50ee6f37a4493203cb40ea7d14c0dc7b2c91012d89687abfc8087c1c",
+  "supplied_tests": 6015,
   "corrected_terms": 49,
   "corrected_in_modules": 34,
   "other_significant": 15,
@@ -21,22 +22,22 @@
     "removed_by_group_minimum_after_cap": 0,
     "displayed": 34
   },
-  "input_note": "This fixture contains the 49 corrected terms from the 6,015-pathway analysis. Its context tab is limited to those supplied rows.",
+  "input_note": "Statistics cover all 6,015 original tests. Leading-edge genes are included for pathways with nominal or adjusted P < 0.05.",
   "context": {
-    "candidates": 49,
-    "removed_by_degree_before_cap": 16,
-    "eligible_before_cap": 33,
-    "removed_by_cap": 0,
-    "removed_by_degree_after_cap": 0,
-    "displayed": 33,
-    "terms": 33,
-    "edges": 92,
-    "groups": 4
+    "candidates": 645,
+    "removed_by_degree_before_cap": 195,
+    "eligible_before_cap": 450,
+    "removed_by_cap": 350,
+    "removed_by_degree_after_cap": 26,
+    "displayed": 74,
+    "terms": 74,
+    "edges": 241,
+    "groups": 7
   },
   "outputs": {
-    "index.html": "58a968ef006dbef06385a452b1a54d70a2302d9fc60d00b9ac0477317d357ca7",
-    "map_data.json": "2a4db0b572756eb5335b1ef326c058ad0fb57c49565bf2b7af41c92b282ab6d4",
-    "map.svg": "c02cd7f3bf50794ba545c4a2bc667305f8638d1f9d0d3320338083b15aeaf694",
-    "context.svg": "f995bca6b6144c3d0335b235d0bb290f13e25de877d00b525ff052662f9a1075"
+    "index.html": "59ec024b4edf49a298607c9169da6489988f1b52476bdce3095245bdb953469c",
+    "map_data.json": "209d484bac2d8e2266793d225ec9d250a7e8566d1c0360cff991d609da905a71",
+    "map.svg": "e27c4d82bcea8433a8e5a0a40cbbb164a1b80a3ed9926950cffbc5519f04a8c6",
+    "context.svg": "b1f418e06b419a7ddebf5a145b6f01f25e8d2915de299b51695933bd08b27e42"
   }
 }

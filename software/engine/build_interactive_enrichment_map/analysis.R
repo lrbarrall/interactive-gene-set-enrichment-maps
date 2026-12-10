@@ -139,6 +139,8 @@ if(file.exists(locus_file)) {
 }
 summary<-list(tested_terms=nrow(all),eligible_terms=nrow(network$eligible),displayed_terms=nrow(nodes),
   edges=nrow(edges),modules=nrow(modules),module_sizes=unname(as.list(modules$term_count)),
+  total_corrected_terms=sum(all$strict_FDR_supported),
+  corrected_terms_in_module_graph=sum(nodes$strict_FDR_supported),
   strict_FDR_supported=sum(nodes$strict_FDR_supported),query_n=length(query),background_n=length(background),
   R_version=R.version.string,packages=setNames(lapply(c('data.table','igraph','jsonlite'),function(p)as.character(packageVersion(p))),c('data.table','igraph','jsonlite')))
 write_json(summary,file.path(output,'summary.json'),pretty=TRUE,auto_unbox=TRUE,digits=NA)

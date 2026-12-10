@@ -4,7 +4,7 @@ Choose the workflow for the data you have. [Build an ORA map](#1-obtain-the-buil
 
 ## 1. Obtain the build software
 
-The open-source analysis engine is **build_interactive_enrichment_map 0.3.1a11**, a Python package that calls R. The [installable wheel](../software/build_interactive_enrichment_map-0.3.1a11-py3-none-any.whl), [editable source](../software/engine/) and license are included in this public repository. No login, private access or author-provided file is required. It is not an R package installed with `install.packages()`.
+The open-source analysis engine is **build_interactive_enrichment_map 0.3.1a12**, a Python package that calls R. The [installable wheel](../software/build_interactive_enrichment_map-0.3.1a12-py3-none-any.whl), [editable source](../software/engine/) and license are included in this public repository. No login, private access or author-provided file is required. It is not an R package installed with `install.packages()`.
 
 Install Python 3.9 or later and R, with `Rscript` on your PATH. The study used R 4.6.1. Download/extract this public repository, open a terminal in its root folder, and run:
 
@@ -13,7 +13,7 @@ python -m venv .venv
 # macOS/Linux:
 source .venv/bin/activate
 # Windows PowerShell instead: .venv\Scripts\Activate.ps1
-python -m pip install software/build_interactive_enrichment_map-0.3.1a11-py3-none-any.whl
+python -m pip install software/build_interactive_enrichment_map-0.3.1a12-py3-none-any.whl
 Rscript --vanilla scripts/install_reviewer_r.R .Rlib-reviewer
 ```
 
@@ -59,11 +59,13 @@ The supplied settings test pathways with 10–500 background genes, use pathway 
 
 Check `tables/all_terms.tsv`: the artificial example should contain twelve tests, nine with P ≈ 0.001540236 and q ≈ 0.002053648. Its evidence graphs contain nine links and three three-term groups. Then replace the three data files with your own and choose a fresh output directory. The [recorded example check](../examples/make_your_own_map/verification.json) includes input hashes, exact expected values and an offline browser smoke check; it used an existing R library matching the pins, rather than testing a fresh CRAN install.
 
+The terminal and `tables/summary.json` report `total_corrected_terms` across all tests, `displayed_corrected_terms` in the Corrected support tab, and `corrected_terms_in_module_graph` in the analysis-stage module graph. The latter also appears as the legacy `strict_FDR_supported` key. The corrected tab includes isolated terms.
+
 Keep `inputs/`, `tables/`, `provenance.json`, `analysis.log`, `community.log` and `timings.json` with the viewer. `map_data.json` stores the network; `map.svg` and `context.svg` provide static views. The HTML offers interactive focus, hover and current-view PDF export without an R server.
 
 ## The engine and the current atlas
 
-The steps above produce a complete interactive map using the public engine. Version 0.3.1a11 is the archived analysis engine; the dated atlas snapshot adds subsequent study-specific rendering refinements. These include module-only displays capped at 100 terms, a separate corrected-outsider table, elliptical focus and newer label/hover handling. Installing the engine alone does not add every atlas refinement. See the [viewer guide](VIEWER_GUIDE.md) and [reviewer checks](../evaluation/README.md) for the distinction.
+The steps above produce a complete interactive map using the public engine. Version 0.3.1a12 is the public ORA and viewer engine; the dated atlas snapshot adds subsequent study-specific rendering refinements. These include module-only displays capped at 100 terms, a separate corrected-outsider table, elliptical focus and newer label/hover handling. Installing the engine alone does not add every atlas refinement. See the [viewer guide](VIEWER_GUIDE.md) and [reviewer checks](../evaluation/README.md) for the distinction.
 
 ## Worked example: published heart failure GSEA
 
@@ -78,7 +80,7 @@ python -m venv .venv
 # macOS/Linux
 source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install software/build_interactive_enrichment_map-0.3.1a11-py3-none-any.whl
+python -m pip install software/build_interactive_enrichment_map-0.3.1a12-py3-none-any.whl
 mkdir reheat-input
 curl -fL https://raw.githubusercontent.com/saezlab/reheat/3af79e23d1ce4245f5fa6c2baf13b1a57d37e0d8/data/GSEA_results.rds -o reheat-input/GSEA_results.rds
 ```
@@ -136,24 +138,24 @@ The ReHeaT example gives **74 exploratory pathways, 185 links and nine groups**.
 
 ## Worked example with corrected pathways
 
-[Open the BrainSeq caudate map](https://lrbarrall.github.io/interactive-gene-set-enrichment-maps/caudate/). The [corrected fixture](../examples/caudate/corrected_results.tsv) contains all 49 BH-supported pathways from a 6,015-pathway ranked GSEA. Run the signed builder from the repository root:
+[Open the BrainSeq caudate map](https://lrbarrall.github.io/interactive-gene-set-enrichment-maps/caudate/). The [caudate fixture](../examples/caudate/gsea_results.tsv) contains the original statistics for all 6,015 tests and leading-edge genes for the 645 pathways with nominal or adjusted P < 0.05. Run the signed builder from the repository root:
 
 ```sh
 python examples/published_gsea/build_map.py \
-  --results examples/caudate/corrected_results.tsv \
-  --study "BrainSeq caudate | corrected GSEA" \
+  --results examples/caudate/gsea_results.tsv \
+  --study "BrainSeq caudate | GSEA" \
   --reference https://doi.org/10.1038/s41593-022-01182-7 \
   --positive "higher in schizophrenia" --negative "lower in schizophrenia" \
-  --input-note "This fixture contains the 49 corrected terms from the 6,015-pathway analysis. Its context tab is limited to those supplied rows." \
+  --input-note "Statistics cover all 6,015 original tests. Leading-edge genes are included for pathways with nominal or adjusted P < 0.05." \
   --out my_caudate_map
 ```
 
-Expect 34 corrected pathways, 93 links and four connected groups. The separate table lists the remaining 15 corrected pathways. This fixture reproduces the corrected displays. Its context tab uses only the supplied fixture rows. The HTML includes stage counts under **Pathway selection and counts**. Use `--min-jaccard` to explore the effect of changing the overlap cutoff. [Build manifest](caudate/provenance.json) · [Fixture provenance](../examples/caudate/source.json) · [Threshold analysis](../evaluation/README.md)
+Expect 34 corrected pathways, 93 links and four connected groups. The separate table lists the remaining 15 corrected pathways. The exploratory tab selects from the nominal candidates across the full family and shows 74 pathways, 241 links and seven groups. The HTML includes stage counts under **Pathway selection and counts**. Use `--min-jaccard` to explore the effect of changing the overlap cutoff. [Build manifest](caudate/provenance.json) · [Fixture provenance](../examples/caudate/source.json) · [Threshold analysis](../evaluation/README.md)
 
 ## Share your map
 
-Share the generated HTML, or host `index.html` with GitHub Pages for a public interactive link. Opening HTML in GitHub's file browser displays source; Pages serves the viewer. Retain the input versions, configuration, software versions, full test table and checksums for reproducibility. Attribute the studies and annotation providers used. Shared-gene links represent membership overlap; they do not establish physical interactions, direction or independent genetic effects.
+Share the generated HTML, or host `index.html` with GitHub Pages for a public interactive link. To make all build-manifest checksums independently verifiable, publish `provenance.json`, `map_data.json`, `map.svg` and `context.svg` alongside the viewer. The public demos publish all four files listed in each manifest. Opening HTML in GitHub's file browser displays source; Pages serves the viewer. Retain the input versions, configuration, software versions, full test table and checksums for reproducibility. Attribute the studies and annotation providers used. Shared-gene links represent membership overlap; they do not establish physical interactions, direction or independent genetic effects.
 
 ## Cite the tool
 
-If you use this software, cite Barrall and Walss-Bass (2026), **build_interactive_enrichment_map**, version **0.3.1a11**, and this public repository. See [citation metadata](../CITATION.cff). Record the version, configuration and repository commit used; also cite your study data, annotation providers and analysis packages.
+If you use this software, cite Barrall and Walss-Bass (2026), **build_interactive_enrichment_map**, version **0.3.1a12**, and this public repository. See [citation metadata](../CITATION.cff). Record the version, configuration and repository commit used; also cite your study data, annotation providers and analysis packages.

@@ -1,5 +1,5 @@
 """Local preview: concise Python API for self-contained enrichment maps."""
-__version__ = "0.3.1a11"
+__version__ = "0.3.1a12"
 from .api import MapResult, build_map
 __all__ = ["MapResult", "build_map", "__version__"]
 

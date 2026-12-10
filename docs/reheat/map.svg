@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 240" role="img">
+<title>Human end-stage heart failure | ReHeaT GSEA</title>
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#111827} .note{font-size:20px}</style>
+<text x="80" y="50" font-size="32" font-weight="bold">Human end-stage heart failure | ReHeaT GSEA</text>
+<text class="note" x="80" y="120">0 of 5,998 supplied pathways have adjusted P &lt; 0.05 with a stated correction scope. Select Exploratory context to inspect nominal results.</text>
+<text class="note" x="80" y="152">Fill: signed GSEA NES. Marker size: leading-edge gene count.</text>
+<text class="note" x="80" y="184">Links: shared leading-edge genes.</text>
+</svg>

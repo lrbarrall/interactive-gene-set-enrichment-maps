@@ -1,0 +1,639 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3271 3830" role="img">
+<title>Human end-stage heart failure | ReHeaT GSEA</title>
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#111827} .note{font-size:20px}</style>
+<text x="80" y="50" font-size="32" font-weight="bold">Human end-stage heart failure | ReHeaT GSEA</text>
+<polygon points="1759.117,580.661 1825.723,541.735 1982.754,455.117 2062.754,455.117 2118.159,471.721 2133.886,497.881 2181.186,630.861 2181.186,710.861 2135.841,753.463 2055.841,753.463 1759.117,660.661" fill="#0072B2" fill-opacity=".07" stroke="#0072B2"/>
+<polygon points="1543.939,2682.266 1703.700,2509.612 1783.700,2509.612 1856.483,2622.114 1856.483,2702.114 1807.444,2831.776 1727.444,2831.776 1543.939,2762.266" fill="#E66100" fill-opacity=".07" stroke="#E66100"/>
+<polygon points="410.000,424.650 588.959,364.492 668.959,364.492 922.976,719.089 922.976,799.089 898.503,837.679 818.503,837.679 729.828,820.092 671.336,767.318 410.000,504.650" fill="#228833" fill-opacity=".07" stroke="#228833"/>
+<polygon points="486.877,2540.026 568.391,2527.115 648.391,2527.115 730.307,2790.722 730.307,2870.722 650.307,2870.722 574.896,2844.024 495.173,2696.382 486.877,2620.026" fill="#AA3377" fill-opacity=".07" stroke="#AA3377"/>
+<polygon points="442.036,3570.575 505.041,3400.722 585.041,3400.722 692.923,3560.869 692.923,3640.869 522.036,3650.575 442.036,3650.575" fill="#D1A000" fill-opacity=".07" stroke="#D1A000"/>
+<polygon points="559.361,1847.689 600.783,1500.524 608.056,1454.117 688.056,1454.117 802.320,1711.185 802.320,1791.185 639.361,1927.689 559.361,1927.689" fill="#754B24" fill-opacity=".07" stroke="#754B24"/>
+<polygon points="2706.952,2707.214 2745.546,2615.962 2799.084,2496.783 2879.084,2496.783 2947.384,2627.674 2947.384,2707.674 2893.188,2787.103 2786.952,2787.214 2706.952,2787.214" fill="#555555" fill-opacity=".07" stroke="#555555"/>
+<polygon points="1682.666,1545.260 1762.666,1545.260 2008.484,1582.883 2046.284,1663.316 2062.847,1786.994 2062.847,1866.994 1982.847,1866.994 1733.816,1683.122 1682.666,1625.260" fill="#00A6B2" fill-opacity=".07" stroke="#00A6B2"/>
+<polygon points="1499.430,3573.401 1570.473,3400.722 1650.473,3400.722 1750.097,3558.042 1750.097,3638.042 1579.430,3653.401 1499.430,3653.401" fill="#CC3311" fill-opacity=".07" stroke="#CC3311"/>
+<line x1="1894.712" y1="614.318" x2="2035.135" y2="599.348" stroke="#b7bfc8" stroke-width="0.8775510204081632" opacity=".5"/>
+<line x1="1894.712" y1="614.318" x2="1865.723" y2="581.735" stroke="#b7bfc8" stroke-width="1.7333333333333334" opacity=".5"/>
+<line x1="1894.712" y1="614.318" x2="2002.396" y2="577.23" stroke="#b7bfc8" stroke-width="0.868421052631579" opacity=".5"/>
+<line x1="1894.712" y1="614.318" x2="1799.117" y2="620.661" stroke="#b7bfc8" stroke-width="1.0857142857142856" opacity=".5"/>
+<line x1="2035.135" y1="599.348" x2="2002.396" y2="577.23" stroke="#b7bfc8" stroke-width="1.79" opacity=".5"/>
+<line x1="2035.135" y1="599.348" x2="2078.159" y2="511.721" stroke="#b7bfc8" stroke-width="0.8982456140350876" opacity=".5"/>
+<line x1="2035.135" y1="599.348" x2="2056.257" y2="649.496" stroke="#b7bfc8" stroke-width="1.7102040816326531" opacity=".5"/>
+<line x1="2035.135" y1="599.348" x2="2093.886" y2="537.881" stroke="#b7bfc8" stroke-width="0.8931034482758621" opacity=".5"/>
+<line x1="2035.135" y1="599.348" x2="2075.387" y2="587.484" stroke="#b7bfc8" stroke-width="1.2181818181818183" opacity=".5"/>
+<line x1="2035.135" y1="599.348" x2="2040.295" y2="528.015" stroke="#b7bfc8" stroke-width="0.9148148148148147" opacity=".5"/>
+<line x1="2035.135" y1="599.348" x2="2022.754" y2="495.117" stroke="#b7bfc8" stroke-width="0.8615384615384616" opacity=".5"/>
+<line x1="2035.135" y1="599.348" x2="2141.186" y2="670.861" stroke="#b7bfc8" stroke-width="0.8833333333333333" opacity=".5"/>
+<line x1="1678.949" y1="2628.969" x2="1743.7" y2="2549.612" stroke="#b7bfc8" stroke-width="1.9458333333333333" opacity=".5"/>
+<line x1="1678.949" y1="2628.969" x2="1583.939" y2="2722.266" stroke="#b7bfc8" stroke-width="1.0407407407407407" opacity=".5"/>
+<line x1="1678.949" y1="2628.969" x2="1767.444" y2="2791.776" stroke="#b7bfc8" stroke-width="1.0047619047619047" opacity=".5"/>
+<line x1="1678.949" y1="2628.969" x2="1816.483" y2="2662.114" stroke="#b7bfc8" stroke-width="1.5633333333333332" opacity=".5"/>
+<line x1="669.646" y1="631.168" x2="631.902" y2="522.939" stroke="#b7bfc8" stroke-width="0.8902439024390244" opacity=".5"/>
+<line x1="669.646" y1="631.168" x2="709.376" y2="636.913" stroke="#b7bfc8" stroke-width="1.2999999999999998" opacity=".5"/>
+<line x1="669.646" y1="631.168" x2="576.391" y2="551.429" stroke="#b7bfc8" stroke-width="0.8833333333333333" opacity=".5"/>
+<line x1="669.646" y1="631.168" x2="823.051" y2="697.016" stroke="#b7bfc8" stroke-width="0.8833333333333333" opacity=".5"/>
+<line x1="669.646" y1="631.168" x2="661.641" y2="504.649" stroke="#b7bfc8" stroke-width="0.8833333333333333" opacity=".5"/>
+<line x1="669.646" y1="631.168" x2="801.422" y2="715.196" stroke="#b7bfc8" stroke-width="0.8833333333333333" opacity=".5"/>
+<line x1="669.646" y1="631.168" x2="711.336" y2="727.318" stroke="#b7bfc8" stroke-width="0.9838709677419355" opacity=".5"/>
+<line x1="669.646" y1="631.168" x2="680.198" y2="677.523" stroke="#b7bfc8" stroke-width="1.076" opacity=".5"/>
+<line x1="669.646" y1="631.168" x2="786.868" y2="742.746" stroke="#b7bfc8" stroke-width="0.8704545454545454" opacity=".5"/>
+<line x1="669.646" y1="631.168" x2="729.826" y2="602.636" stroke="#b7bfc8" stroke-width="1.2" opacity=".5"/>
+<line x1="669.646" y1="631.168" x2="745.236" y2="659.979" stroke="#b7bfc8" stroke-width="1.0407407407407407" opacity=".5"/>
+<line x1="631.902" y1="522.939" x2="709.376" y2="636.913" stroke="#b7bfc8" stroke-width="0.94" opacity=".5"/>
+<line x1="631.902" y1="522.939" x2="576.391" y2="551.429" stroke="#b7bfc8" stroke-width="1.0452380952380953" opacity=".5"/>
+<line x1="631.902" y1="522.939" x2="661.641" y2="504.649" stroke="#b7bfc8" stroke-width="2.25" opacity=".5"/>
+<line x1="631.902" y1="522.939" x2="564.896" y2="456.535" stroke="#b7bfc8" stroke-width="1.5581818181818181" opacity=".5"/>
+<line x1="631.902" y1="522.939" x2="680.198" y2="677.523" stroke="#b7bfc8" stroke-width="0.8767441860465116" opacity=".5"/>
+<line x1="631.902" y1="522.939" x2="729.826" y2="602.636" stroke="#b7bfc8" stroke-width="0.8914285714285715" opacity=".5"/>
+<line x1="631.902" y1="522.939" x2="628.959" y2="404.492" stroke="#b7bfc8" stroke-width="1.4027777777777777" opacity=".5"/>
+<line x1="631.902" y1="522.939" x2="745.236" y2="659.979" stroke="#b7bfc8" stroke-width="0.8644444444444443" opacity=".5"/>
+<line x1="1743.7" y1="2549.612" x2="1583.939" y2="2722.266" stroke="#b7bfc8" stroke-width="0.971875" opacity=".5"/>
+<line x1="1743.7" y1="2549.612" x2="1767.444" y2="2791.776" stroke="#b7bfc8" stroke-width="0.9617021276595744" opacity=".5"/>
+<line x1="1743.7" y1="2549.612" x2="1816.483" y2="2662.114" stroke="#b7bfc8" stroke-width="1.4257142857142857" opacity=".5"/>
+<line x1="709.376" y1="636.913" x2="576.391" y2="551.429" stroke="#b7bfc8" stroke-width="0.9541666666666666" opacity=".5"/>
+<line x1="709.376" y1="636.913" x2="823.051" y2="697.016" stroke="#b7bfc8" stroke-width="0.9885714285714285" opacity=".5"/>
+<line x1="709.376" y1="636.913" x2="769.828" y2="780.092" stroke="#b7bfc8" stroke-width="0.8942307692307692" opacity=".5"/>
+<line x1="709.376" y1="636.913" x2="661.641" y2="504.649" stroke="#b7bfc8" stroke-width="0.9305555555555556" opacity=".5"/>
+<line x1="709.376" y1="636.913" x2="801.422" y2="715.196" stroke="#b7bfc8" stroke-width="0.94" opacity=".5"/>
+<line x1="709.376" y1="636.913" x2="711.336" y2="727.318" stroke="#b7bfc8" stroke-width="1.076" opacity=".5"/>
+<line x1="709.376" y1="636.913" x2="680.198" y2="677.523" stroke="#b7bfc8" stroke-width="1.3555555555555556" opacity=".5"/>
+<line x1="709.376" y1="636.913" x2="786.868" y2="742.746" stroke="#b7bfc8" stroke-width="0.9131578947368421" opacity=".5"/>
+<line x1="709.376" y1="636.913" x2="729.826" y2="602.636" stroke="#b7bfc8" stroke-width="1.5272727272727271" opacity=".5"/>
+<line x1="709.376" y1="636.913" x2="745.236" y2="659.979" stroke="#b7bfc8" stroke-width="1.1666666666666665" opacity=".5"/>
+<line x1="1865.723" y1="581.735" x2="2002.396" y2="577.23" stroke="#b7bfc8" stroke-width="0.9305555555555556" opacity=".5"/>
+<line x1="1865.723" y1="581.735" x2="1799.117" y2="620.661" stroke="#b7bfc8" stroke-width="0.9642857142857142" opacity=".5"/>
+<line x1="2002.396" y1="577.23" x2="2078.159" y2="511.721" stroke="#b7bfc8" stroke-width="0.94" opacity=".5"/>
+<line x1="2002.396" y1="577.23" x2="2056.257" y2="649.496" stroke="#b7bfc8" stroke-width="1.3083333333333333" opacity=".5"/>
+<line x1="2002.396" y1="577.23" x2="2093.886" y2="537.881" stroke="#b7bfc8" stroke-width="0.932608695652174" opacity=".5"/>
+<line x1="2002.396" y1="577.23" x2="2075.387" y2="587.484" stroke="#b7bfc8" stroke-width="1.28" opacity=".5"/>
+<line x1="2002.396" y1="577.23" x2="2040.295" y2="528.015" stroke="#b7bfc8" stroke-width="1.0146341463414634" opacity=".5"/>
+<line x1="2002.396" y1="577.23" x2="2022.754" y2="495.117" stroke="#b7bfc8" stroke-width="0.9487179487179487" opacity=".5"/>
+<line x1="2078.159" y1="511.721" x2="2093.886" y2="537.881" stroke="#b7bfc8" stroke-width="2.2105263157894735" opacity=".5"/>
+<line x1="2078.159" y1="511.721" x2="2075.387" y2="587.484" stroke="#b7bfc8" stroke-width="1.1288888888888888" opacity=".5"/>
+<line x1="2078.159" y1="511.721" x2="2040.295" y2="528.015" stroke="#b7bfc8" stroke-width="1.1440000000000001" opacity=".5"/>
+<line x1="2078.159" y1="511.721" x2="2022.754" y2="495.117" stroke="#b7bfc8" stroke-width="0.872" opacity=".5"/>
+<line x1="535.173" y1="2656.382" x2="526.877" y2="2580.026" stroke="#b7bfc8" stroke-width="1.6045454545454545" opacity=".5"/>
+<line x1="535.173" y1="2656.382" x2="606.172" y2="2664.247" stroke="#b7bfc8" stroke-width="1.8363636363636364" opacity=".5"/>
+<line x1="535.173" y1="2656.382" x2="608.391" y2="2567.115" stroke="#b7bfc8" stroke-width="1.3083333333333333" opacity=".5"/>
+<line x1="535.173" y1="2656.382" x2="614.896" y2="2804.024" stroke="#b7bfc8" stroke-width="0.8575757575757575" opacity=".5"/>
+<line x1="482.036" y1="3610.575" x2="545.041" y2="3440.722" stroke="#b7bfc8" stroke-width="1.7848484848484847" opacity=".5"/>
+<line x1="482.036" y1="3610.575" x2="652.923" y2="3600.869" stroke="#b7bfc8" stroke-width="2.0043478260869563" opacity=".5"/>
+<line x1="599.361" y1="1887.689" x2="613.415" y2="1843.451" stroke="#b7bfc8" stroke-width="0.9978723404255319" opacity=".5"/>
+<line x1="599.361" y1="1887.689" x2="631.868" y2="1854.425" stroke="#b7bfc8" stroke-width="0.9978723404255319" opacity=".5"/>
+<line x1="576.391" y1="551.429" x2="661.641" y2="504.649" stroke="#b7bfc8" stroke-width="1.0348837209302326" opacity=".5"/>
+<line x1="576.391" y1="551.429" x2="564.896" y2="456.535" stroke="#b7bfc8" stroke-width="1.241509433962264" opacity=".5"/>
+<line x1="576.391" y1="551.429" x2="680.198" y2="677.523" stroke="#b7bfc8" stroke-width="0.865625" opacity=".5"/>
+<line x1="576.391" y1="551.429" x2="450.0" y2="464.65" stroke="#b7bfc8" stroke-width="1.1884615384615385" opacity=".5"/>
+<line x1="576.391" y1="551.429" x2="729.826" y2="602.636" stroke="#b7bfc8" stroke-width="1.0636363636363635" opacity=".5"/>
+<line x1="823.051" y1="697.016" x2="882.976" y2="759.089" stroke="#b7bfc8" stroke-width="1.518918918918919" opacity=".5"/>
+<line x1="823.051" y1="697.016" x2="769.828" y2="780.092" stroke="#b7bfc8" stroke-width="1.2967213114754097" opacity=".5"/>
+<line x1="823.051" y1="697.016" x2="801.422" y2="715.196" stroke="#b7bfc8" stroke-width="1.9499999999999997" opacity=".5"/>
+<line x1="823.051" y1="697.016" x2="711.336" y2="727.318" stroke="#b7bfc8" stroke-width="0.8775510204081632" opacity=".5"/>
+<line x1="823.051" y1="697.016" x2="680.198" y2="677.523" stroke="#b7bfc8" stroke-width="0.9162790697674419" opacity=".5"/>
+<line x1="823.051" y1="697.016" x2="786.868" y2="742.746" stroke="#b7bfc8" stroke-width="1.6045454545454545" opacity=".5"/>
+<line x1="823.051" y1="697.016" x2="858.503" y2="797.679" stroke="#b7bfc8" stroke-width="1.4257142857142857" opacity=".5"/>
+<line x1="823.051" y1="697.016" x2="729.826" y2="602.636" stroke="#b7bfc8" stroke-width="1.0" opacity=".5"/>
+<line x1="823.051" y1="697.016" x2="745.236" y2="659.979" stroke="#b7bfc8" stroke-width="0.9022222222222223" opacity=".5"/>
+<line x1="2056.257" y1="649.496" x2="2075.387" y2="587.484" stroke="#b7bfc8" stroke-width="0.9016129032258065" opacity=".5"/>
+<line x1="2056.257" y1="649.496" x2="2095.841" y2="713.463" stroke="#b7bfc8" stroke-width="0.9305555555555556" opacity=".5"/>
+<line x1="2056.257" y1="649.496" x2="2141.186" y2="670.861" stroke="#b7bfc8" stroke-width="0.9816326530612245" opacity=".5"/>
+<line x1="882.976" y1="759.089" x2="769.828" y2="780.092" stroke="#b7bfc8" stroke-width="1.0982758620689654" opacity=".5"/>
+<line x1="882.976" y1="759.089" x2="801.422" y2="715.196" stroke="#b7bfc8" stroke-width="1.4757575757575756" opacity=".5"/>
+<line x1="882.976" y1="759.089" x2="786.868" y2="742.746" stroke="#b7bfc8" stroke-width="1.4075" opacity=".5"/>
+<line x1="882.976" y1="759.089" x2="858.503" y2="797.679" stroke="#b7bfc8" stroke-width="1.9304347826086956" opacity=".5"/>
+<line x1="2093.886" y1="537.881" x2="2075.387" y2="587.484" stroke="#b7bfc8" stroke-width="1.1666666666666665" opacity=".5"/>
+<line x1="2093.886" y1="537.881" x2="2040.295" y2="528.015" stroke="#b7bfc8" stroke-width="1.123076923076923" opacity=".5"/>
+<line x1="2093.886" y1="537.881" x2="2022.754" y2="495.117" stroke="#b7bfc8" stroke-width="0.8615384615384616" opacity=".5"/>
+<line x1="640.783" y1="1540.524" x2="664.998" y2="1602.874" stroke="#b7bfc8" stroke-width="0.8999999999999999" opacity=".5"/>
+<line x1="640.783" y1="1540.524" x2="666.156" y2="1543.897" stroke="#b7bfc8" stroke-width="1.3285714285714285" opacity=".5"/>
+<line x1="640.783" y1="1540.524" x2="648.056" y2="1494.117" stroke="#b7bfc8" stroke-width="0.9090909090909091" opacity=".5"/>
+<line x1="769.828" y1="780.092" x2="801.422" y2="715.196" stroke="#b7bfc8" stroke-width="1.1762711864406779" opacity=".5"/>
+<line x1="769.828" y1="780.092" x2="711.336" y2="727.318" stroke="#b7bfc8" stroke-width="0.9901639344262294" opacity=".5"/>
+<line x1="769.828" y1="780.092" x2="680.198" y2="677.523" stroke="#b7bfc8" stroke-width="1.1557692307692307" opacity=".5"/>
+<line x1="769.828" y1="780.092" x2="786.868" y2="742.746" stroke="#b7bfc8" stroke-width="1.2746031746031745" opacity=".5"/>
+<line x1="769.828" y1="780.092" x2="858.503" y2="797.679" stroke="#b7bfc8" stroke-width="1.025" opacity=".5"/>
+<line x1="769.828" y1="780.092" x2="745.236" y2="659.979" stroke="#b7bfc8" stroke-width="0.9116666666666666" opacity=".5"/>
+<line x1="526.877" y1="2580.026" x2="606.172" y2="2664.247" stroke="#b7bfc8" stroke-width="1.6289473684210525" opacity=".5"/>
+<line x1="526.877" y1="2580.026" x2="608.391" y2="2567.115" stroke="#b7bfc8" stroke-width="1.2374999999999998" opacity=".5"/>
+<line x1="661.641" y1="504.649" x2="564.896" y2="456.535" stroke="#b7bfc8" stroke-width="1.5410714285714286" opacity=".5"/>
+<line x1="661.641" y1="504.649" x2="680.198" y2="677.523" stroke="#b7bfc8" stroke-width="0.8704545454545454" opacity=".5"/>
+<line x1="661.641" y1="504.649" x2="729.826" y2="602.636" stroke="#b7bfc8" stroke-width="0.8833333333333333" opacity=".5"/>
+<line x1="661.641" y1="504.649" x2="628.959" y2="404.492" stroke="#b7bfc8" stroke-width="1.381081081081081" opacity=".5"/>
+<line x1="661.641" y1="504.649" x2="745.236" y2="659.979" stroke="#b7bfc8" stroke-width="0.8586956521739131" opacity=".5"/>
+<line x1="545.041" y1="3440.722" x2="652.923" y2="3600.869" stroke="#b7bfc8" stroke-width="1.5787878787878789" opacity=".5"/>
+<line x1="606.172" y1="2664.247" x2="608.391" y2="2567.115" stroke="#b7bfc8" stroke-width="1.5444444444444443" opacity=".5"/>
+<line x1="606.172" y1="2664.247" x2="614.896" y2="2804.024" stroke="#b7bfc8" stroke-width="0.9541666666666666" opacity=".5"/>
+<line x1="606.172" y1="2664.247" x2="690.307" y2="2830.722" stroke="#b7bfc8" stroke-width="0.8833333333333333" opacity=".5"/>
+<line x1="564.896" y1="456.535" x2="450.0" y2="464.65" stroke="#b7bfc8" stroke-width="1.0407407407407407" opacity=".5"/>
+<line x1="564.896" y1="456.535" x2="628.959" y2="404.492" stroke="#b7bfc8" stroke-width="1.1160714285714284" opacity=".5"/>
+<line x1="657.388" y1="1787.937" x2="681.977" y2="1708.131" stroke="#b7bfc8" stroke-width="0.855" opacity=".5"/>
+<line x1="657.388" y1="1787.937" x2="676.949" y2="1744.611" stroke="#b7bfc8" stroke-width="1.025" opacity=".5"/>
+<line x1="657.388" y1="1787.937" x2="613.415" y2="1843.451" stroke="#b7bfc8" stroke-width="0.91875" opacity=".5"/>
+<line x1="657.388" y1="1787.937" x2="631.868" y2="1854.425" stroke="#b7bfc8" stroke-width="0.91875" opacity=".5"/>
+<line x1="657.388" y1="1787.937" x2="700.374" y2="1752.662" stroke="#b7bfc8" stroke-width="1.0636363636363635" opacity=".5"/>
+<line x1="2746.952" y1="2747.214" x2="2839.084" y2="2536.783" stroke="#b7bfc8" stroke-width="0.8615384615384616" opacity=".5"/>
+<line x1="2746.952" y1="2747.214" x2="2853.188" y2="2747.103" stroke="#b7bfc8" stroke-width="1.62" opacity=".5"/>
+<line x1="2746.952" y1="2747.214" x2="2785.546" y2="2655.962" stroke="#b7bfc8" stroke-width="1.7333333333333334" opacity=".5"/>
+<line x1="2746.952" y1="2747.214" x2="2907.384" y2="2667.674" stroke="#b7bfc8" stroke-width="1.3285714285714285" opacity=".5"/>
+<line x1="1773.816" y1="1643.122" x2="1909.225" y2="1617.337" stroke="#b7bfc8" stroke-width="0.8575757575757575" opacity=".5"/>
+<line x1="1773.816" y1="1643.122" x2="1828.9" y2="1603.791" stroke="#b7bfc8" stroke-width="1.5066666666666666" opacity=".5"/>
+<line x1="1773.816" y1="1643.122" x2="1906.752" y2="1707.877" stroke="#b7bfc8" stroke-width="0.94" opacity=".5"/>
+<line x1="1773.816" y1="1643.122" x2="1722.666" y2="1585.26" stroke="#b7bfc8" stroke-width="1.75" opacity=".5"/>
+<line x1="1909.225" y1="1617.337" x2="1828.9" y2="1603.791" stroke="#b7bfc8" stroke-width="1.0473684210526315" opacity=".5"/>
+<line x1="1909.225" y1="1617.337" x2="1906.752" y2="1707.877" stroke="#b7bfc8" stroke-width="0.8833333333333333" opacity=".5"/>
+<line x1="1909.225" y1="1617.337" x2="1968.484" y2="1622.883" stroke="#b7bfc8" stroke-width="1.45" opacity=".5"/>
+<line x1="1909.225" y1="1617.337" x2="2006.284" y2="1703.316" stroke="#b7bfc8" stroke-width="0.9777777777777777" opacity=".5"/>
+<line x1="801.422" y1="715.196" x2="711.336" y2="727.318" stroke="#b7bfc8" stroke-width="0.8767441860465116" opacity=".5"/>
+<line x1="801.422" y1="715.196" x2="680.198" y2="677.523" stroke="#b7bfc8" stroke-width="0.868421052631579" opacity=".5"/>
+<line x1="801.422" y1="715.196" x2="786.868" y2="742.746" stroke="#b7bfc8" stroke-width="1.5121951219512195" opacity=".5"/>
+<line x1="801.422" y1="715.196" x2="858.503" y2="797.679" stroke="#b7bfc8" stroke-width="1.6321428571428571" opacity=".5"/>
+<line x1="801.422" y1="715.196" x2="729.826" y2="602.636" stroke="#b7bfc8" stroke-width="1.1037037037037036" opacity=".5"/>
+<line x1="801.422" y1="715.196" x2="745.236" y2="659.979" stroke="#b7bfc8" stroke-width="0.905128205128205" opacity=".5"/>
+<line x1="1539.43" y1="3613.401" x2="1610.473" y2="3440.722" stroke="#b7bfc8" stroke-width="0.9065573770491804" opacity=".5"/>
+<line x1="1539.43" y1="3613.401" x2="1710.097" y2="3598.042" stroke="#b7bfc8" stroke-width="0.9966666666666666" opacity=".5"/>
+<line x1="2075.387" y1="587.484" x2="2040.295" y2="528.015" stroke="#b7bfc8" stroke-width="0.925531914893617" opacity=".5"/>
+<line x1="2075.387" y1="587.484" x2="2095.841" y2="713.463" stroke="#b7bfc8" stroke-width="0.9558139534883721" opacity=".5"/>
+<line x1="2075.387" y1="587.484" x2="2022.754" y2="495.117" stroke="#b7bfc8" stroke-width="0.8644444444444443" opacity=".5"/>
+<line x1="2040.295" y1="528.015" x2="2022.754" y2="495.117" stroke="#b7bfc8" stroke-width="1.0047619047619047" opacity=".5"/>
+<line x1="1583.939" y1="2722.266" x2="1767.444" y2="2791.776" stroke="#b7bfc8" stroke-width="0.8902439024390244" opacity=".5"/>
+<line x1="1583.939" y1="2722.266" x2="1816.483" y2="2662.114" stroke="#b7bfc8" stroke-width="0.9305555555555556" opacity=".5"/>
+<line x1="664.998" y1="1602.874" x2="681.977" y2="1708.131" stroke="#b7bfc8" stroke-width="0.8615384615384616" opacity=".5"/>
+<line x1="664.998" y1="1602.874" x2="666.156" y2="1543.897" stroke="#b7bfc8" stroke-width="1.025" opacity=".5"/>
+<line x1="718.686" y1="1724.345" x2="762.32" y2="1751.185" stroke="#b7bfc8" stroke-width="0.8833333333333333" opacity=".5"/>
+<line x1="718.686" y1="1724.345" x2="681.977" y2="1708.131" stroke="#b7bfc8" stroke-width="1.3157894736842104" opacity=".5"/>
+<line x1="718.686" y1="1724.345" x2="676.949" y2="1744.611" stroke="#b7bfc8" stroke-width="0.91875" opacity=".5"/>
+<line x1="718.686" y1="1724.345" x2="700.374" y2="1752.662" stroke="#b7bfc8" stroke-width="1.0857142857142856" opacity=".5"/>
+<line x1="1767.444" y1="2791.776" x2="1816.483" y2="2662.114" stroke="#b7bfc8" stroke-width="1.2568181818181818" opacity=".5"/>
+<line x1="1610.473" y1="3440.722" x2="1710.097" y2="3598.042" stroke="#b7bfc8" stroke-width="0.9090909090909091" opacity=".5"/>
+<line x1="711.336" y1="727.318" x2="680.198" y2="677.523" stroke="#b7bfc8" stroke-width="0.9606060606060606" opacity=".5"/>
+<line x1="711.336" y1="727.318" x2="786.868" y2="742.746" stroke="#b7bfc8" stroke-width="1.0804347826086955" opacity=".5"/>
+<line x1="711.336" y1="727.318" x2="729.826" y2="602.636" stroke="#b7bfc8" stroke-width="1.008" opacity=".5"/>
+<line x1="711.336" y1="727.318" x2="745.236" y2="659.979" stroke="#b7bfc8" stroke-width="1.7560000000000002" opacity=".5"/>
+<line x1="680.198" y1="677.523" x2="786.868" y2="742.746" stroke="#b7bfc8" stroke-width="0.8586956521739131" opacity=".5"/>
+<line x1="680.198" y1="677.523" x2="729.826" y2="602.636" stroke="#b7bfc8" stroke-width="1.1368421052631579" opacity=".5"/>
+<line x1="680.198" y1="677.523" x2="745.236" y2="659.979" stroke="#b7bfc8" stroke-width="1.0103448275862068" opacity=".5"/>
+<line x1="1828.9" y1="1603.791" x2="1906.752" y2="1707.877" stroke="#b7bfc8" stroke-width="0.9777777777777777" opacity=".5"/>
+<line x1="1828.9" y1="1603.791" x2="1968.484" y2="1622.883" stroke="#b7bfc8" stroke-width="1.025" opacity=".5"/>
+<line x1="1828.9" y1="1603.791" x2="1722.666" y2="1585.26" stroke="#b7bfc8" stroke-width="1.3366666666666667" opacity=".5"/>
+<line x1="762.32" y1="1751.185" x2="700.374" y2="1752.662" stroke="#b7bfc8" stroke-width="0.8615384615384616" opacity=".5"/>
+<line x1="2839.084" y1="2536.783" x2="2853.188" y2="2747.103" stroke="#b7bfc8" stroke-width="1.0358974358974358" opacity=".5"/>
+<line x1="2839.084" y1="2536.783" x2="2785.546" y2="2655.962" stroke="#b7bfc8" stroke-width="0.9923076923076923" opacity=".5"/>
+<line x1="2839.084" y1="2536.783" x2="2907.384" y2="2667.674" stroke="#b7bfc8" stroke-width="0.9953488372093022" opacity=".5"/>
+<line x1="681.977" y1="1708.131" x2="676.949" y2="1744.611" stroke="#b7bfc8" stroke-width="1.2374999999999998" opacity=".5"/>
+<line x1="681.977" y1="1708.131" x2="700.374" y2="1752.662" stroke="#b7bfc8" stroke-width="1.13125" opacity=".5"/>
+<line x1="786.868" y1="742.746" x2="858.503" y2="797.679" stroke="#b7bfc8" stroke-width="1.2538461538461538" opacity=".5"/>
+<line x1="786.868" y1="742.746" x2="729.826" y2="602.636" stroke="#b7bfc8" stroke-width="0.868421052631579" opacity=".5"/>
+<line x1="786.868" y1="742.746" x2="745.236" y2="659.979" stroke="#b7bfc8" stroke-width="1.0744186046511628" opacity=".5"/>
+<line x1="676.949" y1="1744.611" x2="700.374" y2="1752.662" stroke="#b7bfc8" stroke-width="1.6625" opacity=".5"/>
+<line x1="1906.752" y1="1707.877" x2="1968.484" y2="1622.883" stroke="#b7bfc8" stroke-width="1.025" opacity=".5"/>
+<line x1="1906.752" y1="1707.877" x2="2006.284" y2="1703.316" stroke="#b7bfc8" stroke-width="1.0857142857142856" opacity=".5"/>
+<line x1="1906.752" y1="1707.877" x2="2022.847" y2="1826.994" stroke="#b7bfc8" stroke-width="0.855" opacity=".5"/>
+<line x1="1968.484" y1="1622.883" x2="2006.284" y2="1703.316" stroke="#b7bfc8" stroke-width="1.28" opacity=".5"/>
+<line x1="614.896" y1="2804.024" x2="690.307" y2="2830.722" stroke="#b7bfc8" stroke-width="1.96" opacity=".5"/>
+<line x1="613.415" y1="1843.451" x2="631.868" y2="1854.425" stroke="#b7bfc8" stroke-width="2.0166666666666666" opacity=".5"/>
+<line x1="666.156" y1="1543.897" x2="648.056" y2="1494.117" stroke="#b7bfc8" stroke-width="0.9090909090909091" opacity=".5"/>
+<line x1="2006.284" y1="1703.316" x2="2022.847" y2="1826.994" stroke="#b7bfc8" stroke-width="0.8999999999999999" opacity=".5"/>
+<line x1="2853.188" y1="2747.103" x2="2785.546" y2="2655.962" stroke="#b7bfc8" stroke-width="2.13" opacity=".5"/>
+<line x1="2853.188" y1="2747.103" x2="2907.384" y2="2667.674" stroke="#b7bfc8" stroke-width="1.62" opacity=".5"/>
+<line x1="2785.546" y1="2655.962" x2="2907.384" y2="2667.674" stroke="#b7bfc8" stroke-width="1.692857142857143" opacity=".5"/>
+<line x1="729.826" y1="602.636" x2="745.236" y2="659.979" stroke="#b7bfc8" stroke-width="1.0857142857142856" opacity=".5"/>
+<circle cx="1894.712" cy="614.318" r="15.65685424949238" fill="#267a1a" stroke="#475569" stroke-width="3"/>
+<line x1="1894.712" y1="614.318" x2="1768.512" y2="614.318" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1667.312" y="586.718" width="202.4" height="55.199999999999996" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1675.312" y="608.718" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="1675.312" y="630.718" font-size="20" font-weight="bold">Proteoglycans</text>
+<circle cx="2035.135" cy="599.348" r="24.0" fill="#006400" stroke="#475569" stroke-width="3"/>
+<line x1="2035.135" y1="599.348" x2="2189.335" y2="599.348" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2060.135" y="571.7479999999999" width="258.40000000000003" height="55.199999999999996" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2068.135" y="593.7479999999999" font-size="20" font-weight="bold">MSigDB Canonical: Core</text>
+<text x="2068.135" y="615.7479999999999" font-size="20" font-weight="bold">matrisome</text>
+<circle cx="1678.949" cy="2628.969" r="18.717797887081346" fill="#bf293b" stroke="#475569" stroke-width="3"/>
+<line x1="1678.949" y1="2628.969" x2="1519.1490000000001" y2="2628.969" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1384.3490000000002" y="2601.369" width="269.6" height="55.199999999999996" fill="#E66100" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1392.3490000000002" y="2623.369" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="1392.3490000000002" y="2645.369" font-size="20" font-weight="bold">Interleukin 1 signaling</text>
+<circle cx="669.646" cy="631.168" r="17.745966692414832" fill="#bf283a" stroke="#475569" stroke-width="3"/>
+<line x1="669.646" y1="631.168" x2="543.446" y2="631.168" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="442.246" y="591.768" width="202.4" height="78.8" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="450.246" y="613.768" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="450.246" y="635.768" font-size="20" font-weight="bold">Selenoamino acid</text>
+<text x="450.246" y="657.768" font-size="20" font-weight="bold">metabolism</text>
+<circle cx="631.902" cy="522.939" r="21.489125293076057" fill="#bd2237" stroke="#475569" stroke-width="3"/>
+<line x1="631.902" y1="522.939" x2="460.90200000000004" y2="522.939" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="314.90200000000004" y="483.539" width="292.0" height="78.8" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="322.90200000000004" y="505.539" font-size="20" font-weight="bold">MSigDB Canonical: Rrna</text>
+<text x="322.90200000000004" y="527.539" font-size="20" font-weight="bold">processing in the nucleus</text>
+<text x="322.90200000000004" y="549.539" font-size="20" font-weight="bold">and cytosol</text>
+<circle cx="1743.7" cy="2549.612" r="19.79795897113271" fill="#bc1e34" stroke="#475569" stroke-width="3"/>
+<line x1="1743.7" y1="2549.612" x2="1886.7" y2="2549.612" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1768.7" y="2510.212" width="236.00000000000003" height="78.8" fill="#E66100" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1776.7" y="2532.212" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="1776.7" y="2554.212" font-size="20" font-weight="bold">Interleukin 1 family</text>
+<text x="1776.7" y="2576.212" font-size="20" font-weight="bold">signaling</text>
+<circle cx="709.376" cy="636.913" r="16.0" fill="#be2539" stroke="#475569" stroke-width="3"/>
+<line x1="709.376" y1="636.913" x2="880.376" y2="636.913" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="734.376" y="585.713" width="292.0" height="102.39999999999999" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="742.376" y="607.713" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="742.376" y="629.713" font-size="20" font-weight="bold">Nonsense mediated decay</text>
+<text x="742.376" y="651.713" font-size="20" font-weight="bold">nmd independent of the</text>
+<text x="742.376" y="673.713" font-size="20" font-weight="bold">exon junction complex ejc</text>
+<circle cx="1865.723" cy="581.735" r="15.291502622129181" fill="#338123" stroke="#e11dff" stroke-width="3"/>
+<line x1="1865.723" y1="581.735" x2="1711.523" y2="581.735" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1582.3229999999999" y="530.535" width="258.40000000000003" height="102.39999999999999" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1590.3229999999999" y="552.535" font-size="20" font-weight="bold">GO MF: Extracellular</text>
+<text x="1590.3229999999999" y="574.535" font-size="20" font-weight="bold">matrix structural</text>
+<text x="1590.3229999999999" y="596.535" font-size="20" font-weight="bold">constituent conferring</text>
+<text x="1590.3229999999999" y="618.535" font-size="20" font-weight="bold">compression resistance</text>
+<circle cx="2002.396" cy="577.23" r="22.0" fill="#0d6c09" stroke="#e11dff" stroke-width="3"/>
+<line x1="2002.396" y1="577.23" x2="1859.396" y2="577.23" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1741.396" y="537.83" width="236.00000000000003" height="78.8" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1749.396" y="559.83" font-size="20" font-weight="bold">GO MF: Extracellular</text>
+<text x="1749.396" y="581.83" font-size="20" font-weight="bold">matrix structural</text>
+<text x="1749.396" y="603.83" font-size="20" font-weight="bold">constituent</text>
+<circle cx="2078.159" cy="511.721" r="18.485281374238568" fill="#217717" stroke="#475569" stroke-width="3"/>
+<line x1="2078.159" y1="511.721" x2="2249.159" y2="511.721" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2103.159" y="472.321" width="292.0" height="78.8" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2111.159" y="494.321" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="2111.159" y="516.321" font-size="20" font-weight="bold">Collagen biosynthesis and</text>
+<text x="2111.159" y="538.321" font-size="20" font-weight="bold">modifying enzymes</text>
+<circle cx="535.173" cy="2656.382" r="21.489125293076057" fill="#b70f2c" stroke="#00c8d7" stroke-width="3"/>
+<line x1="535.173" y1="2656.382" x2="375.373" y2="2656.382" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="240.57299999999998" y="2628.782" width="269.6" height="55.199999999999996" fill="#AA3377" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="248.57299999999998" y="2650.782" font-size="20" font-weight="bold">GO BP: Interaction with</text>
+<text x="248.57299999999998" y="2672.782" font-size="20" font-weight="bold">host</text>
+<circle cx="482.036" cy="3610.575" r="19.59166304662544" fill="#c2303f" stroke="#8b5cf6" stroke-width="3"/>
+<line x1="482.036" y1="3610.575" x2="339.036" y2="3610.575" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="221.036" y="3571.1749999999997" width="236.00000000000003" height="78.8" fill="#D1A000" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="229.036" y="3593.1749999999997" font-size="20" font-weight="bold">GO CC: Nuclear</text>
+<text x="229.036" y="3615.1749999999997" font-size="20" font-weight="bold">transcription factor</text>
+<text x="229.036" y="3637.1749999999997" font-size="20" font-weight="bold">complex</text>
+<circle cx="599.361" cy="1887.689" r="23.711309200802088" fill="#be2538" stroke="#00c8d7" stroke-width="3"/>
+<line x1="599.361" y1="1887.689" x2="456.361" y2="1887.689" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="338.361" y="1860.0890000000002" width="236.00000000000003" height="55.199999999999996" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="346.361" y="1882.0890000000002" font-size="20" font-weight="bold">GO BP: Mitochondrial</text>
+<text x="346.361" y="1904.0890000000002" font-size="20" font-weight="bold">transport</text>
+<circle cx="576.391" cy="551.429" r="18.94427190999916" fill="#bd2237" stroke="#00c8d7" stroke-width="3"/>
+<line x1="576.391" y1="551.429" x2="422.1909999999999" y2="551.429" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="292.99099999999993" y="523.829" width="258.40000000000003" height="55.199999999999996" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="300.99099999999993" y="545.829" font-size="20" font-weight="bold">GO BP: Ribosomal large</text>
+<text x="300.99099999999993" y="567.829" font-size="20" font-weight="bold">subunit biogenesis</text>
+<circle cx="823.051" cy="697.016" r="21.6619037896906" fill="#be2539" stroke="#8b5cf6" stroke-width="3"/>
+<line x1="823.051" y1="697.016" x2="988.451" y2="697.016" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="848.051" y="681.216" width="280.8" height="31.599999999999998" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="856.051" y="703.216" font-size="20" font-weight="bold">GO CC: Ribosomal subunit</text>
+<circle cx="2056.257" cy="649.496" r="21.31370849898476" fill="#146f0e" stroke="#475569" stroke-width="3"/>
+<line x1="2056.257" y1="649.496" x2="2204.857" y2="649.496" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2081.257" y="621.896" width="247.20000000000002" height="55.199999999999996" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2089.257" y="643.896" font-size="20" font-weight="bold">MSigDB Canonical: Ecm</text>
+<text x="2089.257" y="665.896" font-size="20" font-weight="bold">glycoproteins</text>
+<circle cx="882.976" cy="759.089" r="19.59166304662544" fill="#be2538" stroke="#8b5cf6" stroke-width="3"/>
+<line x1="882.976" y1="759.089" x2="1009.176" y2="759.089" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="907.976" y="731.489" width="202.4" height="55.199999999999996" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="915.976" y="753.489" font-size="20" font-weight="bold">GO CC: Organellar</text>
+<text x="915.976" y="775.489" font-size="20" font-weight="bold">ribosome</text>
+<circle cx="2093.886" cy="537.881" r="18.717797887081346" fill="#207716" stroke="#475569" stroke-width="3"/>
+<line x1="2093.886" y1="537.881" x2="2225.686" y2="537.881" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2118.886" y="510.28099999999995" width="213.60000000000002" height="55.199999999999996" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2126.886" y="532.281" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="2126.886" y="554.281" font-size="20" font-weight="bold">Collagen formation</text>
+<circle cx="640.783" cy="1540.524" r="14.47213595499958" fill="#be2639" stroke="#475569" stroke-width="3"/>
+<line x1="640.783" y1="1540.524" x2="492.183" y2="1540.524" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="368.58299999999997" y="1501.1239999999998" width="247.20000000000002" height="78.8" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="376.58299999999997" y="1523.1239999999998" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="376.58299999999997" y="1545.1239999999998" font-size="20" font-weight="bold">Intrinsic pathway for</text>
+<text x="376.58299999999997" y="1567.1239999999998" font-size="20" font-weight="bold">apoptosis</text>
+<circle cx="769.828" cy="780.092" r="24.42220510185596" fill="#bd2036" stroke="#475569" stroke-width="3"/>
+<line x1="769.828" y1="780.092" x2="896.028" y2="780.092" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="794.828" y="752.492" width="202.4" height="55.199999999999996" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="802.828" y="774.492" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="802.828" y="796.492" font-size="20" font-weight="bold">Translation</text>
+<circle cx="526.877" cy="2580.026" r="22.165525060596437" fill="#c53c46" stroke="#00c8d7" stroke-width="3"/>
+<line x1="526.877" y1="2580.026" x2="367.07699999999994" y2="2580.026" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="232.27699999999993" y="2564.2259999999997" width="269.6" height="31.599999999999998" fill="#AA3377" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="240.27699999999993" y="2586.2259999999997" font-size="20" font-weight="bold">GO BP: Viral life cycle</text>
+<circle cx="661.641" cy="504.649" r="21.6619037896906" fill="#be2438" stroke="#475569" stroke-width="3"/>
+<line x1="661.641" y1="504.649" x2="507.4409999999999" y2="504.649" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="378.24099999999993" y="477.049" width="258.40000000000003" height="55.199999999999996" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="386.24099999999993" y="499.049" font-size="20" font-weight="bold">MSigDB Canonical: Rrna</text>
+<text x="386.24099999999993" y="521.049" font-size="20" font-weight="bold">processing</text>
+<circle cx="545.041" cy="3440.722" r="21.489125293076057" fill="#c53b45" stroke="#8b5cf6" stroke-width="3"/>
+<line x1="545.041" y1="3440.722" x2="402.04100000000005" y2="3440.722" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="284.04100000000005" y="3413.1220000000003" width="236.00000000000003" height="55.199999999999996" fill="#D1A000" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="292.04100000000005" y="3435.1220000000003" font-size="20" font-weight="bold">GO CC: Transcription</text>
+<text x="292.04100000000005" y="3457.1220000000003" font-size="20" font-weight="bold">factor complex</text>
+<circle cx="606.172" cy="2664.247" r="19.79795897113271" fill="#b91630" stroke="#00c8d7" stroke-width="3"/>
+<line x1="606.172" y1="2664.247" x2="765.972" y2="2664.247" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="631.172" y="2624.8469999999998" width="269.6" height="78.8" fill="#AA3377" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="639.172" y="2646.8469999999998" font-size="20" font-weight="bold">GO BP: Entry into other</text>
+<text x="639.172" y="2668.8469999999998" font-size="20" font-weight="bold">organism involved in</text>
+<text x="639.172" y="2690.8469999999998" font-size="20" font-weight="bold">symbiotic interaction</text>
+<circle cx="564.896" cy="456.535" r="24.560219778561034" fill="#bb1c34" stroke="#00c8d7" stroke-width="3"/>
+<line x1="564.896" y1="456.535" x2="449.89599999999996" y2="456.535" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="359.89599999999996" y="428.935" width="180.00000000000003" height="55.199999999999996" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="367.89599999999996" y="450.935" font-size="20" font-weight="bold">GO BP: Ribosome</text>
+<text x="367.89599999999996" y="472.935" font-size="20" font-weight="bold">biogenesis</text>
+<circle cx="657.388" cy="1787.937" r="15.65685424949238" fill="#c02c3c" stroke="#475569" stroke-width="3"/>
+<line x1="657.388" y1="1787.937" x2="508.788" y2="1787.937" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="385.188" y="1760.337" width="247.20000000000002" height="55.199999999999996" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="393.188" y="1782.337" font-size="20" font-weight="bold">MSigDB Canonical: Bcr</text>
+<text x="393.188" y="1804.337" font-size="20" font-weight="bold">signaling pathway</text>
+<circle cx="2746.952" cy="2747.214" r="14.898979485566356" fill="#bf293b" stroke="#475569" stroke-width="3"/>
+<line x1="2746.952" y1="2747.214" x2="2587.1520000000005" y2="2747.214" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2452.3520000000003" y="2719.614" width="269.6" height="55.199999999999996" fill="#555555" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2460.3520000000003" y="2741.614" font-size="20" font-weight="bold">MSigDB Canonical: Cargo</text>
+<text x="2460.3520000000003" y="2763.614" font-size="20" font-weight="bold">concentration in the er</text>
+<circle cx="1773.816" cy="1643.122" r="20.954451150103324" fill="#c23240" stroke="#00c8d7" stroke-width="3"/>
+<line x1="1773.816" y1="1643.122" x2="1602.816" y2="1643.122" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1456.816" y="1568.3220000000001" width="292.0" height="149.6" fill="#00A6B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1464.816" y="1590.3220000000001" font-size="20" font-weight="bold">GO BP: Adaptive immune</text>
+<text x="1464.816" y="1612.3220000000001" font-size="20" font-weight="bold">response based on somatic</text>
+<text x="1464.816" y="1634.3220000000001" font-size="20" font-weight="bold">recombination of immune</text>
+<text x="1464.816" y="1656.3220000000001" font-size="20" font-weight="bold">receptors built from</text>
+<text x="1464.816" y="1678.3220000000001" font-size="20" font-weight="bold">immunoglobulin</text>
+<text x="1464.816" y="1700.3220000000001" font-size="20" font-weight="bold">superfamily domains</text>
+<circle cx="1909.225" cy="1617.337" r="15.65685424949238" fill="#bf273a" stroke="#00c8d7" stroke-width="3"/>
+<line x1="1909.225" y1="1617.337" x2="2052.225" y2="1617.337" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1934.225" y="1577.937" width="236.00000000000003" height="78.8" fill="#00A6B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1942.225" y="1599.937" font-size="20" font-weight="bold">GO BP: Negative</text>
+<text x="1942.225" y="1621.937" font-size="20" font-weight="bold">regulation of immune</text>
+<text x="1942.225" y="1643.937" font-size="20" font-weight="bold">response</text>
+<circle cx="801.422" cy="715.196" r="20.392304845413264" fill="#bb1c33" stroke="#8b5cf6" stroke-width="3"/>
+<line x1="801.422" y1="715.196" x2="955.6220000000001" y2="715.196" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="826.422" y="687.596" width="258.40000000000003" height="55.199999999999996" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="834.422" y="709.596" font-size="20" font-weight="bold">GO CC: Large ribosomal</text>
+<text x="834.422" y="731.596" font-size="20" font-weight="bold">subunit</text>
+<circle cx="1539.43" cy="3613.401" r="25.491933384829668" fill="#378426" stroke="#00c8d7" stroke-width="3"/>
+<line x1="1539.43" y1="3613.401" x2="1435.6299999999999" y2="3613.401" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1356.83" y="3585.801" width="157.60000000000002" height="55.199999999999996" fill="#CC3311" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1364.83" y="3607.801" font-size="20" font-weight="bold">GO BP: Cilium</text>
+<text x="1364.83" y="3629.801" font-size="20" font-weight="bold">organization</text>
+<circle cx="2075.387" cy="587.484" r="22.806248474865697" fill="#277b1b" stroke="#475569" stroke-width="3"/>
+<line x1="2075.387" y1="587.484" x2="2218.387" y2="587.484" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2100.387" y="548.0840000000001" width="236.00000000000003" height="78.8" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2108.387" y="570.0840000000001" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="2108.387" y="592.0840000000001" font-size="20" font-weight="bold">Extracellular matrix</text>
+<text x="2108.387" y="614.0840000000001" font-size="20" font-weight="bold">organization</text>
+<circle cx="1799.117" cy="620.661" r="16.32455532033676" fill="#277b1b" stroke="#475569" stroke-width="3"/>
+<line x1="1799.117" y1="620.661" x2="1633.717" y2="620.661" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1493.317" y="569.4609999999999" width="280.8" height="102.39999999999999" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1501.317" y="591.4609999999999" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="1501.317" y="613.4609999999999" font-size="20" font-weight="bold">Diseases associated with</text>
+<text x="1501.317" y="635.4609999999999" font-size="20" font-weight="bold">glycosaminoglycan</text>
+<text x="1501.317" y="657.4609999999999" font-size="20" font-weight="bold">metabolism</text>
+<circle cx="2040.295" cy="528.015" r="17.745966692414832" fill="#237818" stroke="#8b5cf6" stroke-width="3"/>
+<line x1="2040.295" y1="528.015" x2="2183.295" y2="528.015" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2065.295" y="500.41499999999996" width="236.00000000000003" height="55.199999999999996" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2073.295" y="522.415" font-size="20" font-weight="bold">GO CC: Extracellular</text>
+<text x="2073.295" y="544.415" font-size="20" font-weight="bold">matrix component</text>
+<circle cx="1583.939" cy="2722.266" r="17.745966692414832" fill="#be2539" stroke="#475569" stroke-width="3"/>
+<line x1="1583.939" y1="2722.266" x2="1435.339" y2="2722.266" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1311.739" y="2671.0660000000003" width="247.20000000000002" height="102.39999999999999" fill="#E66100" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1319.739" y="2693.0660000000003" font-size="20" font-weight="bold">MSigDB Canonical: The</text>
+<text x="1319.739" y="2715.0660000000003" font-size="20" font-weight="bold">role of gtse1 in g2 m</text>
+<text x="1319.739" y="2737.0660000000003" font-size="20" font-weight="bold">progression after g2</text>
+<text x="1319.739" y="2759.0660000000003" font-size="20" font-weight="bold">checkpoint</text>
+<circle cx="608.391" cy="2567.115" r="18.485281374238568" fill="#be2639" stroke="#e11dff" stroke-width="3"/>
+<line x1="608.391" y1="2567.115" x2="773.7909999999999" y2="2567.115" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="633.391" y="2539.515" width="280.8" height="55.199999999999996" fill="#AA3377" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="641.391" y="2561.515" font-size="20" font-weight="bold">GO MF: Exogenous protein</text>
+<text x="641.391" y="2583.515" font-size="20" font-weight="bold">binding</text>
+<circle cx="664.998" cy="1602.874" r="17.745966692414832" fill="#bf283a" stroke="#475569" stroke-width="3"/>
+<line x1="664.998" y1="1602.874" x2="538.7980000000001" y2="1602.874" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="437.59800000000007" y="1575.2740000000001" width="202.4" height="55.199999999999996" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="445.59800000000007" y="1597.2740000000001" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="445.59800000000007" y="1619.2740000000001" font-size="20" font-weight="bold">Apoptosis</text>
+<circle cx="718.686" cy="1724.345" r="16.928203230275507" fill="#c0293b" stroke="#475569" stroke-width="3"/>
+<line x1="718.686" y1="1724.345" x2="872.8860000000001" y2="1724.345" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="743.686" y="1696.7450000000001" width="258.40000000000003" height="55.199999999999996" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="751.686" y="1718.7450000000001" font-size="20" font-weight="bold">MSigDB Canonical: Vegf</text>
+<text x="751.686" y="1740.7450000000001" font-size="20" font-weight="bold">signaling pathway</text>
+<circle cx="1767.444" cy="2791.776" r="21.489125293076057" fill="#c33542" stroke="#475569" stroke-width="3"/>
+<line x1="1767.444" y1="2791.776" x2="1932.844" y2="2791.776" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1792.444" y="2764.176" width="280.8" height="55.199999999999996" fill="#E66100" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1800.444" y="2786.176" font-size="20" font-weight="bold">MSigDB Canonical: C type</text>
+<text x="1800.444" y="2808.176" font-size="20" font-weight="bold">lectin receptors clrs</text>
+<circle cx="1610.473" cy="3440.722" r="16.928203230275507" fill="#1c7414" stroke="#8b5cf6" stroke-width="3"/>
+<line x1="1610.473" y1="3440.722" x2="1439.473" y2="3440.722" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1293.473" y="3413.1220000000003" width="292.0" height="55.199999999999996" fill="#CC3311" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1301.473" y="3435.1220000000003" font-size="20" font-weight="bold">GO CC: Ciliary transition</text>
+<text x="1301.473" y="3457.1220000000003" font-size="20" font-weight="bold">zone</text>
+<circle cx="711.336" cy="727.318" r="19.59166304662544" fill="#c02b3c" stroke="#475569" stroke-width="3"/>
+<line x1="711.336" y1="727.318" x2="882.336" y2="727.318" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="736.336" y="676.1179999999999" width="292.0" height="102.39999999999999" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="744.336" y="698.1179999999999" font-size="20" font-weight="bold">MSigDB Canonical: Srp</text>
+<text x="744.336" y="720.1179999999999" font-size="20" font-weight="bold">dependent cotranslational</text>
+<text x="744.336" y="742.1179999999999" font-size="20" font-weight="bold">protein targeting to</text>
+<text x="744.336" y="764.1179999999999" font-size="20" font-weight="bold">membrane</text>
+<circle cx="680.198" cy="677.523" r="18.246211251235323" fill="#bf283a" stroke="#475569" stroke-width="3"/>
+<line x1="680.198" y1="677.523" x2="525.9979999999999" y2="677.523" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="396.79799999999994" y="638.123" width="258.40000000000003" height="78.8" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="404.79799999999994" y="660.123" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="404.79799999999994" y="682.123" font-size="20" font-weight="bold">Eukaryotic translation</text>
+<text x="404.79799999999994" y="704.123" font-size="20" font-weight="bold">initiation</text>
+<circle cx="652.923" cy="3600.869" r="18.717797887081346" fill="#c23340" stroke="#8b5cf6" stroke-width="3"/>
+<line x1="652.923" y1="3600.869" x2="818.323" y2="3600.869" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="677.923" y="3561.469" width="280.8" height="78.8" fill="#D1A000" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="685.923" y="3583.469" font-size="20" font-weight="bold">GO CC: Rna polymerase ii</text>
+<text x="685.923" y="3605.469" font-size="20" font-weight="bold">transcription factor</text>
+<text x="685.923" y="3627.469" font-size="20" font-weight="bold">complex</text>
+<circle cx="1828.9" cy="1603.791" r="18.0" fill="#c12f3e" stroke="#00c8d7" stroke-width="3"/>
+<line x1="1828.9" y1="1603.791" x2="1663.5000000000002" y2="1603.791" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1523.1000000000001" y="1576.191" width="280.8" height="55.199999999999996" fill="#00A6B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1531.1000000000001" y="1598.191" font-size="20" font-weight="bold">GO BP: Regulation of</text>
+<text x="1531.1000000000001" y="1620.191" font-size="20" font-weight="bold">adaptive immune response</text>
+<circle cx="762.32" cy="1751.185" r="16.0" fill="#c2313f" stroke="#475569" stroke-width="3"/>
+<line x1="762.32" y1="1751.185" x2="922.1200000000001" y2="1751.185" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="787.32" y="1723.585" width="269.6" height="55.199999999999996" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="795.32" y="1745.585" font-size="20" font-weight="bold">MSigDB Canonical: Map2k</text>
+<text x="795.32" y="1767.585" font-size="20" font-weight="bold">and mapk activation</text>
+<circle cx="2839.084" cy="2536.783" r="22.489995996796797" fill="#c33542" stroke="#475569" stroke-width="3"/>
+<line x1="2839.084" y1="2536.783" x2="2976.484" y2="2536.783" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2864.084" y="2497.383" width="224.8" height="78.8" fill="#555555" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2872.084" y="2519.383" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="2872.084" y="2541.383" font-size="20" font-weight="bold">Asparagine n linked</text>
+<text x="2872.084" y="2563.383" font-size="20" font-weight="bold">glycosylation</text>
+<circle cx="2095.841" cy="713.463" r="16.6332495807108" fill="#2a7d1d" stroke="#475569" stroke-width="3"/>
+<line x1="2095.841" y1="713.463" x2="2266.841" y2="713.463" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2120.841" y="674.063" width="292.0" height="78.8" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2128.841" y="696.063" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="2128.841" y="718.063" font-size="20" font-weight="bold">Molecules associated with</text>
+<text x="2128.841" y="740.063" font-size="20" font-weight="bold">elastic fibres</text>
+<circle cx="1710.097" cy="3598.042" r="17.48331477354788" fill="#2a7c1d" stroke="#00c8d7" stroke-width="3"/>
+<line x1="1710.097" y1="3598.042" x2="1875.497" y2="3598.042" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1735.097" y="3570.442" width="280.8" height="55.199999999999996" fill="#CC3311" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1743.097" y="3592.442" font-size="20" font-weight="bold">GO BP: Non motile cilium</text>
+<text x="1743.097" y="3614.442" font-size="20" font-weight="bold">assembly</text>
+<circle cx="2022.754" cy="495.117" r="16.6332495807108" fill="#297c1c" stroke="#00c8d7" stroke-width="3"/>
+<line x1="2022.754" y1="495.117" x2="2176.9539999999997" y2="495.117" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2047.754" y="467.517" width="258.40000000000003" height="55.199999999999996" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2055.754" y="489.517" font-size="20" font-weight="bold">GO BP: Collagen fibril</text>
+<text x="2055.754" y="511.517" font-size="20" font-weight="bold">organization</text>
+<circle cx="681.977" cy="1708.131" r="17.745966692414832" fill="#be2639" stroke="#475569" stroke-width="3"/>
+<line x1="681.977" y1="1708.131" x2="847.377" y2="1708.131" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="706.977" y="1668.731" width="280.8" height="78.8" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="714.977" y="1690.731" font-size="20" font-weight="bold">MSigDB Canonical: B cell</text>
+<text x="714.977" y="1712.731" font-size="20" font-weight="bold">receptor signaling</text>
+<text x="714.977" y="1734.731" font-size="20" font-weight="bold">pathway</text>
+<circle cx="786.868" cy="742.746" r="22.0" fill="#bf293b" stroke="#e11dff" stroke-width="3"/>
+<line x1="786.868" y1="742.746" x2="946.6680000000001" y2="742.746" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="811.868" y="715.146" width="269.6" height="55.199999999999996" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="819.868" y="737.146" font-size="20" font-weight="bold">GO MF: Structural</text>
+<text x="819.868" y="759.146" font-size="20" font-weight="bold">constituent of ribosome</text>
+<circle cx="676.949" cy="1744.611" r="15.291502622129181" fill="#bf273a" stroke="#475569" stroke-width="3"/>
+<line x1="676.949" y1="1744.611" x2="825.549" y2="1744.611" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="701.949" y="1717.0110000000002" width="247.20000000000002" height="55.199999999999996" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="709.949" y="1739.0110000000002" font-size="20" font-weight="bold">MSigDB Canonical: Bcr</text>
+<text x="709.949" y="1761.0110000000002" font-size="20" font-weight="bold">5pathway</text>
+<circle cx="1906.752" cy="1707.877" r="14.898979485566356" fill="#c23240" stroke="#00c8d7" stroke-width="3"/>
+<line x1="1906.752" y1="1707.877" x2="2072.152" y2="1707.877" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1931.752" y="1668.4769999999999" width="280.8" height="78.8" fill="#00A6B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1939.752" y="1690.4769999999999" font-size="20" font-weight="bold">GO BP: T cell</text>
+<text x="1939.752" y="1712.4769999999999" font-size="20" font-weight="bold">differentiation involved</text>
+<text x="1939.752" y="1734.4769999999999" font-size="20" font-weight="bold">in immune response</text>
+<circle cx="858.503" cy="797.679" r="18.485281374238568" fill="#c12d3d" stroke="#8b5cf6" stroke-width="3"/>
+<line x1="858.503" y1="797.679" x2="1018.3030000000001" y2="797.679" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="883.503" y="770.079" width="269.6" height="55.199999999999996" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="891.503" y="792.079" font-size="20" font-weight="bold">GO CC: Organellar large</text>
+<text x="891.503" y="814.079" font-size="20" font-weight="bold">ribosomal subunit</text>
+<circle cx="2141.186" cy="670.861" r="20.583005244258363" fill="#368325" stroke="#e11dff" stroke-width="3"/>
+<line x1="2141.186" y1="670.861" x2="2295.386" y2="670.861" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2166.186" y="655.061" width="258.40000000000003" height="31.599999999999998" fill="#0072B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2174.186" y="677.061" font-size="20" font-weight="bold">GO MF: Heparin binding</text>
+<circle cx="1968.484" cy="1622.883" r="14.0" fill="#c02b3c" stroke="#00c8d7" stroke-width="3"/>
+<line x1="1968.484" y1="1622.883" x2="2122.6839999999997" y2="1622.883" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1993.484" y="1583.483" width="258.40000000000003" height="78.8" fill="#00A6B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2001.484" y="1605.483" font-size="20" font-weight="bold">GO BP: Negative</text>
+<text x="2001.484" y="1627.483" font-size="20" font-weight="bold">regulation of adaptive</text>
+<text x="2001.484" y="1649.483" font-size="20" font-weight="bold">immune response</text>
+<circle cx="614.896" cy="2804.024" r="14.47213595499958" fill="#c12e3e" stroke="#00c8d7" stroke-width="3"/>
+<line x1="614.896" y1="2804.024" x2="763.496" y2="2804.024" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="639.896" y="2764.624" width="247.20000000000002" height="78.8" fill="#AA3377" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="647.896" y="2786.624" font-size="20" font-weight="bold">GO BP: Regulation of</text>
+<text x="647.896" y="2808.624" font-size="20" font-weight="bold">viral entry into host</text>
+<text x="647.896" y="2830.624" font-size="20" font-weight="bold">cell</text>
+<circle cx="450.0" cy="464.65" r="17.745966692414832" fill="#c02c3d" stroke="#00c8d7" stroke-width="3"/>
+<line x1="450.0" y1="464.65" x2="284.6" y2="464.65" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="144.2" y="448.84999999999997" width="280.8" height="31.599999999999998" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="152.2" y="470.84999999999997" font-size="20" font-weight="bold">GO BP: Ribosome assembly</text>
+<circle cx="613.415" cy="1843.451" r="16.6332495807108" fill="#c23240" stroke="#00c8d7" stroke-width="3"/>
+<line x1="613.415" y1="1843.451" x2="448.015" y2="1843.451" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="307.61499999999995" y="1780.451" width="280.8" height="126.0" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="315.61499999999995" y="1802.451" font-size="20" font-weight="bold">GO BP: Positive</text>
+<text x="315.61499999999995" y="1824.451" font-size="20" font-weight="bold">regulation of</text>
+<text x="315.61499999999995" y="1846.451" font-size="20" font-weight="bold">establishment of protein</text>
+<text x="315.61499999999995" y="1868.451" font-size="20" font-weight="bold">localization to</text>
+<text x="315.61499999999995" y="1890.451" font-size="20" font-weight="bold">mitochondrion</text>
+<circle cx="1816.483" cy="2662.114" r="20.583005244258363" fill="#c02c3d" stroke="#00c8d7" stroke-width="3"/>
+<line x1="1816.483" y1="2662.114" x2="1959.483" y2="2662.114" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1841.483" y="2622.714" width="236.00000000000003" height="78.8" fill="#E66100" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1849.483" y="2644.714" font-size="20" font-weight="bold">GO BP: Interleukin 1</text>
+<text x="1849.483" y="2666.714" font-size="20" font-weight="bold">mediated signaling</text>
+<text x="1849.483" y="2688.714" font-size="20" font-weight="bold">pathway</text>
+<circle cx="1722.666" cy="1585.26" r="20.392304845413264" fill="#c43743" stroke="#00c8d7" stroke-width="3"/>
+<line x1="1722.666" y1="1585.26" x2="1596.466" y2="1585.26" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="1495.2659999999998" y="1557.66" width="202.4" height="55.199999999999996" fill="#00A6B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="1503.2659999999998" y="1579.66" font-size="20" font-weight="bold">GO BP: Lymphocyte</text>
+<text x="1503.2659999999998" y="1601.66" font-size="20" font-weight="bold">mediated immunity</text>
+<circle cx="666.156" cy="1543.897" r="14.47213595499958" fill="#c02b3c" stroke="#475569" stroke-width="3"/>
+<line x1="666.156" y1="1543.897" x2="528.756" y2="1543.897" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="416.35599999999994" y="1504.4969999999998" width="224.8" height="78.8" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="424.35599999999994" y="1526.4969999999998" font-size="20" font-weight="bold">MSigDB Canonical:</text>
+<text x="424.35599999999994" y="1548.4969999999998" font-size="20" font-weight="bold">Amyotrophic lateral</text>
+<text x="424.35599999999994" y="1570.4969999999998" font-size="20" font-weight="bold">sclerosis als</text>
+<circle cx="2006.284" cy="1703.316" r="13.464101615137753" fill="#c2303f" stroke="#00c8d7" stroke-width="3"/>
+<line x1="2006.284" y1="1703.316" x2="2171.684" y2="1703.316" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2031.284" y="1663.916" width="280.8" height="78.8" fill="#00A6B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2039.284" y="1685.916" font-size="20" font-weight="bold">GO BP: Regulation of cd4</text>
+<text x="2039.284" y="1707.916" font-size="20" font-weight="bold">positive alpha beta t</text>
+<text x="2039.284" y="1729.916" font-size="20" font-weight="bold">cell activation</text>
+<circle cx="2853.188" cy="2747.103" r="16.32455532033676" fill="#c02b3c" stroke="#475569" stroke-width="3"/>
+<line x1="2853.188" y1="2747.103" x2="3012.9880000000003" y2="2747.103" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2878.188" y="2707.703" width="269.6" height="78.8" fill="#555555" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2886.188" y="2729.703" font-size="20" font-weight="bold">MSigDB Canonical: Copii</text>
+<text x="2886.188" y="2751.703" font-size="20" font-weight="bold">mediated vesicle</text>
+<text x="2886.188" y="2773.703" font-size="20" font-weight="bold">transport</text>
+<circle cx="631.868" cy="1854.425" r="16.6332495807108" fill="#c02a3c" stroke="#00c8d7" stroke-width="3"/>
+<line x1="631.868" y1="1854.425" x2="466.4680000000001" y2="1854.425" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="326.06800000000004" y="1803.225" width="280.8" height="102.39999999999999" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="334.06800000000004" y="1825.225" font-size="20" font-weight="bold">GO BP: Regulation of</text>
+<text x="334.06800000000004" y="1847.225" font-size="20" font-weight="bold">establishment of protein</text>
+<text x="334.06800000000004" y="1869.225" font-size="20" font-weight="bold">localization to</text>
+<text x="334.06800000000004" y="1891.225" font-size="20" font-weight="bold">mitochondrion</text>
+<circle cx="2785.546" cy="2655.962" r="16.0" fill="#c02c3d" stroke="#00c8d7" stroke-width="3"/>
+<line x1="2785.546" y1="2655.962" x2="2648.1459999999997" y2="2655.962" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2535.7459999999996" y="2628.362" width="224.8" height="55.199999999999996" fill="#555555" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2543.7459999999996" y="2650.362" font-size="20" font-weight="bold">GO BP: Copii coated</text>
+<text x="2543.7459999999996" y="2672.362" font-size="20" font-weight="bold">vesicle budding</text>
+<circle cx="2022.847" cy="1826.994" r="18.246211251235323" fill="#c33642" stroke="#00c8d7" stroke-width="3"/>
+<line x1="2022.847" y1="1826.994" x2="2193.8469999999998" y2="1826.994" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2047.847" y="1799.394" width="292.0" height="55.199999999999996" fill="#00A6B2" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2055.8469999999998" y="1821.394" font-size="20" font-weight="bold">GO BP: Positive</text>
+<text x="2055.8469999999998" y="1843.394" font-size="20" font-weight="bold">regulation of hemopoiesis</text>
+<circle cx="648.056" cy="1494.117" r="15.65685424949238" fill="#c1303f" stroke="#00c8d7" stroke-width="3"/>
+<line x1="648.056" y1="1494.117" x2="488.25600000000003" y2="1494.117" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="353.456" y="1442.917" width="269.6" height="102.39999999999999" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="361.456" y="1464.917" font-size="20" font-weight="bold">GO BP: Positive</text>
+<text x="361.456" y="1486.917" font-size="20" font-weight="bold">regulation of intrinsic</text>
+<text x="361.456" y="1508.917" font-size="20" font-weight="bold">apoptotic signaling</text>
+<text x="361.456" y="1530.917" font-size="20" font-weight="bold">pathway</text>
+<circle cx="700.374" cy="1752.662" r="14.898979485566356" fill="#c33441" stroke="#475569" stroke-width="3"/>
+<line x1="700.374" y1="1752.662" x2="848.974" y2="1752.662" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="725.374" y="1725.0620000000001" width="247.20000000000002" height="55.199999999999996" fill="#754B24" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="733.374" y="1747.0620000000001" font-size="20" font-weight="bold">MSigDB Canonical: Bcr</text>
+<text x="733.374" y="1769.0620000000001" font-size="20" font-weight="bold">pathway</text>
+<circle cx="729.826" cy="602.636" r="15.65685424949238" fill="#c23340" stroke="#8b5cf6" stroke-width="3"/>
+<line x1="729.826" y1="602.636" x2="884.0260000000001" y2="602.636" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="754.826" y="575.036" width="258.40000000000003" height="55.199999999999996" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="762.826" y="597.036" font-size="20" font-weight="bold">GO CC: Cytosolic large</text>
+<text x="762.826" y="619.036" font-size="20" font-weight="bold">ribosomal subunit</text>
+<circle cx="690.307" cy="2830.722" r="14.0" fill="#c43843" stroke="#00c8d7" stroke-width="3"/>
+<line x1="690.307" y1="2830.722" x2="861.307" y2="2830.722" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="715.307" y="2791.322" width="292.0" height="78.8" fill="#AA3377" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="723.307" y="2813.322" font-size="20" font-weight="bold">GO BP: Negative</text>
+<text x="723.307" y="2835.322" font-size="20" font-weight="bold">regulation of viral entry</text>
+<text x="723.307" y="2857.322" font-size="20" font-weight="bold">into host cell</text>
+<circle cx="628.959" cy="404.492" r="18.94427190999916" fill="#c12e3e" stroke="#475569" stroke-width="3"/>
+<line x1="628.959" y1="404.492" x2="474.7589999999999" y2="404.492" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="345.5589999999999" y="365.09200000000004" width="258.40000000000003" height="78.8" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="353.5589999999999" y="387.09200000000004" font-size="20" font-weight="bold">MSigDB Canonical: Rrna</text>
+<text x="353.5589999999999" y="409.09200000000004" font-size="20" font-weight="bold">modification in the</text>
+<text x="353.5589999999999" y="431.09200000000004" font-size="20" font-weight="bold">nucleus and cytosol</text>
+<circle cx="2907.384" cy="2667.674" r="17.48331477354788" fill="#c2303f" stroke="#00c8d7" stroke-width="3"/>
+<line x1="2907.384" y1="2667.674" x2="3061.584" y2="2667.674" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="2932.384" y="2640.074" width="258.40000000000003" height="55.199999999999996" fill="#555555" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="2940.384" y="2662.074" font-size="20" font-weight="bold">GO BP: Vesicle budding</text>
+<text x="2940.384" y="2684.074" font-size="20" font-weight="bold">from membrane</text>
+<circle cx="745.236" cy="659.979" r="18.717797887081346" fill="#c23140" stroke="#00c8d7" stroke-width="3"/>
+<line x1="745.236" y1="659.979" x2="899.436" y2="659.979" stroke="#9ca3af" stroke-dasharray="4 4"/>
+<rect x="770.236" y="620.5790000000001" width="258.40000000000003" height="78.8" fill="#228833" fill-opacity="0.14" stroke="#94a3b8"/>
+<text x="778.236" y="642.5790000000001" font-size="20" font-weight="bold">GO BP: Cotranslational</text>
+<text x="778.236" y="664.5790000000001" font-size="20" font-weight="bold">protein targeting to</text>
+<text x="778.236" y="686.5790000000001" font-size="20" font-weight="bold">membrane</text>
+<rect x="1892.9699589821535" y="150" width="244.96000000000004" height="45.76" fill="#0072B2" fill-opacity=".28"/>
+<text x="1900.9699589821535" y="179" font-size="26" font-weight="bold">Proteoglycans</text>
+<rect x="1506.022847783969" y="2311.783035509993" width="424.16" height="45.76" fill="#E66100" fill-opacity=".28"/>
+<text x="1514.022847783969" y="2340.783035509993" font-size="26" font-weight="bold">Interleukin 1 signaling</text>
+<rect x="456.6384412271571" y="150" width="495.84000000000003" height="45.76" fill="#228833" fill-opacity=".28"/>
+<text x="464.6384412271571" y="179" font-size="26" font-weight="bold">Selenoamino acid metabolism</text>
+<rect x="402.8093845669907" y="2311.783035509993" width="388.32000000000005" height="45.76" fill="#AA3377" fill-opacity=".28"/>
+<text x="410.8093845669907" y="2340.783035509993" font-size="26" font-weight="bold">Interaction with host</text>
+<rect x="303.12" y="3215.721804643975" width="513.76" height="83.52" fill="#D1A000" fill-opacity=".28"/>
+<text x="311.12" y="3244.721804643975" font-size="26" font-weight="bold">Nuclear transcription factor</text>
+<text x="311.12" y="3272.721804643975" font-size="26" font-weight="bold">complex</text>
+<rect x="454.2530765278393" y="1269.1168824543142" width="424.16" height="45.76" fill="#754B24" fill-opacity=".28"/>
+<text x="462.2530765278393" y="1298.1168824543142" font-size="26" font-weight="bold">Mitochondrial transport</text>
+<rect x="2560.591005083944" y="2311.783035509993" width="531.6800000000001" height="45.76" fill="#555555" fill-opacity=".28"/>
+<text x="2568.591005083944" y="2340.783035509993" font-size="26" font-weight="bold">Cargo concentration in the er</text>
+<rect x="1653.41178054045" y="1269.1168824543142" width="477.9200000000001" height="234.56" fill="#00A6B2" fill-opacity=".28"/>
+<text x="1661.41178054045" y="1298.1168824543142" font-size="26" font-weight="bold">Adaptive immune response</text>
+<text x="1661.41178054045" y="1326.1168824543142" font-size="26" font-weight="bold">based on somatic</text>
+<text x="1661.41178054045" y="1354.1168824543142" font-size="26" font-weight="bold">recombination of immune</text>
+<text x="1661.41178054045" y="1382.1168824543142" font-size="26" font-weight="bold">receptors built from</text>
+<text x="1661.41178054045" y="1410.1168824543142" font-size="26" font-weight="bold">immunoglobulin superfamily</text>
+<text x="1661.41178054045" y="1438.1168824543142" font-size="26" font-weight="bold">domains</text>
+<rect x="1443.76" y="3215.721804643975" width="352.48" height="45.76" fill="#CC3311" fill-opacity=".28"/>
+<text x="1451.76" y="3244.721804643975" font-size="26" font-weight="bold">Cilium organization</text>
+<text class="note" x="80" y="3710">Exploratory P &lt; 0.05, ≥3 leading-edge genes. Links require ≥2 shared genes and Jaccard ≥0.15. Minimum degree 2 and maximum 100 pathways.</text>
+<text class="note" x="80" y="3742">Fill: signed GSEA NES. Marker size: leading-edge gene count.</text>
+<text class="note" x="80" y="3774">Links: shared leading-edge genes.</text>
+</svg>
