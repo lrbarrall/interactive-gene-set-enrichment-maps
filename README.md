@@ -13,7 +13,7 @@ The GSEA overview keeps pathway labels beside their markers and positions module
 
 ## Quick start
 
-Use Python 3.12 and R. From the repository root, run the following with a new output directory. The installer restores the exact R package versions in the release lock file. macOS arm64 and Ubuntu x86-64 are supported build platforms. Windows builds are unsupported in this release.
+Use Python 3.12 and R. From the repository root, run the following with a new output directory. The installer restores the exact R package versions in the release lock file. macOS arm64 and Ubuntu x86-64 are supported build platforms. For Windows, see [WSL build instructions and offline viewing](docs/WINDOWS.md).
 
 ```sh
 python -m venv .venv
