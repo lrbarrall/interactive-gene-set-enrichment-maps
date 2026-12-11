@@ -10,7 +10,6 @@ import tempfile
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as ec
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -58,13 +57,20 @@ def verify_view(driver, view, counts, query, image):
             network.querySelectorAll('.edge').length === arguments[1];
     """, pathways, links))
 
-    css(driver, "#search").send_keys(query, Keys.ENTER)
+    # Invoke the viewer's controls in its srcdoc iframe. Chromium WebDriver
+    # rejects send_keys inside this file:// iframe even when the input renders.
+    driver.execute_script("""
+        document.getElementById('search').value = arguments[0];
+        document.getElementById('find').click();
+    """, query)
     wait.until(lambda d: d.execute_script("""
         return document.querySelector('#network.has-selection .label-group[aria-pressed="true"]') &&
             document.querySelector('#details table tbody tr');
     """))
-    driver.save_screenshot(str(image))
-    css(driver, "#reset").click()
+    driver.execute_script("document.getElementById('network').scrollIntoView({block: 'start'})")
+    if not driver.save_screenshot(str(image)):
+        raise RuntimeError(f"Could not save {image}")
+    driver.execute_script("document.getElementById('reset').click()")
     wait.until(lambda d: d.execute_script("""
         return !document.getElementById("network").classList.contains("has-selection") &&
             document.getElementById("search").value === "";
