@@ -46,7 +46,7 @@ def css(driver, selector):
     return driver.find_element(By.CSS_SELECTOR, selector)
 
 
-def verify_view(driver, view, counts, image):
+def verify_view(driver, view, counts, query, image):
     wait = WebDriverWait(driver, 25)
     css(driver, f"#view-{view}").click()
     wait.until(ec.frame_to_be_available_and_switch_to_it((By.ID, "map-frame")))
@@ -58,15 +58,17 @@ def verify_view(driver, view, counts, image):
             network.querySelectorAll('.edge').length === arguments[1];
     """, pathways, links))
 
-    label = css(driver, "#network .label-group[data-id][tabindex='0']")
-    label.send_keys(Keys.ENTER)
+    css(driver, "#search").send_keys(query, Keys.ENTER)
     wait.until(lambda d: d.execute_script("""
         return document.querySelector('#network.has-selection .label-group[aria-pressed="true"]') &&
             document.querySelector('#details table tbody tr');
     """))
     driver.save_screenshot(str(image))
-    wait.until(ec.element_to_be_clickable((By.ID, "restore-overview"))).click()
-    wait.until(lambda d: "has-selection" not in (css(d, "#network").get_attribute("class") or "").split())
+    css(driver, "#reset").click()
+    wait.until(lambda d: d.execute_script("""
+        return !document.getElementById("network").classList.contains("has-selection") &&
+            document.getElementById("search").value === "";
+    """), "Reset did not restore the overview")
     driver.switch_to.default_content()
     return {"view": view, "pathways": pathways, "links": links, "pathway_focus_and_reset": "pass"}
 
@@ -97,8 +99,11 @@ def main():
                 if digest != manifest["outputs"]["index.html"]:
                     raise RuntimeError(f"Unexpected HTML digest for {dataset}")
                 driver.get(file.as_uri())
+                query = ("Reactome: Base Excision Repair" if dataset == "caudate"
+                         else "GO BP: Interleukin 1 mediated signaling pathway")
                 for view, counts in views.items():
-                    result = verify_view(driver, view, counts, args.output / f"{dataset}-{view}-focus.png")
+                    result = verify_view(driver, view, counts, query,
+                                         args.output / f"{dataset}-{view}-focus.png")
                     results["cases"].append({"dataset": dataset, "html_sha256": digest, **result})
         except Exception:
             driver.save_screenshot(str(args.output / "failure.png"))
