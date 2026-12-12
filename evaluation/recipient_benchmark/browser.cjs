@@ -23,13 +23,13 @@ async function open(browser, url, loopback) {
   const context=await browser.newContext({viewport:{width:1440,height:1000},serviceWorkers:'block'});
   const external=[];
   const localFiles = new Set();
-  page.on('request', request => { if(request.url().startsWith('file:')) localFiles.add(request.url()); });
   await context.route(/^https?:/, route=>{
     const target=route.request().url();
     if(loopback && target.startsWith(loopback+'/')) return route.continue();
     external.push(target); return route.abort();
   });
   const page=await context.newPage();
+  page.on('request', request => { if(request.url().startsWith('file:')) localFiles.add(request.url()); });
   try {
     await page.goto(url,{waitUntil:'load',timeout:15000});
     return {context,page,external,localFiles};
@@ -46,7 +46,7 @@ async function checkProject(browser,name,task) {
       const cells=await locator.locator('td').nth(column).allTextContents();
       return cells.length===1?tokenize(cells[0]):null;
     };
-    const actions={clicks:0, internal:0};
+    const actions={clicks:0, internal:0, scrolls:0};
     async function select(locator, fallback) {
       if (measureEffort) {
         try {
@@ -70,26 +70,48 @@ async function checkProject(browser,name,task) {
       const row=frame.locator('#details table tbody tr').filter({
         has:frame.getByRole('button',{name:task.nodes[b].label,exact:true})
       });
+      if (measureEffort && (await row.count())===1) {
+        const before=await row.boundingBox();
+        if (before && (before.y<0 || before.y+before.height>page.viewportSize().height)) {
+          await row.scrollIntoViewIfNeeded();
+          const after=await row.boundingBox();
+          if (after && Math.abs(after.y-before.y)>1) actions.scrolls++;
+        }
+      }
       pairs[k]=await readRow(row,1);
     }
     const pairActions={...actions};
     await select(frame.locator('#reset'),click);
     const moduleLabel=frame.locator(`#network .module-label[data-module="${task.module.id}"]`);
-    let module=null;
+    let module=null, moduleRows;
     if (await moduleLabel.count()===1) {
       await select(moduleLabel,dispatch);
       const rows=await frame.locator('#details table tbody tr').evaluateAll(
         rows=>rows.map(row=>[row.dataset.source,row.dataset.target,row.cells[2]?.textContent]));
       module=Object.fromEntries(rows.filter(([a,b,t])=>a&&b&&t).map(([a,b,t])=>[orderedKey(a,b),tokenize(t)]));
+      if (measureEffort) moduleRows=await frame.locator('#details table tbody tr').evaluateAll(rows=>rows
+        .filter(row=>row.dataset.source&&row.dataset.target)
+        .map(row=>{
+          const cell=row.cells[2];
+          const css=getComputedStyle(cell);
+          return {a:row.dataset.source,b:row.dataset.target,
+            clippedInternally:css.overflowX!=='visible' && cell.scrollWidth>cell.clientWidth+1};
+        }));
     }
-    const moduleActions={clicks:actions.clicks-pairActions.clicks,internal:actions.internal-pairActions.internal};
-    let labels;
+    const moduleActions=Object.fromEntries(Object.entries(actions).map(([key,value])=>[key,value-pairActions[key]]));
+    let labels, labelSetup;
     if (measureEffort) {
+      const beforeToggle={...actions};
       const toggle=frame.locator('#show-edge-genes');
       if (!(await toggle.isChecked())) {
         await select(frame.locator('label[for="show-edge-genes"]').or(toggle.locator('..')).first(), click);
-        if (!(await toggle.isChecked())) await toggle.evaluate(el=>el.click());
+        if (!(await toggle.isChecked())) {
+          await toggle.evaluate(el=>el.click());
+          actions.internal++;
+        }
       }
+      await frame.locator('#network').evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      labelSetup=Object.fromEntries(Object.entries(actions).map(([key,value])=>[key,value-beforeToggle[key]]));
       labels=await frame.locator('.edge-gene-label').evaluateAll(items=>items.map(item=>{
         const text=item.querySelector('text');
         const parts=[...text.querySelectorAll('tspan')].map(e=>e.textContent);
@@ -120,7 +142,7 @@ async function checkProject(browser,name,task) {
       return map.views[view].nodes.map(n=>n.correction_scope).filter(Boolean);
     },task.view);
     return {pairs,module,correctionScopes:[...new Set(data)],external,
-            effort:measureEffort ? {pairActions,moduleActions,labels,localRequests:localFiles.size}:undefined,
+            effort:measureEffort ? {pairActions,moduleActions,labelSetup,labels,moduleRows,localRequests:localFiles.size}:undefined,
             pairRoute:['reset selection','select named pathway'],moduleRoute:['reset selection','select module']};
   } finally {await context.close();}
 }
@@ -145,7 +167,8 @@ async function checkCy(browser,name,task,origin) {
       if(coverage.some(ids=>ids.some(x=>!x))) throw Error('Unmapped Cytoscape endpoint');
       await page.locator('[ng-click="toggleTableBrowser()"]').click();
       await page.getByText('Edge',{exact:true}).click();
-      const collect=async keys=>{
+      let moduleRows;
+      const collect=async (keys,captureRows=false)=>{
         const wanted=keys.map(k=>{
           const {a,b}=task.reference[k];
           return [task.nodes[a].cy_id,task.nodes[b].cy_id].sort().join('|');
@@ -173,6 +196,15 @@ async function checkCy(browser,name,task,origin) {
         const headings=await page.locator('#table-view .tab-pane.active thead td').allTextContents();
         const nameCol=headings.indexOf('name'), genesCol=headings.indexOf('EnrichmentMap_Overlap_genes');
         if(nameCol<0||genesCol<0) throw Error('Expected native Edge table columns');
+        if (captureRows && measureEffort) {
+          moduleRows=await rows.evaluateAll((rows,cols)=>rows.map(row=>{
+            const cell=row.cells[cols.genesCol];
+            const css=getComputedStyle(cell);
+            return {ids:row.cells[cols.nameCol].textContent.match(/[A-Z]+_\d+/g),
+              clippedInternally:css.overflowX!=='visible' && cell.scrollWidth>cell.clientWidth+1};
+          }),{nameCol,genesCol});
+          moduleRows=moduleRows.map(({ids,clippedInternally})=>({a:cyIds[ids[0]],b:cyIds[ids[1]],clippedInternally}));
+        }
         return Object.fromEntries(observed.map(row=>{
           const ids=row[nameCol].match(/[A-Z]+_\d+/g).map(k=>cyIds[k]);
           return [orderedKey(...ids),JSON.parse(row[genesCol])];
@@ -180,10 +212,10 @@ async function checkCy(browser,name,task,origin) {
       };
       const pairs={};
       for(const k of task.pairs) pairs[k]=(await collect([k]))[k]??null;
-      const module=await collect(task.module.edges);
+      const module=await collect(task.module.edges,true);
       return {entry:base?'loopback':'file',errors,external,pairs,module,coverage:coverage.map(ids=>orderedKey(...ids)),
               effort:measureEffort ? {pairActions:{clicks:0,internal:task.pairs.length},
-                      moduleActions:{clicks:0,internal:1},localRequests:localFiles.size}:undefined,
+                      moduleActions:{clicks:0,internal:1},moduleRows,localRequests:localFiles.size}:undefined,
               pairRoute:['clear prior selection and select target edge'],
               datasetSetup:['select dataset','show table','open Edge tab'],
               moduleRoute:['select dataset','show table','open Edge tab','select target edges in one batch']};
