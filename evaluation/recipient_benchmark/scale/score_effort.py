@@ -21,11 +21,11 @@ def score(reference, actual):
 
 def label_score(expected, label):
     if not label:
-        return dict(present=False, literal_exact=False, omitted=len(expected), shown=False, browser_clipped=False)
+        return dict(present=False, literal_exact=False, omitted=len(expected), shown=False, browser_clipped=False, after_scroll=False)
     tokens = set(re.findall(r'[\w.\-]+', label['text']))
     loss = set(expected) - tokens
     return dict(present=True,literal_exact=not loss and tokens==set(expected),
-                omitted=len(loss),shown=label['shown'],browser_clipped=label['browserClipped'])
+                omitted=len(loss),shown=label['shown'],browser_clipped=label['browserClipped'],after_scroll=label['clippedAfterScroll'])
 
 
 output = dict(browser=browser['browser'], bundles=baseline['bundle'],
@@ -47,6 +47,7 @@ for name, pair in browser['datasets'].items():
             pair_actions=observed['effort']['pairActions'],
             module_actions=observed['effort']['moduleActions'],
             label_setup=observed['effort'].get('labelSetup'),
+            label_scroll=observed['effort'].get('labelScroll'),
             table_cells_clipped=sum(r['clippedInternally'] for r in observed['effort']['moduleRows']
                 if '|'.join(sorted((r['a'],r['b']))) in edges),
             local_file_urls=observed['effort']['localRequests'],
@@ -64,4 +65,4 @@ for name, arms in output['datasets'].items():
         print(name, arm, result['pair_exact'], result['precision'], result['recall'], result['module_exact'],
               result['pair_actions'],result['module_actions'],result['local_file_urls'],
               {key:sum(v[key] for v in scores.values()) for key in
-               ['present','literal_exact','omitted','shown','browser_clipped']})
+               ['present','literal_exact','omitted','shown','browser_clipped','after_scroll']})

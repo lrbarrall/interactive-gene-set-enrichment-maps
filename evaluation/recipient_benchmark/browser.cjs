@@ -99,7 +99,7 @@ async function checkProject(browser,name,task) {
         }));
     }
     const moduleActions=Object.fromEntries(Object.entries(actions).map(([key,value])=>[key,value-pairActions[key]]));
-    let labels, labelSetup;
+    let labels, labelSetup, labelScroll;
     if (measureEffort) {
       const beforeToggle={...actions};
       const toggle=frame.locator('#show-edge-genes');
@@ -130,19 +130,33 @@ async function checkProject(browser,name,task) {
           fontPx:parseFloat(getComputedStyle(text).fontSize)
         };
       }));
-      const frameRect=await page.locator('#map-frame').boundingBox();
+      const outerFrame=page.locator('#map-frame');
+      const frameRect=await outerFrame.boundingBox();
       const viewport=page.viewportSize();
-      labels=labels.map(l=>({...l, browserClipped:l.shown && (
-        frameRect.y+l.rect[0]<0 || frameRect.x+l.rect[3]<0 ||
-        frameRect.x+l.rect[1]>viewport.width || frameRect.y+l.rect[2]>viewport.height
-      )}));
+      const clipped=(l,position)=>l.shown && (
+        position.y+l.rect[0]<0 || position.x+l.rect[3]<0 ||
+        position.x+l.rect[1]>viewport.width || position.y+l.rect[2]>viewport.height);
+      const selectedKeys=new Set(task.module.edges);
+      const selectedLabels=labels.filter(l=>l.shown && selectedKeys.has(orderedKey(l.a,l.b)));
+      if (selectedLabels.length) {
+        const top=Math.min(...selectedLabels.map(l=>l.rect[0]))+frameRect.y;
+        const bottom=Math.max(...selectedLabels.map(l=>l.rect[2]))+frameRect.y;
+        const delta=await page.evaluate(y=>{
+          const before=window.scrollY;
+          window.scrollBy({top:y,behavior:'instant'});
+          return window.scrollY-before;
+        },Math.round((top+bottom-viewport.height)/2));
+        const after=await outerFrame.boundingBox();
+        labelScroll={scrolls:Math.abs(delta)>1 ? 1:0,delta};
+        labels=labels.map(l=>({...l,browserClipped:clipped(l,frameRect),clippedAfterScroll:clipped(l,after)}));
+      }
     }
     const data=await page.evaluate(view=>{
       const map=window.__enrichmentMap;
       return map.views[view].nodes.map(n=>n.correction_scope).filter(Boolean);
     },task.view);
     return {pairs,module,correctionScopes:[...new Set(data)],external,
-            effort:measureEffort ? {pairActions,moduleActions,labelSetup,labels,moduleRows,localRequests:localFiles.size}:undefined,
+            effort:measureEffort ? {pairActions,moduleActions,labelSetup,labelScroll,labels,moduleRows,localRequests:localFiles.size}:undefined,
             pairRoute:['reset selection','select named pathway'],moduleRoute:['reset selection','select module']};
   } finally {await context.close();}
 }
