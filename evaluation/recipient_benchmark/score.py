@@ -56,16 +56,24 @@ def main(root):
                       reference_covered=len(coverage & set(t["reference"])),
                       external_requests=len(record.get("external",[])),
                       browser_errors=record.get("errors",[]) + ([record["error"]] if "error" in record else []),
-                      pair_route=record.get("pairRoute",[]),module_route=record.get("moduleRoute",[]))
+                      pair_route=record.get("pairRoute",[]),module_route=record.get("moduleRoute",[]), dataset_setup=record.get("datasetSetup",[]))
             if system=="project":
                 cfg=manifest.get("config") or manifest["corrected_display_config" if t["view"]=="fdr" else "display_config"]
                 data=(root/name/"index.html").read_bytes()
+                trusted=manifest["outputs"]["index.html"]
+                assert trusted==t["html_hash"]
+                stale=json.loads(json.dumps(cfg))
+                stale["min_jaccard"]=round(float(cfg["min_jaccard"])+0.1,3)
+                stale_cfg=json.loads(json.dumps(stale))
+                matches_bytes=sha256(data).hexdigest()==trusted
+                stale_same_bytes=matches_bytes and stale_cfg["min_jaccard"]!=t["cutoff"]
                 item.update(provenance=dict(cutoff=cfg["min_jaccard"],version=manifest.get("version",manifest.get("engine_version")),
                                             family=next((t["family"] for s in record.get("correctionScopes",[])
                                                          if str(t["family"]) in s.replace(",","")),None)),
-                            integrity=dict(genuine=sha256(data).hexdigest()==t["html_hash"],
-                                           modified_rejected=sha256(data+b"\n").hexdigest()!=t["html_hash"],
-                                           simulated_stale_cutoff_flagged=float(cfg["min_jaccard"])+0.1!=t["cutoff"]))
+                            integrity=dict(genuine=matches_bytes,
+                                           modified_rejected=sha256(data+b"\n").hexdigest()!=trusted,
+                                           simulated_stale_cutoff=stale_cfg["min_jaccard"],
+                                           simulated_stale_cutoff_flagged=stale_same_bytes))
             else:
                 item.update(provenance=dict(cutoff=None,version=None,family=None,host_generator=cy_network.get("generated_by")),
                             integrity="No stock output checksum in delivered folder")

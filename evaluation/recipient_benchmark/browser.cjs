@@ -102,10 +102,19 @@ async function checkCy(browser,name,task,origin) {
           cy.edges(':selected').unselect();
           const matches=cy.edges().filter((_,e)=>wanted.includes(key(e)));
           matches.select();
-          return matches.length;
+          return matches.map(e=>key(e));
         },wanted);
         const rows=page.locator('#table-view .tab-pane.active tbody tr');
-        await page.waitForFunction(n=>document.querySelectorAll('#table-view .tab-pane.active tbody tr').length===n,selected);
+        await page.waitForFunction(expected=>{
+          const pane=document.querySelector('#table-view .tab-pane.active');
+          const heads=[...pane.querySelectorAll('thead td')].map(td=>td.textContent.trim());
+          const col=heads.indexOf('name');
+          if(col<0) return false;
+          const keys=[...pane.querySelectorAll('tbody tr')].map(r=>
+            r.cells[col]?.textContent.match(/[A-Z]+_\d+/g)?.sort().join('|'));
+          return keys.length===expected.length && keys.every(key=>expected.includes(key)) &&
+                 expected.every(key=>keys.includes(key));
+        },selected);
         const observed=await rows.evaluateAll(rows=>rows.map(r=>[...r.cells].map(c=>c.textContent.trim())));
         const headings=await page.locator('#table-view .tab-pane.active thead td').allTextContents();
         const nameCol=headings.indexOf('name'), genesCol=headings.indexOf('EnrichmentMap_Overlap_genes');
@@ -119,7 +128,8 @@ async function checkCy(browser,name,task,origin) {
       for(const k of task.pairs) pairs[k]=(await collect([k]))[k]??null;
       const module=await collect(task.module.edges);
       return {entry:base?'loopback':'file',errors,external,pairs,module,coverage:coverage.map(ids=>orderedKey(...ids)),
-              pairRoute:['select dataset','show table','open Edge tab','select target edge'],
+              pairRoute:['clear prior selection and select target edge'],
+              datasetSetup:['select dataset','show table','open Edge tab'],
               moduleRoute:['select dataset','show table','open Edge tab','select target edges in one batch']};
     } catch(error) {
       errors.push(String(error));
