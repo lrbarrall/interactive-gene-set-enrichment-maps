@@ -1,5 +1,7 @@
 # Interactive Gene Set Enrichment Maps
 
+**Current project:** [GeneReticarta](https://github.com/lrbarrall/GeneReticarta). The [current map site](https://lrbarrall.github.io/GeneReticarta/) carries the new name. This repository preserves the earlier releases and cited map URLs.
+
 Build and share a pathway-overlap network as a single interactive HTML file. The ORA workflow starts from a selected gene list and an eligible background. The signed GSEA workflow starts from an existing results table and preserves the source probabilities, signed scores and leading-edge genes. The generated map opens in a browser offline and supports pathway and module focus, exact shared-gene labels, and current-view PDF export.
 
 The GSEA overview keeps pathway labels beside their markers and positions module headings above their groups. Maps built with v0.4.2 can show exact shared genes in a side panel when you select a link or look up two pathways. [Viewer guide](docs/VIEWER_GUIDE.md)
